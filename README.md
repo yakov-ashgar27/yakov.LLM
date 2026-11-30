@@ -44,8 +44,9 @@ flowchart LR
 8. **Folders.** Like Projects in the big chat apps: a folder has a name, its own instructions and up to 200 files (lectures, exercises, PDFs, slides, a whole directory or a zip). Every chat opened in it answers from those files, and its chats live inside it. Folders and chats can be pinned.
 9. **Every project, when asked.** "The data structures of all the projects" or "of all of them" pulls the best excerpts from each project in turn, so the answer covers every one instead of the three that happened to rank highest; naming four projects covers exactly those.
 10. **Answers that think.** Each question is recognised as a critique, how-to-run, architecture, comparison, recruiter or explain question and gets matching guidance (review with real files; numbered commands; a Mermaid diagram; a comparison table; strengths backed by examples; the mechanism and its trade-offs). The model is told to reason beyond the text (design choices, trade-offs, what's impressive or weak), labelled as its own analysis. Project facts also list entry points, core modules (by how many files import them), the biggest functions, open TODOs and what the README covers.
-11. **Fast and thorough.** The model is asked to think as little as it allows (retrieval already did the hard work), gets fewer, tighter excerpts, and a ping every 10 minutes keeps the free server awake, so answers start in seconds. Answers are detailed and end with 2-3 numbered follow-ups you can tap or pick by number.
-12. **Stay current.** See below.
+11. **Investigates, checks itself, knows history.** Security, flow, impact, tests and review questions get a bounded multi-step search (sub-queries per project, one hop through the code graph, no extra model calls). Every answer is checked afterwards for citations, files and functions that don't exist. Recent commits are indexed as history, marked as past. Details and measurements: [docs/UPGRADE_REPORT.md](docs/UPGRADE_REPORT.md).
+12. **Fast and thorough.** The model is asked to think as little as it allows (retrieval already did the hard work), gets fewer, tighter excerpts, and a ping every 10 minutes keeps the free server awake, so answers start in seconds. Answers are detailed and end with 2-3 numbered follow-ups you can tap or pick by number.
+13. **Stay current.** See below.
 
 ![A citation opens the exact lines](docs/screenshot-source.png)
 
@@ -63,12 +64,12 @@ Each sync lists the account's public repos and compares each repo's `pushed_at` 
 
 ## Results
 
-Retrieval measured on [38 questions](eval/questions.json) (20 in Hebrew, 18 in English) over 11 repos, 750 files and about 7,200 chunks. A question is a hit when the file that holds the answer is in the top results.
+Retrieval measured on [38 questions](eval/questions.json) (20 in Hebrew, 18 in English) over 11 repos, 750 files and about 7,400 chunks. Three held-out sets of 15 questions each, written for the latest audit and never used for tuning, measure how it does on new questions: 67% offline and 73–87% on the live server, where the model's keyword rewrite is used (see [docs/UPGRADE_REPORT.md](docs/UPGRADE_REPORT.md)). A question is a hit when the file that holds the answer is in the top results.
 
 | Setup | Hit@1 | Hit@5 | MRR | Hit@5 Hebrew | Hit@5 English | ms/query |
 | --- | --- | --- | --- | --- | --- | --- |
 | BM25 (plain tokens) | 45% | 76% | 0.57 | 75% | 78% | 1.0 |
-| BM25 + Hebrew→English glossary | 50% | **89%** | **0.65** | **95%** | 83% | 1.4 |
+| BM25 + Hebrew→English glossary | 50% | **95%** | **0.68** | **95%** | 94% | 5 |
 
 The glossary raises Hebrew recall from 75% to 95%. These numbers don't include the model keyword rewrite, which needs an API key at evaluation time. `python eval/run_eval.py` prints the table and lists the misses.
 
@@ -83,7 +84,7 @@ The glossary raises Hebrew recall from 75% to 95%. These numbers don't include t
 | Follow-up questions stay on the project of the conversation | 100% |
 | Questions about the whole account get the all-projects overview | 100% |
 
-[`eval/run_symbols.py`](eval/run_symbols.py) generates questions about randomly sampled functions, classes and files, in Hebrew and English, often with the identifier written as words ("find path step"), and checks that the right file reaches the model: **93%** of 750 questions. The misses are names like `__init__` that are ambiguous by nature.
+[`eval/run_symbols.py`](eval/run_symbols.py) generates questions about randomly sampled functions, classes and files, in Hebrew and English, often with the identifier written as words ("find path step"), and checks that the right file reaches the model: **98%** of 750 questions. The misses are names like `__init__` that are ambiguous by nature.
 
 The bank isn't a list of canned answers. It checks that whatever is asked, the model reads the right project, so it can answer in its own words.
 
@@ -128,7 +129,7 @@ Settings are in [`.env.example`](.env.example).
 pip install pytest && python -m pytest -q
 ```
 
-There are 53 tests. `scripts/smoke.py` (and the manual *Ask the live AI* workflow) asks the live server real questions and prints the answers with timings. They cover the tokenizer, the chunker (line numbers must match the source exactly), BM25 ranking, and GitHub sync against real temporary git repos (add, update, remove, and network failure). They also cover the HTTP API against fake Claude and OpenAI-compatible servers that speak their streaming protocols, webhook signatures, rate limiting, CORS for the static demo, identical Python and JavaScript search results on every evaluation question, the fact extractor, reply language and numbered-option picks, temporary chats, feedback and "forget me", memory (recall, unverified notes, never touching the knowledge base, name-only recall across devices), attachments and Word/PowerPoint/Excel/PDF extraction, and guards that fail CI if Hit@5 drops below 80% or the auto-generated symbol questions drop below 90%.
+There are 63 tests. `scripts/smoke.py` (and the manual *Ask the live AI* workflow) asks the live server real questions and prints the answers with timings. They cover the tokenizer, the chunker (line numbers must match the source exactly), BM25 ranking, and GitHub sync against real temporary git repos (add, update, remove, and network failure). They also cover the HTTP API against fake Claude and OpenAI-compatible servers that speak their streaming protocols, webhook signatures, rate limiting, CORS for the static demo, identical Python and JavaScript search results on every evaluation question, the fact extractor, reply language and numbered-option picks, temporary chats, feedback and "forget me", memory (recall, unverified notes, never touching the knowledge base, name-only recall across devices), attachments and Word/PowerPoint/Excel/PDF extraction, and guards that fail CI if Hit@5 drops below 80% or the auto-generated symbol questions drop below 90%.
 
 ## Design decisions
 
