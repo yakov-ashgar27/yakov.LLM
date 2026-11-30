@@ -50,6 +50,7 @@
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/(^|[^*\w])\*([^*\n]+)\*(?=[^*\w]|$)/g, '$1<em>$2</em>');
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, t, u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`);
+    s = s.replace(/\[([^\]]+)\]\((?!https?:)[^\s)]+\)/g, '$1');  // a relative link has nowhere to go: keep its text
     // citations: [1] [2, 3] [1][2]
     s = s.replace(/\[(\d{1,2}(?:\s*,\s*\d{1,2})*)\]/g, (whole, nums) => nums.split(',').map((n) => {
       n = n.trim();
