@@ -1,0 +1,14 @@
+name: Ask the live AI (smoke test)
+# Manual: asks the live server real questions and prints the full answers in the log.
+on:
+  workflow_dispatch:
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/smoke.py https://yakov-llm.onrender.com
