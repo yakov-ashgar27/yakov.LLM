@@ -1,0 +1,17 @@
+[
+ {"q": "How does GuardStream push live alerts to the browser?", "expect": ["guardstream:backend/app/realtime.py"]},
+ {"q": "איך PulsePort מחשב מובהקות סטטיסטית?", "expect": ["pulseport-analytics:frontend/src/lib/stats.ts", "pulseport-analytics:frontend/src/lib/power.ts"]},
+ {"q": "Where are WiFi-Doctor's database models defined?", "expect": ["wifi-doctor:backend/app/models.py"]},
+ {"q": "איך DocMind מתרגם את הממשק לשפות שונות?", "expect": ["docmind:mobile/js/i18n.js", "docmind:frontend/js/i18n.js"]},
+ {"q": "What does FeatureLedger's Next.js middleware do?", "expect": ["featureledger-feature-p-l-safe-deprecation-radar:web/middleware.ts"]},
+ {"q": "איך נוצרים מספרים אקראיים עם seed במפה משקרת?", "expect": ["the-map-lies:src/utils/rng.ts"]},
+ {"q": "Where is the level campaign defined in The Map Lies?", "expect": ["the-map-lies:src/levels/campaign.ts"]},
+ {"q": "How does FitVision cache data on the server?", "expect": ["fitvision-ai:server/app/cache.py"]},
+ {"q": "איך yakov.LLM זוכר מבקרים שחוזרים?", "expect": ["yakov.llm:yakovllm/memory.py"]},
+ {"q": "Which security measures does DocMind document?", "expect": ["docmind:docs/SECURITY.md"]},
+ {"q": "How are background jobs run in FitVision?", "expect": ["fitvision-ai:server/app/jobs.py"]},
+ {"q": "איך עובד הצליל במשחק המפה משקרת?", "expect": ["the-map-lies:src/hooks/useAudio.ts"]},
+ {"q": "What is on the roadmap for DocMind?", "expect": ["docmind:docs/ROADMAP.md"]},
+ {"q": "How does Bomberman load its levels from text files?", "expect": ["bomberman:bomberman/grid.py", "bomberman:bomberman/game.py", "bomberman:bomberman/app.py"]},
+ {"q": "איך FeatureLedger מגלגל שינויים בהדרגה?", "expect": ["featureledger-feature-p-l-safe-deprecation-radar:docs/ROLLOUT.md"]}
+]

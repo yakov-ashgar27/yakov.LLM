@@ -390,6 +390,9 @@ def structure(paths: list[str]) -> list[str]:
     return lines[:70]
 
 
+TEST_FILE = re.compile(r"(^|/)(tests?|__tests__|e2e|spec)/|(^|/)test_[^/]+\.py$|_test\.py$|\.(test|spec)\.[jt]sx?$")
+
+
 # ---------------------------------------------------------------- architecture, hotspots, TODOs
 ENTRY_NAMES = re.compile(r"(^|/)(main|app|server|index|manage|wsgi|asgi|cli|__main__|run|start)\.(py|js|mjs|ts|tsx|jsx)$|"
                          r"(^|/)App\.(tsx|jsx|js)$|(^|/)MainActivity\.(java|kt)$|(^|/)Program\.cs$|(^|/)main\.(go|rs)$", re.I)
@@ -503,7 +506,9 @@ def build(repo_key: str, title: str, root: Path, files: dict[str, str], skip) ->
                 routes.append(f"{s['name']} ({rel}:{s['start']})")
             if s["kind"] == "table":
                 tables_py.append(f"{s['name']} ({rel}:{s['start']})")
-            elsewhere = [u for u in used.get(s["name"], []) if u != rel][:8]
+            elsewhere = [u for u in used.get(s["name"], []) if u != rel]
+            tested_by = [u for u in elsewhere if TEST_FILE.search(u)][:6]
+            used_in = [u for u in elsewhere if not TEST_FILE.search(u)][:8]
             body = [f"{s['kind']} {s['qual']} — {rel} lines {s['start']}–{s['end']} ({title}).",
                     f"{KIND_HE.get(s['kind'], s['kind'])} {s['qual']} ({_ident_words(s['name'])}) בקובץ {Path(rel).name} בפרויקט {title}.",
                     f"Signature: {s['sig']}"]
@@ -517,8 +522,13 @@ def build(repo_key: str, title: str, root: Path, files: dict[str, str], skip) ->
                 body.append("Serves: " + ", ".join(s["routes"]))
             if s.get("calls"):
                 body.append("Calls: " + ", ".join(s["calls"]))
-            if elsewhere:
-                body.append("Used in: " + ", ".join(elsewhere))
+            # relations found by name: likely, not proven (two functions can share a name)
+            if used_in:
+                body.append("Used in (by name; changing it may affect these): " + ", ".join(used_in))
+            if tested_by:
+                body.append("Tested by (by name): " + ", ".join(tested_by))
+            elif s["kind"] in ("function", "method", "class", "route") and not TEST_FILE.search(rel):
+                body.append("Tests: no test file mentions it by name")
             chunks.append({"id": f"{repo_key}:{rel}#{s['kind']}:{s['qual']}:{s['start']}", "repo": repo_key, "path": rel,
                            "start": s["start"], "end": s["end"], "title": f"{Path(rel).name} › {s['qual']}",
                            "kind": "symbol", "text": "\n".join(body)[:MAX_CARD]})

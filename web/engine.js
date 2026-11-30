@@ -9,6 +9,11 @@
   const TEST_PENALTY = 0.8, MAX_PER_FILE = 2;
   const CARD_KINDS = new Set(['symbol', 'file']);
   const PER_PROJECT = 2;
+  const SYNTHETIC = new Set(['(overview)', '(project facts)']);
+  const NAME_BOOST = 1.4, HOW_BOOST = 1.15, DERIVED_PENALTY = 0.85;
+  const HOW = /\bhow (?:does|do|is)\b|\bimplement|\balgorithm|איך|כיצד|מימוש|ממומש|אלגוריתם/i;
+  const DERIVED = /(^|\/)(presentation|slides)\//i;
+  const HISTORY_Q = /השתנה|השתנו|שינויים אחרונים|מה חדש|לאחרונה|השבוע|החודש|היסטוריה|קומיט|commit|history|changed|\brecent(?:ly)?\b|this week|last week|what's new|what is new|changelog/i;
   const ALL_PROJECTS = /כל ה?פרויקטים|כל אחד מה?פרויקטים|בכל אחד|לכל אחד|של כולם|כולם|לכולם|בכולם|בכל ה?פרויקטים|\ball (?:the |my |of the |of his |his )?(?:projects|repos|repositories)\b|\b(?:every|each) (?:project|repo)\b|\ball of them\b|\bfor each\b|\bacross (?:all )?(?:the )?projects\b/i;
   const wantsAll = (text) => ALL_PROJECTS.test(text || '');
   const COMPARE = /השוו|השווה|השוואה|לעומת|ההבדל|הבדלים|מול|\bvs\.?\b|\bversus\b|\bcompar|\bdifference/i;
@@ -87,7 +92,7 @@
       return Object.keys(ALIASES).filter((r) => ALIASES[r].some((a) => squash(a).length >= 3 && q.includes(squash(a))));
     }
 
-    return { tokenize, expandQuery, detectRepos };
+    return { tokenize, expandQuery, detectRepos, squash };
   }
 
   function isTestPath(path) {
@@ -119,6 +124,11 @@
         }
         this.lengths.push(len);
       });
+      this.names = this.chunks.map((c) => {
+        const stem = c.path.startsWith('(') ? '' : c.path.split('/').pop().replace(/\.[^.]*$/, '');
+        const sym = c.kind === 'symbol' ? c.title.split('›').pop().trim().split('.').pop() : '';
+        return [this.tok.squash(stem), this.tok.squash(sym)];
+      });
       this.byId = new Map(this.chunks.map((c) => [c.id, c]));
       this.n = this.chunks.length;
       this.avgLen = this.n ? this.lengths.reduce((a, b) => a + b, 0) / this.n : 1;
@@ -137,6 +147,7 @@
       const focus = new Set(repo ? [] : this.tok.detectRepos(query));
       const context = new Set(repo || focus.size ? [] : (contextRepos || []));
       const wantsTests = terms.some((t) => TEST_WORDS.has(t)) || query.toLowerCase().includes('test_');
+      const how = HOW.test(query), past = HISTORY_Q.test(query), sq = this.tok.squash(query);
       const scores = new Map();
       const matched = new Map();
       for (const [term, qtf] of q) {
@@ -158,6 +169,11 @@
         else if (context.has(c.repo)) s *= CONTEXT_BOOST;
         if (c.path.toLowerCase().endsWith('readme.md')) s *= README_BOOST;
         if (!wantsTests && isTestPath(c.path)) s *= TEST_PENALTY;
+        const [stem, sym] = this.names[i];
+        if ((stem.length >= 5 && sq.includes(stem)) || (sym.length >= 5 && sq.includes(sym))) s *= NAME_BOOST;
+        if (how && (c.kind === 'code' || c.kind === 'symbol')) s *= HOW_BOOST;
+        if (DERIVED.test(c.path)) s *= DERIVED_PENALTY;
+        if (c.kind === 'history') s *= past ? 1.3 : 0.5;
         ranked.push([s, i]);
       }
       ranked.sort((a, b) => (b[0] - a[0]) || (b[1] - a[1]));
@@ -165,9 +181,10 @@
       const perFile = new Map();
       for (const [s, i] of ranked) {
         const c = this.chunks[i];
-        const key = c.repo + '\u0000' + c.path + '\u0000' + (CARD_KINDS.has(c.kind) ? 'card' : '');
+        const synthetic = SYNTHETIC.has(c.path), card = CARD_KINDS.has(c.kind);
+        const key = c.repo + '\u0000' + (synthetic ? '(synthetic)' : c.path) + '\u0000' + (card ? 'card' : '');
         const n = perFile.get(key) || 0;
-        if (n >= MAX_PER_FILE) continue;
+        if (n >= (synthetic || card ? 1 : MAX_PER_FILE)) continue;
         perFile.set(key, n + 1);
         out.push({ chunk: c, score: s, terms: [...new Set(matched.get(i))].sort() });
         if (out.length >= k) break;
@@ -225,6 +242,10 @@
         for (const c of this.chunks.filter((c) => c.path === '(all projects)').slice(0, 1)) wanted.push(c.id);
         const owner = (this.kb.owner || '').toLowerCase();
         for (const c of this.chunks.filter((c) => c.repo === owner && c.path.toLowerCase() === 'readme.md').slice(0, 1)) wanted.push(c.id);
+      }
+      if (HISTORY_Q.test(query)) for (const t of (targets.length ? targets : this.projectKeys().slice(0, 6))) {
+        wanted.push(`${t}:(history):1`);
+        if (targets.length) wanted.push(`${t}:(history):2`);
       }
       const have = new Set(hits.map((h) => h.chunk.id));
       const pinned = [...new Set(wanted)].filter((id) => this.byId.has(id) && !have.has(id))

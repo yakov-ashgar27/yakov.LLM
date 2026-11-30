@@ -1,0 +1,14 @@
+name: Evaluate the live AI (retrieval)
+# Manual: measures retrieval on the live server, with and without the model's keyword rewrite.
+on:
+  workflow_dispatch:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/live_eval.py https://yakov-llm.onrender.com | tee -a "$GITHUB_STEP_SUMMARY"

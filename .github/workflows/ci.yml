@@ -20,3 +20,4 @@ jobs:
           python eval/run_eval.py | tee -a "$GITHUB_STEP_SUMMARY"
           python eval/run_bank.py | tee -a "$GITHUB_STEP_SUMMARY"
           python eval/run_symbols.py --sample 600 | tee -a "$GITHUB_STEP_SUMMARY"
+          for f in heldout.json heldout2.json heldout3.json; do echo "### Held-out: $f"; python eval/run_eval.py $f | grep -E "^\|"; done | tee -a "$GITHUB_STEP_SUMMARY"

@@ -50,7 +50,8 @@ def evaluate(index: Index, questions: list[dict], **kw) -> dict:
 
 def main() -> None:
     index = Index.load(ROOT / "data" / "kb.json")
-    questions = json.loads((ROOT / "eval" / "questions.json").read_text(encoding="utf-8"))
+    name = sys.argv[1] if len(sys.argv) > 1 else "questions.json"   # eval/heldout.json: questions never used for tuning
+    questions = json.loads((ROOT / "eval" / name).read_text(encoding="utf-8"))
     configs = {
         "BM25 (plain tokens)": dict(expand=False),
         "BM25 + Hebrew→English glossary": dict(expand=True),

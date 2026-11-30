@@ -148,13 +148,18 @@ def test_health_and_ui(app):
     assert "yakov" in html and "app.js" in html
 
 
+def _meta(events):
+    return next(d for e, d in events if e == "meta")
+
+
 def test_chat_streams_sources_then_answer(app):
     _, url = app
     FakeClaude.seen.clear()
     events = _sse(url + "/api/chat", {"messages": [{"role": "user", "content": "How does the Bomberman enemy chase the player?"}]})
-    kinds = [e for e, _ in events]
+    kinds = [e for e, _ in events if e != "status"]   # status events (understand/search/write) come and go
     assert kinds[0] == "meta" and kinds[-1] == "done" and "delta" in kinds
-    meta = events[0][1]
+    assert [d["stage"] for e, d in events if e == "status"][:2] == ["understand", "search"]
+    meta = _meta(events)
     assert meta["keywords"] == ["find_path_step", "bfs", "enemy"]
     assert any(s["path"] == "bomberman/ai.py" for s in meta["sources"])
     assert all(s["url"].startswith("https://github.com/") for s in meta["sources"])
@@ -534,7 +539,7 @@ def test_attachments_become_sources(app):
     FakeClaude.seen.clear()
     events = _sse(url + "/api/chat", {"messages": [{"role": "user", "content": "Which project fits this job?"}],
                                       "attachments": [{"name": "job.docx", "start": 1, "end": 9, "text": "We need Python and FastAPI."}]})
-    meta = events[0][1]
+    meta = _meta(events)
     assert meta["sources"][0]["kind"] == "upload" and meta["sources"][0]["n"] == 1
     assert 'repo="upload" path="job.docx"' in FakeClaude.seen[-1]["messages"][-1]["content"]
 
@@ -623,7 +628,7 @@ def test_a_number_picks_the_option_from_the_last_answer(app):
     events = _sse(url + "/api/chat", {"messages": convo + [{"role": "user", "content": "2"}]})
     sent = FakeClaude.seen[-1]["messages"][-1]["content"]
     assert 'picked option 2' in sent and "Offline Sync" in sent and "Reply in Hebrew" in sent
-    assert all(s["repo"] == "fitvision-ai" for s in events[0][1]["sources"])
+    assert all(s["repo"] == "fitvision-ai" for s in _meta(events)["sources"])
 
 
 def test_temporary_chat_feedback_and_forget_me(app, tmp_path):
@@ -693,13 +698,13 @@ def test_folder_chats_answer_from_the_folder_files(app):
     events = _sse(url + "/api/chat", {"folder": {"name": "תקשורת", "files": 12, "instructions": "explain like a TA"},
                                       "attachments": [{"name": "lecture3.pdf", "start": 1, "end": 40, "text": "TCP three-way handshake: SYN, SYN-ACK, ACK."}],
                                       "messages": [{"role": "user", "content": "מה זה לחיצת יד משולשת?"}]})
-    sources = events[0][1]["sources"]
+    sources = _meta(events)["sources"]
     assert [s["kind"] for s in sources] == ["upload"]  # no GitHub excerpts crowding the folder's files
     system = FakeClaude.seen[-1]["system"]
     assert "<folder>" in system and "תקשורת" in system and "explain like a TA" in system
     # naming a project inside a folder still brings in that project
     events = _sse(url + "/api/chat", {"folder": {"name": "x", "files": 1}, "messages": [{"role": "user", "content": "How does Bomberman's enemy chase the player?"}]})
-    assert any(s["repo"] == "bomberman" for s in events[0][1]["sources"])
+    assert any(s["repo"] == "bomberman" for s in _meta(events)["sources"])
 
 
 def test_questions_about_every_project_cover_every_project():
@@ -717,7 +722,7 @@ def test_follow_up_after_an_all_projects_question_stays_on_all(app):
     events = _sse(url + "/api/chat", {"messages": [{"role": "user", "content": "מבנה נתונים של כל הפרויקטים"},
                                                    {"role": "assistant", "content": "..."},
                                                    {"role": "user", "content": "ומה עם הבדיקות?"}]})
-    assert len({s["repo"] for s in events[0][1]["sources"]}) >= 8
+    assert len({s["repo"] for s in _meta(events)["sources"]}) >= 8
 
 
 def test_compare_and_recruiter_questions_get_the_right_projects():
@@ -753,3 +758,138 @@ def test_intent_hints_and_long_chat_memory(app):
     sent = FakeClaude.seen[-1]["messages"][-1]["content"]
     assert "Earlier in this conversation the user also asked" in sent and "question number 0" in sent
     assert "numbered steps" in sent and 'url="https://github.com/' in sent
+
+
+# ------------------------------------------------------------------ investigation, verification, history, metrics
+def test_investigation_is_bounded_and_gathers_more_evidence():
+    from yakovllm import investigate
+    ix = Index.load(ROOT / "data" / "kb.json")
+    q = "בדוק את כל הפרויקטים שלי ומצא סיכוני אבטחה"
+    assert investigate.classify(q) == "security"
+    base = ix.answer_context(q)
+    hits, inv = investigate.run(ix, q, base, [])
+    assert len(hits) <= investigate.MAX_SOURCES_WIDE and inv.searched <= investigate.MAX_SUBQUERIES
+    assert len({h.chunk["repo"] for h in hits}) == len(ix.project_keys())  # every project looked at
+    paths = [h.chunk["path"].lower() for h in hits]
+    assert sum("security" in p or "auth" in p for p in paths) >= 2 and sum("config" in p or "render.yaml" in p for p in paths) >= 2
+    # a deadline already past: it stops at once and says why
+    hits2, inv2 = investigate.run(ix, q, base, [], deadline=0)
+    assert inv2.searched == 0 and inv2.stopped == "time" and len(hits2) <= len(base)
+    # impact questions follow the code graph from the functions found
+    q3 = "מי קורא לפונקציה find_path_step בבומברמן ומה ייפגע אם אשנה אותה?"
+    assert investigate.classify(q3) == "impact"
+    hits3, inv3 = investigate.run(ix, q3, ix.answer_context(q3), ["bomberman"])
+    assert all(h.chunk["repo"] == "bomberman" for h in hits3)
+    assert inv3.expanded >= 1 and any("(graph)" in h.terms for h in hits3)
+    assert investigate.classify("מה זה bomberman?") is None
+
+
+def test_symbol_cards_separate_tests_from_callers():
+    ix = Index.load(ROOT / "data" / "kb.json")
+    cards = [c for c in ix.chunks if c["repo"] == "bomberman" and c["kind"] == "symbol" and c["title"].endswith("find_path_step")]
+    assert cards
+    text = cards[0]["text"]
+    assert "Used in (by name" in text and "Tested by (by name): tests/" in text
+
+
+def test_verify_flags_invented_files_functions_and_citations():
+    from yakovllm import verify
+    ix = Index.load(ROOT / "data" / "kb.json")
+    sources = [{"repo": "bomberman", "path": "bomberman/ai.py"}, {"repo": "bomberman", "path": "README.md"}]
+    good = "The chase is in `bomberman/ai.py` via `find_path_step()` [1], see `json.loads()` too [2]."
+    assert verify.check(good, sources, ix)["warnings"] == []
+    bad = "It lives in `bomberman/pathfinder.py` and calls `astar_search()` [3]."
+    w = verify.check(bad, sources, ix)["warnings"]
+    assert len(w) == 3 and "[3]" in w[0] and "pathfinder.py" in w[1] and "astar_search()" in w[2]
+
+
+def test_server_sends_stages_verification_and_metrics(app):
+    _, url = app
+    events = _sse(url + "/api/chat", {"messages": [{"role": "user", "content": "How does the Bomberman enemy chase the player?"}]})
+    kinds = [e for e, _ in events]
+    assert "verify" in kinds and kinds.index("verify") < kinds.index("done")
+    done = [d for e, d in events if e == "done"][0]
+    assert done["first_token_ms"] is not None and done["ms"] >= done["first_token_ms"]
+    health = json.load(urllib.request.urlopen(url + "/api/health"))
+    m = health["metrics"]
+    assert m["chats"] >= 1 and m["total_ms_p50"] is not None
+    assert not any(isinstance(v, str) and "Bomberman" in v for v in m.values())  # counts and times only, no content
+    inv_events = _sse(url + "/api/chat", {"messages": [{"role": "user", "content": "Find the security risks in all my projects"}]})
+    meta = _meta(inv_events)
+    assert meta["investigation"]["kind"] == "security" and len(meta["projects"]) >= 5
+    assert any(d.get("stage") == "investigate" for e, d in inv_events if e == "status")
+
+
+def test_rewrite_runs_only_when_it_can_help():
+    from yakovllm import llm
+    assert llm.needs_rewrite("איך המערכת מזהה הונאות?") and llm.needs_rewrite("How are alerts pushed live?")
+    assert not llm.needs_rewrite("What does find_path_step() do?") and not llm.needs_rewrite("2")
+    assert not llm.needs_rewrite("explain server.py please")
+
+
+def test_history_chunks_are_marked_and_found_for_change_questions(monkeypatch):
+    from yakovllm import history
+    from yakovllm.search import wants_history
+    calls = []
+
+    def api(url):
+        calls.append(url)
+        if url.endswith("per_page=15"):
+            return [{"sha": f"abc{i}def0", "commit": {"message": f"Change {i}\n\nbody", "author": {"name": "Yakov", "date": f"2026-11-2{i}T10:00:00Z"}}} for i in range(5)]
+        return {"files": [{"filename": "bomberman/ai.py", "status": "modified", "additions": 3, "deletions": 1}]}
+    chunks = history.fetch("yakov-ashgar27/Bomberman", "bomberman", "Bomberman", api=api)
+    assert len(chunks) == 2 and chunks[0]["path"] == "(history)" and "PAST changes" in chunks[0]["text"]
+    assert "bomberman/ai.py (modified, +3/-1)" in chunks[0]["text"] and len(calls) == 1 + 5
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    assert history.fetch("x/y", "y", "Y") is None  # no token: keep what we had
+    assert wants_history("מה השתנה השבוע ב-FitVision?") and wants_history("What changed recently?")
+    kb = json.loads((ROOT / "data" / "kb.json").read_text(encoding="utf-8"))
+    kb["chunks"] = kb["chunks"] + chunks
+    ix = Index(kb)
+    ids = [h.chunk["id"] for h in ix.answer_context("מה השתנה לאחרונה בבומברמן?")]
+    assert "bomberman:(history):1" in ids
+    assert all(h.chunk["kind"] != "history" for h in ix.answer_context("How does the enemy chase the player in bomberman?"))
+
+
+def test_sync_keeps_going_when_one_repo_fails(tmp_path, monkeypatch):
+    from yakovllm import ingest
+    from yakovllm.sync import GitHubSync
+    good = tmp_path / "good"
+    (good / "src").mkdir(parents=True)
+    (good / "README.md").write_text("# Good\nA project.", encoding="utf-8")
+    (good / "src" / "app.py").write_text("def run():\n    return 1\n", encoding="utf-8")
+    monkeypatch.setattr(ingest, "list_user_repos_meta", lambda u: [
+        {"full_name": "me/good", "pushed_at": "1", "description": "", "homepage": "", "stars": 0},
+        {"full_name": "me/broken", "pushed_at": "1", "description": "", "homepage": "", "stars": 0}])
+
+    def clone(name):
+        if name.endswith("broken"):
+            raise RuntimeError("clone failed")
+        return good
+    monkeypatch.setattr(ingest, "clone", clone)
+    kb_path = tmp_path / "kb.json"
+    result = GitHubSync("me", kb_path).check(force=True)
+    assert result["added"] == ["good"] and "broken" in result["failed"][0]
+    assert any(c["repo"] == "good" for c in json.loads(kb_path.read_text())["chunks"])
+
+
+def test_held_out_questions_stay_above_floor():
+    sys.path.insert(0, str(ROOT / "eval"))
+    from run_eval import evaluate
+    ix = Index.load(ROOT / "data" / "kb.json")
+    for name in ("heldout.json", "heldout2.json", "heldout3.json"):
+        qs = json.loads((ROOT / "eval" / name).read_text(encoding="utf-8"))
+        assert evaluate(ix, qs)["all"]["hit@5"] >= 0.6, name
+
+
+def test_secrets_are_blanked_before_indexing_and_zip_bombs_refused(tmp_path):
+    from yakovllm import extract, ingest
+    text = 'GEMINI_API_KEY = "AIza' + "A" * 35 + '"\ntoken = "ghp_' + "b" * 36 + '"\nnormal = "hello"\n'
+    clean, n = ingest.redact(text)
+    assert n == 2 and "AIza" not in clean and "ghp_" not in clean and '"hello"' in clean
+    (tmp_path / "app.py").write_text(text, encoding="utf-8")
+    meta, chunks = ingest.ingest_repo(tmp_path, "leaky")
+    assert not any("AIza" in c["text"] or "ghp_" in c["text"] for c in chunks)
+    bomb = _zip({"word/document.xml": "<w:document xmlns:w='x'>" + " " * (extract.MAX_UNZIPPED + 10) + "</w:document>"})
+    with pytest.raises(extract.ExtractError):
+        extract.extract("bomb.docx", bomb)

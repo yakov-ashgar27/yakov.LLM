@@ -1,0 +1,17 @@
+[
+ {"q": "איך GuardStream מייצר עסקאות מדומות לבדיקה?", "expect": ["guardstream:backend/app/simulator/generator.py", "guardstream:backend/app/simulator/catalog.py"]},
+ {"q": "איפה GuardStream מתחבר ל-Redis?", "expect": ["guardstream:backend/app/redis_client.py"]},
+ {"q": "איך WiFi-Doctor מודד את מצב המחשב (מעבד וזיכרון)?", "expect": ["wifi-doctor:backend/app/engine/system_monitor.py"]},
+ {"q": "איך WiFi-Doctor שומר תקלות שהתגלו?", "expect": ["wifi-doctor:backend/app/routers/incidents.py", "wifi-doctor:backend/app/engine/recorder.py", "wifi-doctor:frontend/src/components/IncidentTable.tsx"]},
+ {"q": "איך PulsePort מתחבר למקורות נתונים חיצוניים בצורה בטוחה?", "expect": ["pulseport-analytics:backend/app/connectors/safety.py", "pulseport-analytics:backend/app/connectors/service.py"]},
+ {"q": "איך PulsePort יוצר נתוני דוגמה?", "expect": ["pulseport-analytics:backend/app/seed/generators.py", "pulseport-analytics:backend/scripts/make_samples.py", "pulseport-analytics:backend/app/seed/maritime_seeder.py"]},
+ {"q": "איך DocMind שומר מסמכים במכשיר?", "expect": ["docmind:mobile/js/core/db.js", "docmind:mobile/js/core/local.js", "docmind:mobile/js/store.js"]},
+ {"q": "איך עובד הניווט בין המסכים באפליקציה של DocMind?", "expect": ["docmind:mobile/js/router.js", "docmind:frontend/js/router.js"]},
+ {"q": "איך FeatureLedger מוחק פיצ'רים בבטחה?", "expect": ["featureledger-feature-p-l-safe-deprecation-radar:web/app/sunset/page.tsx", "featureledger-feature-p-l-safe-deprecation-radar:backend/app/api/guard.py", "featureledger-feature-p-l-safe-deprecation-radar:docs/ROLLOUT.md"]},
+ {"q": "איך מתבצעת ההתחברות ב-FeatureLedger?", "expect": ["featureledger-feature-p-l-safe-deprecation-radar:backend/app/api/auth.py", "featureledger-feature-p-l-safe-deprecation-radar:web/app/login/page.tsx", "featureledger-feature-p-l-safe-deprecation-radar:web/components/Auth.tsx"]},
+ {"q": "איך FitVision מגן על הסיסמאות של המשתמשים?", "expect": ["fitvision-ai:server/app/security.py"]},
+ {"q": "איך FitVision מזהה את התנוחה מהמצלמה בלי לתקוע את הדף?", "expect": ["fitvision-ai:poc/src/pose.worker.ts", "fitvision-ai:client/src/engine/pose.worker.ts"]},
+ {"q": "איך מופיעה המפה הקטנה במשחק המפה משקרת?", "expect": ["the-map-lies:src/components/Minimap.tsx"]},
+ {"q": "איך מתקינים את המשחק המפה משקרת כאפליקציה?", "expect": ["the-map-lies:src/hooks/useInstallPrompt.ts", "the-map-lies:public/sw.js"]},
+ {"q": "איך בומברמן משמיע צלילים?", "expect": ["bomberman:bomberman/sound.py"]}
+]

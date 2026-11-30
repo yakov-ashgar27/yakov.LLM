@@ -35,13 +35,16 @@
     let p = v.getUint32(eocd + 16, true);
     const dec = new TextDecoder();
     const files = {};
+    let total = 0;
     for (let n = 0; n < count; n++) {
-      const method = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true);
+      const method = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true), unpacked = v.getUint32(p + 24, true);
       const nameLen = v.getUint16(p + 28, true), extraLen = v.getUint16(p + 30, true), commentLen = v.getUint16(p + 32, true);
       const local = v.getUint32(p + 42, true);
       const name = dec.decode(new Uint8Array(buf, p + 46, nameLen));
       p += 46 + nameLen + extraLen + commentLen;
       if (!want(name)) continue;
+      total += unpacked;  // declared unpacked size: refuse zip bombs before inflating anything
+      if (unpacked > 20 * 1024 * 1024 || total > 80 * 1024 * 1024) throw new Error('הקובץ גדול מדי אחרי פריסה');
       const lnl = v.getUint16(local + 26, true), lel = v.getUint16(local + 28, true);
       const data = new Uint8Array(buf, local + 30 + lnl + lel, size);
       files[name] = dec.decode(method === 0 ? data : await inflate(data));

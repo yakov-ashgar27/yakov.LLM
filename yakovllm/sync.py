@@ -19,7 +19,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-from . import ingest
+from . import history, ingest
 
 
 class GitHubSync:
@@ -66,11 +66,20 @@ class GitHubSync:
                 old = repos.get(key)
                 if old and not force and old.get("pushed_at") == m["pushed_at"]:
                     continue
-                path = ingest.clone(m["full_name"])
-                extra = {k: m[k] for k in ("pushed_at", "description", "homepage", "stars")}
-                meta, cs = ingest.ingest_repo(path, name, extra)
+                # one repo failing (clone error, unreadable commit) must not stop the others:
+                # it keeps its previous chunks and the failure is reported
+                try:
+                    path = ingest.clone(m["full_name"])
+                    extra = {k: m[k] for k in ("pushed_at", "description", "homepage", "stars")}
+                    meta, cs = ingest.ingest_repo(path, name, extra)
+                except Exception as e:  # noqa: BLE001
+                    result.setdefault("failed", []).append(f"{key}: {type(e).__name__}: {e}"[:200])
+                    continue
+                hist = history.fetch(m["full_name"], key, meta.get("title") or name)
+                if hist is None:  # no token or GitHub refused: keep the history we had
+                    hist = [c for c in chunks_by_repo.get(key, []) if c.get("path") == history.PATH]
                 repos[key] = meta
-                chunks_by_repo[key] = cs
+                chunks_by_repo[key] = cs + hist
                 result["updated" if old else "added"].append(key)
 
             for key, r in list(repos.items()):
@@ -79,7 +88,7 @@ class GitHubSync:
                     chunks_by_repo.pop(key, None)
                     result["removed"].append(key)
 
-            changed = any(result.values())
+            changed = any(v for k, v in result.items() if k != "failed")
             if changed or not self.kb_path.exists():
                 ordered = sorted(repos.values(), key=lambda r: r.get("pushed_at") or r.get("committed_at") or "", reverse=True)
                 chunks = [c for r in ordered for c in chunks_by_repo.get(r["key"], [])]

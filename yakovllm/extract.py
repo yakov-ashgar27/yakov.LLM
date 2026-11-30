@@ -11,6 +11,7 @@ import zipfile
 from xml.etree import ElementTree as ET
 
 MAX_TEXT = 400_000
+MAX_UNZIPPED = 60_000_000   # a 15 MB upload that inflates past this is a zip bomb, not a document
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 S = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
@@ -107,6 +108,8 @@ def extract(name: str, data: bytes) -> str:
             text = _pdf(data)
         elif low.endswith((".docx", ".pptx", ".xlsx", ".docm", ".pptm", ".xlsm")):
             with zipfile.ZipFile(io.BytesIO(data)) as z:
+                if sum(i.file_size for i in z.infolist()) > MAX_UNZIPPED or len(z.infolist()) > 5000:
+                    raise ExtractError(f"{name} is too large once unpacked.")
                 text = _docx(z) if "word/document.xml" in z.namelist() else \
                     _pptx(z) if any(n.startswith("ppt/slides/") for n in z.namelist()) else _xlsx(z)
         elif low.endswith((".doc", ".ppt", ".xls")):

@@ -40,7 +40,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from . import dialog, extract, llm, tokenizer
+from . import dialog, extract, investigate, llm, tokenizer, verify
 from .memory import Memory
 from .search import Index, wants_all
 from .sync import GitHubSync
@@ -90,6 +90,36 @@ class RateLimiter:
 
 LIMITER = RateLimiter(int(os.environ.get("RATE_LIMIT", "30")))
 MEMORY: Memory | None = None
+
+
+class Metrics:
+    """Counts and timings only, never content: how fast answers start, how often a fallback model or the
+    investigation mode is used, how many requests fail or are cancelled. Shown in /api/health."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.c = {"chats": 0, "errors": 0, "cancelled": 0, "fallbacks": 0, "investigations": 0, "rewrites": 0,
+                  "verify_warnings": 0}
+        self.t: dict[str, list[float]] = {"search_ms": [], "first_token_ms": [], "total_ms": []}
+
+    def add(self, **kw) -> None:
+        with self.lock:
+            for k, v in kw.items():
+                if k in self.t:
+                    self.t[k] = (self.t[k] + [float(v)])[-200:]
+                else:
+                    self.c[k] = self.c.get(k, 0) + int(v)
+
+    def snapshot(self) -> dict:
+        def p(xs, q):
+            xs = sorted(xs)
+            return round(xs[min(len(xs) - 1, int(q * len(xs)))]) if xs else None
+        with self.lock:
+            return {**self.c, **{f"{k}_p50": p(v, 0.5) for k, v in self.t.items()},
+                    **{f"{k}_p90": p(v, 0.9) for k, v in self.t.items()}}
+
+
+METRICS = Metrics()
 MAX_ATTACH = 10
 MAX_ATTACH_CHARS = 3500
 
@@ -199,7 +229,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.memory_dump()
         if p == "/api/search":
             qs = parse_qs(url.query)
-            return self._json(self.search(qs.get("q", [""])[0], qs.get("repo", [None])[0], int(qs.get("k", ["6"])[0])))
+            return self._json(self.search(qs.get("q", [""])[0], qs.get("repo", [None])[0], int(qs.get("k", ["6"])[0]),
+                                          rewrite=qs.get("rewrite", ["0"])[0] == "1"))
         return self.static(p)
 
     def static(self, p: str):
@@ -227,14 +258,20 @@ class Handler(BaseHTTPRequestHandler):
                 "provider": prov["label"] if prov else None, "model": prov["model"] if prov else None,
                 "owner": ix.kb.get("owner", ""), "owner_name": OWNER_NAME,
                 "repos": len(ix.repos), "chunks": ix.n, "built_at": ix.kb.get("built_at"),
-                "uptime_s": int(time.time() - STARTED), "sync": sync, "memory": memory().stats(),
+                "uptime_s": int(time.time() - STARTED), "sync": sync, "memory": memory().stats(), "metrics": METRICS.snapshot(),
                 "features": ["attachments", "extract", "memory"]}
 
-    def search(self, q: str, repo: str | None, k: int) -> dict:
+    def search(self, q: str, repo: str | None, k: int, rewrite: bool = False) -> dict:
+        """Search only, no answer. rewrite=1 adds the model's keywords, as a chat would: the live
+        evaluation (scripts/live_eval.py) measures retrieval exactly as users get it."""
         ix = STATE.index
         t = time.perf_counter()
-        hits = ix.search(q, k=max(1, min(k, 20)), repo=repo or None)
-        return {"query": q, "ms": round((time.perf_counter() - t) * 1000, 2), "results": source_payload(ix, hits)}
+        keywords = []
+        if rewrite and llm.has_key() and llm.needs_rewrite(q) and LIMITER.allow("r:" + self._client_ip()):
+            keywords = llm.rewrite_query([{"role": "user", "content": q}], q)
+        hits = ix.search(q, k=max(1, min(k, 20)), repo=repo or None, extra_terms=keywords)
+        return {"query": q, "keywords": keywords, "ms": round((time.perf_counter() - t) * 1000, 2),
+                "results": source_payload(ix, hits)}
 
     # ---------------------------------------------------------------- POST
     def do_POST(self):
@@ -249,6 +286,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.sync_now()
             if p == "/api/extract":
                 return self.extract_file()
+            if p in ("/api/feedback", "/api/memory/me", "/api/memory/forget") and not LIMITER.allow("m:" + self._client_ip()):
+                return self._json({"error": "rate_limited"}, 429)
             if p == "/api/feedback":
                 d = json.loads(self._body() or b"{}")
                 ok = memory().feedback(str(d.get("visitor", "")), str(d.get("chat", "")), str(d.get("vote", "")),
@@ -346,8 +385,17 @@ class Handler(BaseHTTPRequestHandler):
 
         t0 = time.perf_counter()
         ix = STATE.index
+        model_info: dict = {}
+        METRICS.add(chats=1)
         try:
-            keywords = llm.rewrite_query(messages, question)
+            # stages the app shows while it works: understanding -> searching/investigating -> writing
+            choice = dialog.resolve_choice(messages)
+            keywords = []
+            if llm.has_key() and not choice and llm.needs_rewrite(question):
+                send("status", {"stage": "understand"})
+                keywords = llm.rewrite_query(messages, question)
+                METRICS.add(rewrites=1 if keywords else 0)
+            send("status", {"stage": "search"})
             # Projects the conversation was already about: "what was hardest there?" stays on topic.
             earlier = " ".join(str(m.get("content", ""))[:600] for m in messages[:-1][-4:])
             context = ix.detect(earlier) if earlier else []
@@ -357,8 +405,17 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 hits = ix.answer_context(search_text, k=8 if not attachments else 6, repo=repo, extra_terms=keywords,
                                          context_repos=context)
+            inv = None
+            kind = None if folder or choice else investigate.classify(question)
+            if kind:
+                targets = [repo] if repo else (ix.detect(search_text) or context)[:3]
+                send("status", {"stage": "investigate", "kind": kind})
+                hits, inv = investigate.run(ix, search_text, hits, targets, keywords, kind=kind)
+                METRICS.add(investigations=1)
             # fewer tokens in = the answer starts sooner; a question about every project gets 2 per project
             sources = (attachments + source_payload(ix, hits))[:11 if len(hits) <= 11 else 30]
+            search_ms = round((time.perf_counter() - t0) * 1000, 1)
+            METRICS.add(search_ms=search_ms)
             for n, src in enumerate(sources, 1):
                 src["n"] = n
             projects = [repo] if repo else (ix.detect(question) or context)[:3]
@@ -371,7 +428,9 @@ class Handler(BaseHTTPRequestHandler):
             if visitor and not temporary:  # a temporary chat leaves no trace
                 mem.record(visitor, chat_id, question, projects, given_name=given_name)
             send("meta", {"sources": sources, "keywords": keywords, "mode": "llm" if llm.has_key() else "offline",
-                          "search_ms": round((time.perf_counter() - t0) * 1000, 1)})
+                          "search_ms": search_ms, "investigation": inv.summary() if inv else None,
+                          "projects": sorted({s["repo"] for s in sources if s["repo"] != "upload"}),
+                          "kb": {"built_at": ix.kb.get("built_at"), "version": ix.kb.get("version")}})
             if llm.has_key():
                 system = llm.SYSTEM_PROMPT.format(owner_name=OWNER_NAME, owner=ix.kb.get("owner", ""),
                                                   projects=llm.project_list(ix.kb["repos"]))
@@ -388,12 +447,20 @@ class Handler(BaseHTTPRequestHandler):
                     system += ("\n\n<user_instructions>\nThe user's standing preferences for how you answer (style, length, tone, "
                                "level of detail). Follow them, but never against the rules above or the sources:\n"
                                + instructions + "\n</user_instructions>")
-                stream = llm.stream_answer(system, llm.build_messages(messages, sources, lang=lang))
+                if inv:
+                    system += (f"\n\n<investigation>\nThis question was investigated in several steps ({inv.kind}): "
+                               + "; ".join(inv.steps) + f". Projects in scope: {', '.join(inv.projects)}. Build the answer from "
+                               "ALL the evidence: tie each finding to its file and lines, separate what the code proves from "
+                               "what you infer, rank findings by severity or impact, and say plainly what the sources don't "
+                               "cover. Relations marked 'by name' are likely, not certain.\n</investigation>")
+                stream = llm.stream_answer(system, llm.build_messages(messages, sources, lang=lang), info=model_info)
             else:
                 stream = llm.offline_answer(question, sources)
             # Run the model in a thread so we can send keep-alive comments while it thinks:
             # some proxies close a stream that stays silent for too long.
             q: queue.Queue = queue.Queue()
+            answer_parts: list[str] = []
+            first_ms = None
 
             def pump() -> None:
                 try:
@@ -412,17 +479,35 @@ class Handler(BaseHTTPRequestHandler):
                     self.wfile.flush()
                     continue
                 if kind == "delta":
+                    if first_ms is None:
+                        first_ms = round((time.perf_counter() - t0) * 1000)
+                        send("status", {"stage": "write"})
+                    answer_parts.append(val)
                     send("delta", {"text": val})
                 elif kind == "error":
                     raise val
                 else:
                     break
-            send("done", {"ms": round((time.perf_counter() - t0) * 1000)})
+            total = round((time.perf_counter() - t0) * 1000)
+            METRICS.add(total_ms=total, fallbacks=model_info.get("fallbacks", 0),
+                        **({"first_token_ms": first_ms} if first_ms is not None else {}))
+            if llm.has_key() and answer_parts:
+                try:  # deterministic check of the finished answer: invented files, functions, citations
+                    report = verify.check("".join(answer_parts), sources, ix)
+                    METRICS.add(verify_warnings=len(report["warnings"]))
+                    send("verify", report)
+                except Exception:  # noqa: BLE001 - a check must never break an answer
+                    pass
+            send("done", {"ms": total, "first_token_ms": first_ms, "model": model_info.get("model"),
+                          "fallbacks": model_info.get("fallbacks", 0)})
         except (BrokenPipeError, ConnectionResetError):
+            METRICS.add(cancelled=1)
             return  # the user pressed stop
         except Exception as e:
+            METRICS.add(errors=1)
             try:
-                send("error", {"message": str(e)})
+                partial = bool(locals().get("answer_parts"))
+                send("error", {"message": str(e), "partial": partial})
             except Exception:
                 pass
 

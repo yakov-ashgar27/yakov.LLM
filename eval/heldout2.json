@@ -1,0 +1,17 @@
+[
+ {"q": "איך GuardStream מחשב ציון סיכון לעסקה?", "expect": ["guardstream:backend/app/engine/scorer.py", "guardstream:backend/app/engine/rules.py"]},
+ {"q": "Which machine learning model does GuardStream use?", "expect": ["guardstream:backend/app/engine/ml_model.py"]},
+ {"q": "איך WiFi-Doctor מריץ מבחן עומס על הרשת?", "expect": ["wifi-doctor:backend/app/engine/stress_test.py", "wifi-doctor:backend/app/routers/stress.py"]},
+ {"q": "How does WiFi-Doctor decide the final verdict about the connection?", "expect": ["wifi-doctor:backend/app/engine/analyzer.py", "wifi-doctor:frontend/src/components/VerdictBanner.tsx"]},
+ {"q": "איך PulsePort עושה ניתוח בייסיאני לניסויים?", "expect": ["pulseport-analytics:backend/app/stats_engine/bayesian.py"]},
+ {"q": "How does PulsePort detect the columns of an uploaded CSV?", "expect": ["pulseport-analytics:frontend/src/lib/data/detect.ts", "pulseport-analytics:frontend/src/lib/data/csv.ts"]},
+ {"q": "איך DocMind מצפין את הכספת של המסמכים?", "expect": ["docmind:mobile/js/core/vault.js", "docmind:mobile/js/vault.js", "docmind:frontend/js/vault.js"]},
+ {"q": "Where is DocMind's architecture described?", "expect": ["docmind:docs/ARCHITECTURE.md"]},
+ {"q": "איך FeatureLedger מחשב רווח והפסד לכל פיצ'ר?", "expect": ["featureledger-feature-p-l-safe-deprecation-radar:backend/app/core/pnl.py", "featureledger-feature-p-l-safe-deprecation-radar:backend/app/api/pnl.py"]},
+ {"q": "How are roles and permissions enforced in FeatureLedger?", "expect": ["featureledger-feature-p-l-safe-deprecation-radar:backend/app/auth/rbac.py"]},
+ {"q": "איך FitVision סופר חזרות בתרגיל?", "expect": ["fitvision-ai:poc/src/repCounter.ts", "fitvision-ai:client/src/engine/engine.ts"]},
+ {"q": "Where does FitVision write its audit log?", "expect": ["fitvision-ai:server/app/audit.py"]},
+ {"q": "איך המפה משקרת מייצרת שלבים חדשים?", "expect": ["the-map-lies:src/utils/levelGenerator.ts"]},
+ {"q": "Where are high scores saved in Bomberman?", "expect": ["bomberman:bomberman/highscores.py"]},
+ {"q": "איך בומברמן מצייר את המסך?", "expect": ["bomberman:bomberman/renderer.py"]}
+]

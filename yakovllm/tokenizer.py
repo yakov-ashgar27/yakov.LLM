@@ -110,10 +110,19 @@ GLOSSARY = {
     "התראות": ["alert", "alerts", "notification"], "התראה": ["alert", "notification"], "זיהוי": ["detect", "detection"],
     "הונאה": ["fraud"], "הונאות": ["fraud"], "סיכון": ["risk", "score"], "ציון": ["score"],
     "כניסה": ["entry", "main", "login"], "ראשי": ["main", "core"], "ליבה": ["core", "engine"], "מנוע": ["engine"],
+    # English question words for Hebrew documents (several projects document in Hebrew)
+    "requirements": ["requirements", "דרישות", "srs"], "stories": ["סיפורי", "סיפור"], "story": ["סיפור", "סיפורי"],
+    "analysis": ["ניתוח"], "specification": ["אפיון", "srs"], "spec": ["אפיון", "srs"], "risks": ["סיכונים", "risk"],
+    "schedule": ["לוח", "זמנים"], "presentation": ["מצגת"], "summary": ["סיכום"],
     # English synonyms: question words that differ from the words used in the code
     "migrations": ["alembic", "migration"], "background": ["job", "worker", "rq"],
     "hashed": ["argon2", "hash"], "hashing": ["argon2", "hash"], "shortest": ["bfs"],
 }
+
+# general vocabulary first; the project-specific words above win where both have an entry
+from .hebrew_terms import entries as _general_terms  # noqa: E402
+
+GLOSSARY = {**{k: v for k, v in _general_terms().items() if k not in GLOSSARY}, **GLOSSARY}
 
 REPO_ALIASES = {  # extra names people use; repo names and titles are added automatically (repo_aliases)
     "bomberman": ["bomberman", "בומברמן", "בומבמן", "pygame"],

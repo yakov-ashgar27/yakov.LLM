@@ -33,6 +33,15 @@ TEST_WORDS = {"test", "tests", "pytest", "vitest", "בדיקה", "בדיקות",
 MAX_PER_FILE = 2
 CARD_KINDS = {"symbol", "file"}   # fact cards about a file get their own per-file budget beside its code
 FACTS_PATH = "(project facts)"
+SYNTHETIC = {"(overview)", "(project facts)"}   # summaries we wrote: one per project in a result list is enough
+NAME_BOOST = 1.4      # the question names this file or function ("the-map-lies page", "find_path")
+HOW_BOOST = 1.15      # "how does X work": the code itself beats prose about it
+DERIVED_PENALTY = 0.85  # slide decks and presentation copies repeat the docs
+HOW = re.compile(r"\bhow (?:does|do|is)\b|\bimplement|\balgorithm|איך|כיצד|מימוש|ממומש|אלגוריתם", re.I)
+HISTORY_PATH = "(history)"
+HISTORY_Q = re.compile(r"השתנה|השתנו|שינויים אחרונים|מה חדש|לאחרונה|השבוע|החודש|היסטוריה|קומיט|commit|history|changed|"
+                       r"\brecent(?:ly)?\b|this week|last week|what's new|what is new|changelog", re.I)
+DERIVED = re.compile(r"(^|/)(presentation|slides)/", re.I)
 PER_PROJECT = 2       # excerpts per project when a question covers many projects
 # "all the projects", "of all of them", "each project": the answer must cover every project
 ALL_PROJECTS = re.compile(r"כל ה?פרויקטים|כל אחד מה?פרויקטים|בכל אחד|לכל אחד|של כולם|כולם|לכולם|בכולם|בכל ה?פרויקטים|"
@@ -45,6 +54,10 @@ COMPARE = re.compile(r"השוו|השווה|השוואה|לעומת|ההבדל|ה
 # "why hire Yakov?", "what are his skills?": every project's summary, not three random excerpts
 ABOUT_HIM = re.compile(r"לגייס|מגייס|גיוס|כישור|חוזק|ניסיון|קורות חיים|למה כדאי|מה הוא יודע|במה הוא טוב|\bhire\b|\bhiring\b|"
                        r"\brecruit|\bskills?\b|\bstrengths?\b|\bexperience\b|\bresume\b|\bcv\b|why should", re.I)
+
+
+def wants_history(text: str) -> bool:
+    return bool(HISTORY_Q.search(text or ""))
 
 
 def wants_compare(text: str) -> bool:
@@ -99,6 +112,12 @@ class Index:
             for t, tf in counts.items():
                 self.postings[t].append((i, tf))
         self.by_id = {c["id"]: c for c in self.chunks}
+        # the squashed name of each chunk's file (and symbol), to spot questions that name it
+        self.names: list[tuple[str, str]] = []
+        for c in self.chunks:
+            stem = c["path"].rsplit("/", 1)[-1].rsplit(".", 1)[0] if not c["path"].startswith("(") else ""
+            sym = c["title"].split("›")[-1].strip().split(".")[-1] if c["kind"] == "symbol" else ""
+            self.names.append((tokenizer.squash(stem), tokenizer.squash(sym)))
         self.n = len(self.chunks)
         self.avg_len = (sum(self.lengths) / self.n) if self.n else 1.0
 
@@ -121,6 +140,9 @@ class Index:
         focus = set(self.detect(query)) if not repo else set()
         context = set(context_repos or []) if not repo and not focus else set()
         wants_tests = bool(TEST_WORDS & set(terms)) or "test_" in query.lower()
+        how = bool(HOW.search(query))
+        past = wants_history(query)
+        sq = tokenizer.squash(query)
         scores: dict[int, float] = defaultdict(float)
         matched: dict[int, list[str]] = defaultdict(list)
         for term, qtf in q.items():
@@ -145,14 +167,24 @@ class Index:
                 s *= README_BOOST
             if not wants_tests and is_test_path(c["path"]):
                 s *= TEST_PENALTY
+            stem, sym = self.names[i]
+            if (len(stem) >= 5 and stem in sq) or (len(sym) >= 5 and sym in sq):
+                s *= NAME_BOOST
+            if how and c["kind"] in ("code", "symbol"):
+                s *= HOW_BOOST
+            if DERIVED.search(c["path"]):
+                s *= DERIVED_PENALTY
+            if c["kind"] == "history":  # past changes: only when the question is about them
+                s *= 1.3 if past else 0.5
             ranked.append((s, i))
         ranked.sort(reverse=True)
         out: list[Hit] = []
         per_file: Counter = Counter()
         for s, i in ranked:
             c = self.chunks[i]
-            key = (c["repo"], c["path"], c["kind"] in CARD_KINDS)
-            if per_file[key] >= MAX_PER_FILE:
+            synthetic = c["path"] in SYNTHETIC
+            key = (c["repo"], "(synthetic)" if synthetic else c["path"], c["kind"] in CARD_KINDS)
+            if per_file[key] >= (1 if synthetic or key[2] else MAX_PER_FILE):  # one card per file: the code itself gets the rest
                 continue
             per_file[key] += 1
             out.append(Hit(c, s, sorted(set(matched[i]))))
@@ -202,6 +234,9 @@ class Index:
             wanted += [c["id"] for c in self.chunks if c["path"] == "(all projects)"][:1]
             owner = (self.kb.get("owner") or "").lower()
             wanted += [c["id"] for c in self.chunks if c["repo"] == owner and c["path"].lower() == "readme.md"][:1]
+        if wants_history(query):  # "what changed this week?": the newest commits of the projects in play
+            for t in (targets or self.project_keys()[:6]):
+                wanted += [f"{t}:{HISTORY_PATH}:1"] + ([f"{t}:{HISTORY_PATH}:2"] if targets else [])
         have = {h.chunk["id"] for h in hits}
         pinned = [Hit(self.by_id[i], 0.0, []) for i in dict.fromkeys(wanted) if i in self.by_id and i not in have]
         return pinned + hits

@@ -41,7 +41,7 @@ SKIP_DIRS = {".git", "node_modules", "dist", "build", ".venv", "venv", "__pycach
 SKIP_FILES = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock"}
 JSON_KEEP = {"package.json", "manifest.webmanifest", "tsconfig.json"}
 MAX_BYTES = 200_000
-KB_VERSION = 5          # bump when chunks or metadata change shape: forces a full re-index
+KB_VERSION = 6          # bump when chunks or metadata change shape: forces a full re-index
 IGNORE_FILE = ".yakovllm-ignore"  # optional, in a repo's root: glob patterns of files to skip
 CODE_EXT = {".py", ".pyw", ".ts", ".tsx", ".js", ".mjs", ".jsx", ".html", ".htm", ".css", ".sql", ".sh", ".bat",
             ".java", ".kt", ".c", ".h", ".cpp", ".hpp", ".cs", ".go", ".rs", ".swift", ".php", ".rb",
@@ -211,6 +211,29 @@ def line_counts(path: Path) -> dict:
     return dict(sorted(per.items(), key=lambda kv: -kv[1]))
 
 
+# Credentials that sometimes end up committed by mistake. They are blanked before anything is indexed,
+# so a leaked key never reaches the knowledge base, the model or an answer.
+SECRET_PATTERNS = [
+    re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"),
+    re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"),                       # AWS access key id
+    re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36,}\b"),                      # GitHub tokens
+    re.compile(r"\bgithub_pat_[A-Za-z0-9_]{60,}\b"),
+    re.compile(r"\bsk-(?:ant-|proj-)?[A-Za-z0-9_\-]{32,}\b"),           # Anthropic / OpenAI keys
+    re.compile(r"\bAIza[0-9A-Za-z_\-]{35}\b"),                          # Google API keys
+    re.compile(r"\bAQ\.[A-Za-z0-9_\-]{30,}\b"),                          # Google AI Studio keys
+    re.compile(r"\bxox[baprs]-[A-Za-z0-9\-]{20,}\b"),                    # Slack
+    re.compile(r"\bgsk_[A-Za-z0-9]{40,}\b"),                             # Groq
+]
+
+
+def redact(text: str) -> tuple[str, int]:
+    n = 0
+    for rx in SECRET_PATTERNS:
+        text, k = rx.subn("[REDACTED SECRET]", text)
+        n += k
+    return text, n
+
+
 def ingest_repo(path: Path, fallback_name: str, extra: dict | None = None) -> tuple[dict, list[dict]]:
     info = repo_info(path, fallback_name)
     ignore = ignore_patterns(path)
@@ -224,9 +247,12 @@ def ingest_repo(path: Path, fallback_name: str, extra: dict | None = None) -> tu
         if any(fnmatch.fnmatch(rel, pat) for pat in ignore):
             continue
         try:
-            files[rel] = p.read_text(encoding="utf-8")
+            text, n = redact(p.read_text(encoding="utf-8"))
         except UnicodeDecodeError:
             continue
+        if n:
+            log(f"  {rel}: {n} secret-looking value(s) blanked")
+        files[rel] = text
     repo_key = info["name"].lower()
     chunks = []
     for rel, content in files.items():
