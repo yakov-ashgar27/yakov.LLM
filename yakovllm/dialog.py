@@ -83,3 +83,45 @@ def resolve_choice(messages: list[dict]) -> tuple[int, str] | None:
     if not 1 <= n <= len(options):
         return None
     return n, options[n - 1]
+
+
+# What kind of answer the question wants: each gets a short extra instruction for the model.
+INTENTS = [
+    ("improve", re.compile(r"לשפר|משפר|תשפר|שיפור|שיפורים|חולשות|חסר|ביקורת|הייתי משנה|באגים|בעיות|improve|weakness|missing|critique|refactor|"
+                           r"what would you change|technical debt|bugs?\b", re.I),
+     "This asks for a critique. Think like a senior reviewer: name 3-5 concrete improvements, each tied to real files, "
+     "functions or facts (biggest functions, open TODOs, missing tests, dependencies), say why it matters and how you'd "
+     "do it. Be honest and specific, not generic advice."),
+    ("run", re.compile(r"איך מריצים|להריץ|הרצה|התקנה|להתקין|מתקינים|deploy|פריסה|\bhow (?:do i|to) (?:run|install|start|set ?up)|setup|"
+                       r"getting started", re.I),
+     "This asks how to run it. Give numbered steps with the exact commands in code blocks (from the README, package "
+     "scripts, Dockerfile, docker-compose, .env.example), prerequisites first, and what you should see when it works."),
+    ("architecture", re.compile(r"ארכיטקטורה|איך .{0,20}בנוי|מבנה המערכת|זרימת|תרשים|דיאגרמה|architecture|how is it (?:built|structured)|"
+                                r"diagram|data flow|design", re.I),
+     "This asks about architecture. Explain the layers, entry points and core modules and how a request or action flows "
+     "through them, then add a small Mermaid diagram in a ```mermaid code block (flowchart LR, at most 12 nodes, short "
+     "labels in English, no special characters in node ids)."),
+    ("compare", COMPARE_RE := re.compile(r"השוו|השווה|השוואה|לעומת|ההבדל|הבדלים|\bvs\.?\b|\bversus\b|\bcompar|\bdifference", re.I),
+     "This asks for a comparison. Start with a Markdown table (rows: purpose, stack, architecture, data, tests, "
+     "complexity, what's impressive), then a short verdict on what each shows about the engineer."),
+    ("hire", re.compile(r"לגייס|מגייס|גיוס|כישור|חוזק|למה כדאי|\bhire\b|\bhiring\b|\brecruit|\bskills?\b|\bstrengths?\b|why should", re.I),
+     "This is a recruiter-style question. Answer about Yakov as an engineer: 4-6 strengths, each backed by a concrete "
+     "example from a named project (what he built, a number, a design decision), in plain language a non-engineer can "
+     "follow. Confident, specific, never exaggerated."),
+    ("explain", re.compile(r"איך .{0,25}עובד|תסביר|הסבר|למה|מדוע|how does|explain|why\b", re.I),
+     "This asks how or why something works. Walk through the mechanism step by step, quote the key lines of code, and "
+     "explain the design choice behind it and what the alternative would have been."),
+]
+
+
+def intent_hint(question: str) -> str:
+    for _, rx, hint in INTENTS:
+        if rx.search(question or ""):
+            return hint
+    return ""
+
+
+def earlier_questions(history: list[dict], keep: int = 12) -> list[str]:
+    """User questions that fall outside the recent window, so a long chat doesn't lose its thread."""
+    users = [str(m.get("content", ""))[:160] for m in history[:-keep] if m.get("role") == "user" and m.get("content")]
+    return users[-10:]

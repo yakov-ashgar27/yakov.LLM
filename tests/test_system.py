@@ -718,3 +718,38 @@ def test_follow_up_after_an_all_projects_question_stays_on_all(app):
                                                    {"role": "assistant", "content": "..."},
                                                    {"role": "user", "content": "ומה עם הבדיקות?"}]})
     assert len({s["repo"] for s in events[0][1]["sources"]}) >= 8
+
+
+def test_compare_and_recruiter_questions_get_the_right_projects():
+    ix = Index.load(ROOT / "data" / "kb.json")
+    cmp = ix.answer_context("השווה בין bomberman ל-the map lies")
+    assert {h.chunk["repo"] for h in cmp} == {"bomberman", "the-map-lies"}
+    assert {"bomberman:(overview):1-1", "the-map-lies:(overview):1-1"} <= {h.chunk["id"] for h in cmp}
+    hire = ix.answer_context("למה כדאי לגייס את יעקב?")
+    assert hire[0].chunk["path"] == "(all projects)"
+    assert {h.chunk["repo"] for h in hire if h.chunk["path"] == "(overview)"} == set(ix.project_keys())
+
+
+def test_project_facts_include_architecture_hotspots_and_readme_outline():
+    ix = Index.load(ROOT / "data" / "kb.json")
+    facts = "\n".join(c["text"] for c in ix.chunks if c["repo"] == "fitvision-ai" and c["path"] == "(project facts)")
+    assert "Entry points" in facts and "Core modules" in facts and "Biggest functions" in facts and "README covers" in facts
+    tests_q = ix.answer_context("איזה בדיקות יש ב-guardstream?")
+    assert any(h.chunk["path"] == "(project facts)" and "Tests and CI" in h.chunk["text"] for h in tests_q)
+
+
+def test_intent_hints_and_long_chat_memory(app):
+    from yakovllm import dialog
+    assert "critique" in dialog.intent_hint("מה היית משפר ב-FitVision?")
+    assert "numbered steps" in dialog.intent_hint("How do I run DocMind?")
+    assert "Mermaid" in dialog.intent_hint("איך המערכת בנויה? תן ארכיטקטורה")
+    assert "table" in dialog.intent_hint("compare bomberman vs the map lies")
+    _, url = app
+    FakeClaude.seen.clear()
+    long_chat = []
+    for i in range(10):
+        long_chat += [{"role": "user", "content": f"question number {i} about bomberman"}, {"role": "assistant", "content": "ok"}]
+    _sse(url + "/api/chat", {"messages": long_chat + [{"role": "user", "content": "How do I run it?"}]})
+    sent = FakeClaude.seen[-1]["messages"][-1]["content"]
+    assert "Earlier in this conversation the user also asked" in sent and "question number 0" in sent
+    assert "numbered steps" in sent and 'url="https://github.com/' in sent

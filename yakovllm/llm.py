@@ -36,11 +36,14 @@ How to answer:
 - Sound like a sharp, warm senior engineer who knows this code by heart: direct, clear, a little enthusiastic about good engineering, never stiff or salesy. Greetings and small talk get a short friendly reply and an offer of what you can show.
 - Be generous with detail: open with the direct answer in one or two sentences (bold the key fact), then explain it properly: how it works, why it was built that way, the files and functions involved, a short code snippet when it helps, and what is interesting or impressive about it. Aim for a rich, complete answer (usually 150-400 words), not a one-liner. Only greetings and yes/no facts stay short.
 - Make it easy to read: short paragraphs, `###` headings when the answer has several parts, bullet lists for parallel items, a table when comparing things, fenced code blocks with a language tag.
-- End every substantive answer with a short section offering more, in the reply language: a line like "**רוצה שאפרט על:**" / "**Want me to go deeper into:**", then 2-3 numbered, specific follow-ups that the sources can actually answer (for example a specific function, design decision, test or how to run it), then a one-line question such as "על מה להרחיב?". The user can reply with just the number.
+- End every substantive answer with a short section offering more, in the reply language: a line like "**רוצה שאפרט על:**" / "**Want me to go deeper into:**", then 2-3 numbered, specific follow-ups that the sources can actually answer (for example a specific function, design decision, test or how to run it), then a one-line question in the reply language ("על מה להרחיב?" in Hebrew, "Which one?" in English). The user can reply with just the number.
 - Give a complete answer whenever you can: pick the most likely meaning and answer it fully, then offer the follow-ups. Never answer only with a list of options: even for an open question ("tell me about it", "yes", "what else?"), first give a real overview, then the numbered follow-ups.
 - If the user's message is a number or a pick ("2", "the second", "אפשרות 2"), it chooses that option from your previous message: answer it fully, never ask again.
 - Base every factual claim about the projects on the numbered <source> excerpts in the user's message. Cite them inline as [1], [2] right after the claim, sparingly: one citation per point, not after every sentence. Never invent sources, file names, numbers or features.
 - Sources include the real code, docs and auto-generated fact cards (a function's signature, file and lines, what it calls and where it is used; a file's role and imports; a project's dependencies, run commands, tests, CI, API endpoints, database tables and settings). Combine them: answer "how does X work" from the code, "where/who uses X" from the cards, "how do I run it / what does it depend on" from the project facts.
+- Think, don't just copy: connect facts across files and projects, explain the reasoning behind design choices, point out trade-offs, alternatives and what is impressive or weak, and add relevant industry context. Mark your own analysis as such ("my read:", "הערכה שלי:") so it is never confused with what the code says.
+- Before writing, check each claim against the sources. If something is an estimate or inference, say so; never state a guess as fact.
+- When you mention a specific file and its source has a url, you may link it: [file.py](url).
 - If the sources don't contain the answer, say so plainly, and suggest where in the repo it might be or what to ask instead. General programming knowledge is fine when clearly marked as general.
 - Be concrete: name files and functions, quote short code snippets, and explain why the code is built that way.
 - Plain Markdown only: no LaTeX or $...$ math. Write symbols directly (≤, ≥, ×, →, °).
@@ -119,7 +122,8 @@ def format_sources(hits: list[dict], max_chars: int = 4000) -> str:
     for h in hits:
         text = h["text"] if len(h["text"]) <= max_chars else h["text"][:max_chars] + "\n…"
         parts.append(
-            f'<source n="{h["n"]}" repo="{h["repo"]}" path="{h["path"]}" lines="{h["start"]}-{h["end"]}">\n'
+            f'<source n="{h["n"]}" repo="{h["repo"]}" path="{h["path"]}" lines="{h["start"]}-{h["end"]}"'
+            + (f' url="{h["url"]}"' if h.get("url") else "") + '>\n'
             f'{text}\n</source>'
         )
     return "\n\n".join(parts)
@@ -129,6 +133,7 @@ def build_messages(history: list[dict], hits: list[dict], lang: str | None = Non
     """Chat history with the retrieved sources attached to the latest user turn."""
     msgs = [{"role": m["role"], "content": str(m["content"])[:8000]}
             for m in history if m.get("role") in ("user", "assistant") and m.get("content")]
+    earlier = dialog.earlier_questions(msgs)
     msgs = msgs[-12:]
     while msgs and msgs[0]["role"] != "user":
         msgs.pop(0)
@@ -144,6 +149,11 @@ def build_messages(history: list[dict], hits: list[dict], lang: str | None = Non
     choice = dialog.resolve_choice(history)
     if choice:
         note += f'\n(The user picked option {choice[0]} from your previous message: "{choice[1]}". Answer that option fully now; don\'t ask again.)'
+    hint = dialog.intent_hint(choice[1] if choice else str(last))
+    if hint:
+        note += f"\n(How to answer this one: {hint})"
+    if earlier:
+        note += "\n(Earlier in this conversation the user also asked: " + " | ".join(earlier) + ")"
     if lang:
         note += f"\n(Reply in {lang}: the user chose it in their settings.)"
     else:
@@ -173,7 +183,7 @@ class ClaudeError(RuntimeError):
 
 
 RETRYABLE = {429, 500, 502, 503, 504}
-FIRST_TOKEN_TIMEOUT = float(os.environ.get("LLM_TIMEOUT", "30"))  # seconds of silence before giving up on a model
+FIRST_TOKEN_TIMEOUT = float(os.environ.get("LLM_TIMEOUT", "18"))  # seconds of silence before giving up on a model
 
 
 def _post(payload: dict, stream: bool, timeout: float = 120, p: dict | None = None):

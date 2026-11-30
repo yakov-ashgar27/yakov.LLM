@@ -390,6 +390,70 @@ def structure(paths: list[str]) -> list[str]:
     return lines[:70]
 
 
+# ---------------------------------------------------------------- architecture, hotspots, TODOs
+ENTRY_NAMES = re.compile(r"(^|/)(main|app|server|index|manage|wsgi|asgi|cli|__main__|run|start)\.(py|js|mjs|ts|tsx|jsx)$|"
+                         r"(^|/)App\.(tsx|jsx|js)$|(^|/)MainActivity\.(java|kt)$|(^|/)Program\.cs$|(^|/)main\.(go|rs)$", re.I)
+TODO = re.compile(r"(?:#|//|/\*|<!--)\s*(TODO|FIXME|HACK|XXX)\b[:\s]*(.{0,140})", re.I)
+
+
+def _module_key(rel: str) -> str:
+    stem = re.sub(r"\.(py|js|mjs|ts|tsx|jsx|java|kt)$", "", rel)
+    return stem[:-9] if stem.endswith("/__init__") else stem
+
+
+def architecture(files: dict[str, str], per_file: dict) -> list[str]:
+    """Entry points and the internal modules that the rest of the code leans on most."""
+    code = [r for r in files if re.search(r"\.(py|js|mjs|ts|tsx|jsx|java|kt)$", r) and not re.search(r"(^|/)(tests?|__tests__|e2e)/|\.(test|spec)\.", r)]
+    entries = [r for r in code if ENTRY_NAMES.search(r)][:12]
+    # who imports whom, by module basename (works for "from app.models import", "./models", "../lib/api")
+    by_name: dict[str, str] = {}
+    for r in code:
+        by_name.setdefault(Path(_module_key(r)).name.lower(), r)
+    imported_by: Counter = Counter()
+    for rel, (_, info) in per_file.items():
+        for imp in info.get("imports", []):
+            name = re.split(r"[./]", imp.strip("./"))[-1].lower() if imp else ""
+            target = by_name.get(name)
+            if target and target != rel:
+                imported_by[target] += 1
+    lines = []
+    if entries:
+        lines.append("Entry points / נקודות כניסה: " + ", ".join(entries))
+    if imported_by:
+        lines.append("Core modules, most imported by other files / מודולי הליבה: "
+                     + ", ".join(f"{m} (by {n})" for m, n in imported_by.most_common(10)))
+    layers = Counter(r.split("/")[0] if "/" in r else "(root)" for r in code)
+    if len(layers) > 1:
+        lines.append("Code by top folder / קוד לפי תיקייה: " + ", ".join(f"{k} ({v} files)" for k, v in layers.most_common(8)))
+    return lines
+
+
+def hotspots(per_file: dict) -> list[str]:
+    """The biggest functions: where the complexity lives, and the first place to look when improving the code."""
+    funcs = [(s["end"] - s["start"] + 1, rel, s) for rel, (syms, _) in per_file.items() for s in syms
+             if s["kind"] in ("function", "method", "component", "hook") and not re.search(r"(^|/)tests?/|\.(test|spec)\.", rel)]
+    funcs.sort(key=lambda x: -x[0])
+    return [f"{s['qual']} — {rel}:{s['start']} ({n} lines)" for n, rel, s in funcs[:10] if n >= 25]
+
+
+def todos(files: dict[str, str]) -> list[str]:
+    out = []
+    for rel, text in files.items():
+        for i, line in enumerate(text.split("\n"), 1):
+            m = TODO.search(line)
+            if m and m.group(2).strip(" */->"):
+                out.append(f"{m.group(1).upper()} {rel}:{i} — {m.group(2).strip(' */->')}")
+                if len(out) >= 20:
+                    return out
+    return out
+
+
+def readme_outline(files: dict[str, str]) -> list[str]:
+    readme = next((files[r] for r in files if re.match(r"(?i)readme\.md$", r)), "")
+    heads = [re.sub(r"[*`_]", "", m.group(2)).strip() for m in re.finditer(r"(?m)^(#{2,3})\s+(.+)$", readme)]
+    return [", ".join(heads[:40])] if heads else []
+
+
 # ---------------------------------------------------------------- cards
 def _ident_words(name: str) -> str:
     """find_path_step / findPathStep -> 'find path step' so natural-language questions match."""
@@ -484,6 +548,18 @@ def build(repo_key: str, title: str, root: Path, files: dict[str, str], skip) ->
     tables = tables_py + sql_tables(files)
     if tables:
         sections.append(("Database tables / טבלאות במסד הנתונים", list(dict.fromkeys(tables))[:80]))
+    arch = architecture(files, per_file)
+    if arch:
+        sections.append(("Architecture: entry points and core modules / ארכיטקטורה: נקודות כניסה ומודולי ליבה", arch))
+    hot = hotspots(per_file)
+    if hot:
+        sections.append(("Biggest functions, where the complexity is / הפונקציות הגדולות, איפה המורכבות", hot))
+    todo = todos(files)
+    if todo:
+        sections.append(("Open TODOs and known gaps / משימות פתוחות ונקודות לשיפור", todo))
+    outline = readme_outline(files)
+    if outline:
+        sections.append(("What the README covers / מה ה-README מכסה", outline))
     envs = env_vars(root, files, skip)
     if envs:
         sections.append(("Configuration and environment variables / הגדרות ומשתני סביבה", [", ".join(envs)]))

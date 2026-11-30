@@ -40,6 +40,21 @@ ALL_PROJECTS = re.compile(r"כל ה?פרויקטים|כל אחד מה?פרויק
                           r"\ball of them\b|\bfor each\b|\bacross (?:all )?(?:the )?projects\b", re.I)
 
 
+# "compare X and Y": each named project gets its own excerpts, not whichever ranks higher
+COMPARE = re.compile(r"השוו|השווה|השוואה|לעומת|ההבדל|הבדלים|מול|\bvs\.?\b|\bversus\b|\bcompar|\bdifference", re.I)
+# "why hire Yakov?", "what are his skills?": every project's summary, not three random excerpts
+ABOUT_HIM = re.compile(r"לגייס|מגייס|גיוס|כישור|חוזק|ניסיון|קורות חיים|למה כדאי|מה הוא יודע|במה הוא טוב|\bhire\b|\bhiring\b|"
+                       r"\brecruit|\bskills?\b|\bstrengths?\b|\bexperience\b|\bresume\b|\bcv\b|why should", re.I)
+
+
+def wants_compare(text: str) -> bool:
+    return bool(COMPARE.search(text or ""))
+
+
+def about_him(text: str) -> bool:
+    return bool(ABOUT_HIM.search(text or ""))
+
+
 def wants_all(text: str) -> bool:
     return bool(ALL_PROJECTS.search(text or ""))
 
@@ -159,6 +174,11 @@ class Index:
         named = self.detect(query)
         if not repo and (wants_all(query) or len(named) > 3):
             return self.per_project_context(query, named if len(named) > 3 else self.project_keys(), extra_terms)
+        if not repo and len(named) >= 2 and wants_compare(query):
+            return self.per_project_context(query, named, extra_terms, per=3, overview=True)
+        if not repo and not named and not context_repos and about_him(query):
+            account = [Hit(c, 0.0, []) for c in self.chunks if c["path"] == "(all projects)"][:1]
+            return account + self.per_project_context(query, self.project_keys(), extra_terms, per=1, overview=True)
         targets = [repo] if repo else (named or list(context_repos or []))
         targets = targets[:3]
         if targets:
@@ -174,6 +194,10 @@ class Index:
                 readme = sorted((c for c in self.chunks if c["repo"] == t and c["path"].lower() == "readme.md"),
                                 key=lambda c: c["start"])
                 wanted += [c["id"] for c in readme[:2]]
+                # the project-facts section that best fits the question (tests, endpoints, architecture...)
+                best_facts = next((h.chunk["id"] for h in pool if h.chunk["repo"] == t and h.chunk["path"] == FACTS_PATH), None)
+                if best_facts:
+                    wanted.append(best_facts)
         else:
             wanted += [c["id"] for c in self.chunks if c["path"] == "(all projects)"][:1]
             owner = (self.kb.get("owner") or "").lower()
@@ -189,14 +213,16 @@ class Index:
         repos.sort(key=lambda r: r.get("pushed_at") or r.get("committed_at") or "", reverse=True)
         return [r["key"] for r in repos]
 
-    def per_project_context(self, query: str, targets: list[str], extra_terms: list[str] | None = None) -> list[Hit]:
+    def per_project_context(self, query: str, targets: list[str], extra_terms: list[str] | None = None,
+                            per: int = PER_PROJECT, overview: bool = False) -> list[Hit]:
         """A question about every project ("data structures of all of them"): the best PER_PROJECT
         excerpts from EACH project, so the answer can't cover three and forget the rest."""
         out: list[Hit] = []
         for t in targets:
-            hits = self.search(query, k=PER_PROJECT, repo=t, extra_terms=extra_terms)
-            if not hits and f"{t}:(overview):1-1" in self.by_id:
-                hits = [Hit(self.by_id[f"{t}:(overview):1-1"], 0.0, [])]
+            hits = self.search(query, k=per, repo=t, extra_terms=extra_terms)
+            ov = f"{t}:(overview):1-1"
+            if (overview or not hits) and ov in self.by_id and ov not in {h.chunk["id"] for h in hits}:
+                hits = [Hit(self.by_id[ov], 0.0, [])] + hits
             out.extend(hits)
         return out
 

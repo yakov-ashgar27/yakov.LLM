@@ -11,6 +11,8 @@
   const PER_PROJECT = 2;
   const ALL_PROJECTS = /כל ה?פרויקטים|כל אחד מה?פרויקטים|בכל אחד|לכל אחד|של כולם|כולם|לכולם|בכולם|בכל ה?פרויקטים|\ball (?:the |my |of the |of his |his )?(?:projects|repos|repositories)\b|\b(?:every|each) (?:project|repo)\b|\ball of them\b|\bfor each\b|\bacross (?:all )?(?:the )?projects\b/i;
   const wantsAll = (text) => ALL_PROJECTS.test(text || '');
+  const COMPARE = /השוו|השווה|השוואה|לעומת|ההבדל|הבדלים|מול|\bvs\.?\b|\bversus\b|\bcompar|\bdifference/i;
+  const ABOUT_HIM = /לגייס|מגייס|גיוס|כישור|חוזק|ניסיון|קורות חיים|למה כדאי|מה הוא יודע|במה הוא טוב|\bhire\b|\bhiring\b|\brecruit|\bskills?\b|\bstrengths?\b|\bexperience\b|\bresume\b|\bcv\b|why should/i;
   const TEST_WORDS = new Set(['test', 'tests', 'pytest', 'vitest', 'בדיקה', 'בדיקות', 'e2e', 'playwright']);
 
   function makeTokenizer(cfg) {
@@ -182,12 +184,12 @@
     }
 
     // Same as Index.per_project_context in search.py: the best excerpts from EACH project.
-    perProjectContext(query, targets) {
+    perProjectContext(query, targets, per = PER_PROJECT, overview = false) {
       const out = [];
       for (const t of targets) {
-        let hits = this.search(query, { k: PER_PROJECT, repo: t });
+        let hits = this.search(query, { k: per, repo: t });
         const ov = `${t}:(overview):1-1`;
-        if (!hits.length && this.byId.has(ov)) hits = [{ chunk: this.byId.get(ov), score: 0, terms: [] }];
+        if ((overview || !hits.length) && this.byId.has(ov) && !hits.some((h) => h.chunk.id === ov)) hits = [{ chunk: this.byId.get(ov), score: 0, terms: [] }, ...hits];
         out.push(...hits);
       }
       return out;
@@ -196,10 +198,15 @@
     answerContext(query, { k = 8, repo = null, contextRepos = null } = {}) {
       const named = this.tok.detectRepos(query);
       if (!repo && (wantsAll(query) || named.length > 3)) return this.perProjectContext(query, named.length > 3 ? named : this.projectKeys());
+      if (!repo && named.length >= 2 && COMPARE.test(query)) return this.perProjectContext(query, named, 3, true);
+      if (!repo && !named.length && !(contextRepos && contextRepos.length) && ABOUT_HIM.test(query)) {
+        const account = this.kb.chunks.filter((c) => c.path === '(all projects)').slice(0, 1).map((c) => ({ chunk: c, score: 0, terms: [] }));
+        return account.concat(this.perProjectContext(query, this.projectKeys(), 1, true));
+      }
       const targets = (repo ? [repo] : (named.length ? named : (contextRepos || []))).slice(0, 3);
-      let hits;
+      let hits, pool = [];
       if (targets.length) {
-        const pool = this.search(query, { k: 60, contextRepos: targets });
+        pool = this.search(query, { k: 60, contextRepos: targets });
         hits = pool.filter((h) => targets.includes(h.chunk.repo)).slice(0, k);
       } else {
         hits = this.search(query, { k });
@@ -211,6 +218,8 @@
           wanted.push(`${t}:(project facts):1`);
           const readme = this.chunks.filter((c) => c.repo === t && c.path.toLowerCase() === 'readme.md').sort((a, b) => a.start - b.start);
           for (const c of readme.slice(0, 2)) wanted.push(c.id);
+          const bestFacts = pool.find((h) => h.chunk.repo === t && h.chunk.path === '(project facts)');
+          if (bestFacts) wanted.push(bestFacts.chunk.id);
         }
       } else {
         for (const c of this.chunks.filter((c) => c.path === '(all projects)').slice(0, 1)) wanted.push(c.id);

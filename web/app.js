@@ -64,9 +64,20 @@
 
   // The user's profile and preferences, kept on this device.
   const Profile = {
-    get() { try { return Object.assign({ name: '', avatar: '', lang: '', size: 'm', enterSends: true, instructions: '' }, JSON.parse(store.pref('profile') || '{}')); } catch { return { name: '', avatar: '', lang: '', size: 'm', enterSends: true }; } },
+    get() { try { return Object.assign({ name: '', avatar: '', lang: '', size: 'm', enterSends: true, instructions: '', style: '', length: '' }, JSON.parse(store.pref('profile') || '{}')); } catch { return { name: '', avatar: '', lang: '', size: 'm', enterSends: true }; } },
     set(patch) { const p = Object.assign(this.get(), patch); store.pref('profile', JSON.stringify(p)); return p; },
   };
+  // Standing instructions = what the user wrote + the answer style and length picked in settings.
+  const STYLE_TEXT = {
+    recruiter: 'I am a recruiter or manager: explain in plain language, focus on what was built, the impact and the skills it shows; little jargon.',
+    developer: 'I am a developer: go deep and technical, show code, data flow, trade-offs and edge cases.',
+    student: 'I am learning: explain step by step with simple examples and define terms the first time they appear.',
+  };
+  const LENGTH_TEXT = { short: 'Keep answers short: 3-6 sentences or bullets, then the follow-ups.', deep: 'Go deep: long, thorough answers with sections, code and analysis.' };
+  function effectiveInstructions() {
+    const p = Profile.get();
+    return [p.instructions, STYLE_TEXT[p.style], LENGTH_TEXT[p.length]].filter(Boolean).join('\n');
+  }
   function avatarHTML(p) {
     if (p.avatar) return `<img src="${esc(p.avatar)}" alt="">`;
     return p.name ? esc([...p.name.trim()][0].toUpperCase()) : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
@@ -129,7 +140,7 @@
     async chat({ messages, repo, signal, onMeta, onDelta, attachments, chatId, temporary, folder }) {
       const res = await fetch(this.url('api/chat'), {
         method: 'POST', signal, headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: messages.map(({ role, content }) => ({ role, content })), repo, attachments, visitor: VISITOR, chat: chatId, name: Profile.get().name || undefined, lang: Profile.get().lang || undefined, instructions: Profile.get().instructions || undefined, temporary: !!temporary, folder: folder || undefined }),
+        body: JSON.stringify({ messages: messages.map(({ role, content }) => ({ role, content })), repo, attachments, visitor: VISITOR, chat: chatId, name: Profile.get().name || undefined, lang: Profile.get().lang || undefined, instructions: effectiveInstructions() || undefined, temporary: !!temporary, folder: folder || undefined }),
       });
       if (res.status === 429) throw new Error('יותר מדי שאלות בזמן קצר. נסה שוב בעוד כמה דקות.');
       if (!res.ok || !res.body) throw new Error('השרת לא הגיב (' + res.status + ').');
@@ -219,7 +230,7 @@ Rules: if the question names projects, cover exactly those; if it asks about all
         const ctx = sources.map((s) => `<source n="${s.n}" repo="${s.repo}" path="${s.path}" lines="${s.start}-${s.end}">\n${s.text.slice(0, cap)}\n</source>`).join('\n\n');
         const history = messages.slice(-11, -1).filter((m) => m.content).map(({ role, content }) => ({ role, content: content.slice(0, 6000) }));
         while (history.length && history[0].role !== 'user') history.shift();
-        const instr = (Profile.get().instructions ? `\n\nThe user's standing preferences for how you answer (never against the rules or the sources): ${Profile.get().instructions}` : '')
+        const instr = (effectiveInstructions() ? `\n\nThe user's standing preferences for how you answer (never against the rules or the sources): ${effectiveInstructions()}` : '')
           + (folder ? `\n\nThis conversation is in the user's folder "${folder.name}" (${folder.files} files). Answer mainly from the folder's files (sources with repo="upload"); general knowledge is fine when marked as such.${folder.instructions ? ' Folder instructions: ' + folder.instructions : ''}` : '');
         const input = history.concat([{ role: 'user', content: `${BROWSER_SYSTEM(this.kb)}${instr}\n\n<sources>\n${ctx || '(no matching excerpts)'}\n</sources>\n\nQuestion: ${q}${choice ? `\n(The user picked option ${choice[0]} from your previous message: "${choice[1]}". Answer that option fully now; don't ask again.)` : ''}\n(Reply in ${Profile.get().lang === 'en' ? 'English' : Profile.get().lang === 'he' ? 'Hebrew' : Dialog.lang(messages)}${Profile.get().name ? `; the user's name is ${Profile.get().name}` : ''}, the language of the user's latest message, unless the user asked for a specific language.)` }]);
         // sample() reports the WHOLE answer so far on every update, so we replace rather than append.
@@ -328,6 +339,35 @@ Rules: if the question names projects, cover exactly those; if it asks about all
         : ['איזה פרויקט הכי מרשים, ולמה?', 'באילו טכנולוגיות יעקב משתמש הכי הרבה?', 'מה הפרויקט הכי חדש?'];
     }
     return ideas.filter((q) => !asked.has(q)).slice(0, 3).map((q) => ({ text: q, send: q }));
+  }
+
+  // Mermaid diagrams in answers (architecture questions): drawn by mermaid.js, loaded only when needed.
+  let mermaidReady = null;
+  function loadMermaid() {
+    if (!mermaidReady) mermaidReady = new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js';
+      s.onload = () => { try { window.mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral' }); res(window.mermaid); } catch (e) { rej(e); } };
+      s.onerror = rej;
+      document.head.appendChild(s);
+    });
+    return mermaidReady;
+  }
+  async function renderDiagrams(root) {
+    const blocks = [...root.querySelectorAll('.codeblock')].filter((b) => /^mermaid$/i.test(($('header span', b) || {}).textContent || ''));
+    if (!blocks.length) return;
+    let mm;
+    try { mm = await loadMermaid(); } catch { return; }  // offline or blocked: the code stays visible
+    for (const b of blocks) {
+      try {
+        const { svg } = await mm.render('mm' + Math.random().toString(36).slice(2), $('code', b).textContent);
+        const fig = document.createElement('div');
+        fig.className = 'diagram';
+        fig.innerHTML = svg;
+        b.before(fig);
+        b.classList.add('diagram-src');
+      } catch { /* invalid diagram: keep the code */ }
+    }
   }
 
   // ---------------------------------------------------------------- UI
@@ -453,7 +493,7 @@ Rules: if the question names projects, cover exactly those; if it asks about all
       $('#modal-close').addEventListener('click', () => this.closeModal());
       $('#sync-now').addEventListener('click', () => this.syncNow());
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { if (!$('#sheet').hidden) { this.closeSheet(); return; } this.closeDrawer(); this.closeModal(); this.closeSettings(); this.closeSidebar(); this.toggleAttachMenu(false); }
+        if (e.key === 'Escape') { if (this.streaming) { this.stop(); return; } if (!$('#sheet').hidden) { this.closeSheet(); return; } this.closeDrawer(); this.closeModal(); this.closeSettings(); this.closeSidebar(); this.toggleAttachMenu(false); }
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'o') { e.preventDefault(); this.newChat(); }
         if (e.key === '/' && !e.target.closest('input, textarea, [contenteditable="true"]')) { e.preventDefault(); $('#input').focus(); }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.openSidebar(); $('#chat-search').focus(); $('#chat-search').select(); }
@@ -493,6 +533,8 @@ Rules: if the question names projects, cover exactly those; if it asks about all
       $('#set-lang').value = p.lang;
       $('#set-enter').checked = p.enterSends;
       $('#set-instr').value = p.instructions || '';
+      $('#set-style').value = p.style || '';
+      $('#set-length').value = p.length || '';
       $('#mem-box').innerHTML = '<button class="btn" id="mem-show">מה אתה זוכר עליי?</button>';
       $('#mem-show').addEventListener('click', () => this.showMemory());
       this.applyProfile();
@@ -515,6 +557,8 @@ Rules: if the question names projects, cover exactly those; if it asks about all
       $('#set-name').addEventListener('change', () => { Profile.set({ name: $('#set-name').value.replace(/\s+/g, ' ').trim().slice(0, 40) }); this.applyProfile(); });
       $('#set-lang').addEventListener('change', (e) => { Profile.set({ lang: e.target.value }); toast('נשמר'); });
       $('#set-enter').addEventListener('change', (e) => Profile.set({ enterSends: e.target.checked }));
+      $('#set-style').addEventListener('change', (e) => { Profile.set({ style: e.target.value }); toast('נשמר'); });
+      $('#set-length').addEventListener('change', (e) => { Profile.set({ length: e.target.value }); toast('נשמר'); });
       $('#set-instr').addEventListener('change', (e) => { Profile.set({ instructions: e.target.value.trim().slice(0, 1500) }); toast('ההוראות נשמרו'); });
       $('#mem-show').addEventListener('click', () => this.showMemory());
       document.querySelectorAll('[data-theme-set]').forEach((b) => b.addEventListener('click', () => this.applyTheme(b.dataset.themeSet)));
@@ -871,6 +915,7 @@ Rules: if the question names projects, cover exactly those; if it asks about all
       const th = $('#thread');
       th.innerHTML = '';
       c.messages.forEach((m, i) => th.appendChild(m.role === 'user' ? this.userEl(m, i) : this.botEl(m, i)));
+      renderDiagrams(th);
       this.renderFollowUps();
       this.renderHistory();
       store.pref('reopen', c.id);
@@ -1165,6 +1210,7 @@ Rules: if the question names projects, cover exactly those; if it asks about all
       const tools = $('.msg-tools', el);
       tools.innerHTML = live ? '' : `<button class="icon-btn" data-act="copy" aria-label="העתקת התשובה" title="העתקה">${ICON.copy}</button>
         <button class="icon-btn" data-act="retry" aria-label="תשובה חדשה" title="תשובה חדשה">${ICON.retry}</button>
+        ${m.content && !m.error ? `<button class="text-btn" data-act="shorter" title="אותה תשובה, קצרה יותר">קצר יותר</button><button class="text-btn" data-act="deeper" title="אותה תשובה, מפורטת יותר">מפורט יותר</button>` : ''}
         ${m.content && !m.error ? `${'speechSynthesis' in window ? `<button class="icon-btn" data-act="speak" aria-label="הקראה בקול" title="הקראה">${ICON.speak}</button>` : ''}
         <button class="icon-btn ${m.vote === 'up' ? 'on' : ''}" data-act="up" aria-label="תשובה טובה" aria-pressed="${m.vote === 'up'}" title="תשובה טובה">${ICON.up}</button>
         <button class="icon-btn ${m.vote === 'down' ? 'on' : ''}" data-act="down" aria-label="תשובה לא טובה" aria-pressed="${m.vote === 'down'}" title="תשובה לא טובה">${ICON.down2}</button>` : ''}
@@ -1224,6 +1270,7 @@ Rules: if the question names projects, cover exactly those; if it asks about all
       if (act.dataset.act === 'copy') copyText(m.content).then(() => { act.innerHTML = ICON.check; setTimeout(() => (act.innerHTML = ICON.copy), 1500); });
       if (act.dataset.act === 'retry' && !this.streaming) this.regenerate(+msgEl.dataset.idx);
       if (act.dataset.act === 'speak') this.speak(m, act);
+      if ((act.dataset.act === 'shorter' || act.dataset.act === 'deeper') && !this.streaming) this.regenerate(+msgEl.dataset.idx, act.dataset.act);
       if (act.dataset.act === 'up' || act.dataset.act === 'down') this.vote(+msgEl.dataset.idx, act.dataset.act, msgEl);
       if (act.dataset.act === 'sources') { const box = $('.sources', msgEl); box.hidden = !box.hidden; act.setAttribute('aria-expanded', String(!box.hidden)); }
     },
@@ -1259,18 +1306,24 @@ Rules: if the question names projects, cover exactly those; if it asks about all
       this.run();
     },
 
-    regenerate(idx) {
+    regenerate(idx, variant) {
       this.current.messages = this.current.messages.slice(0, idx);
       const th = $('#thread');
       [...th.querySelectorAll('.msg')].slice(idx).forEach((n) => n.remove());
-      this.run();
+      this.run({ variant });
     },
 
-    async run() {
+    async run({ variant = null, retried = false } = {}) {
       const chat = this.current;
       const bm = { role: 'assistant', content: '' };
       const idx = chat.messages.length;
       const history = chat.messages.slice();
+      if (variant) {  // "shorter" / "more detailed": same question, an extra instruction the user doesn't see
+        const last = history.length - 1;
+        history[last] = { ...history[last], content: history[last].content + (variant === 'shorter'
+          ? '\n\n(Answer this again, much shorter: the essence in 3-5 sentences or bullets.)'
+          : '\n\n(Answer this again in much more depth: more detail, code, reasoning, trade-offs and examples.)') };
+      }
       chat.messages.push(bm);
       const el = this.botEl(bm, idx);
       $('.msg-tools', el).innerHTML = '';
@@ -1298,7 +1351,7 @@ Rules: if the question names projects, cover exactly those; if it asks about all
         if (Date.now() - lastText > 110000) { timedOut = true; ctl.abort(); }
       }, 2000);
       this.setSending(true);
-      let frame = 0;
+      let frame = 0, retryNow = false;
       const paint = () => { frame = 0; this.fillBot(el, bm, true); this.scrollDown(); };
       try {
         await this.backend.chat({
@@ -1311,12 +1364,24 @@ Rules: if the question names projects, cover exactly those; if it asks about all
       } catch (e) {
         if (!ctl.signal.aborted) {
           const msg = (e && e.message) || '';
-          bm.error = /network|failed to fetch|load failed|networkerror/i.test(msg)
+          // a dropped connection (server waking up or redeploying): try once more by itself
+          if (!retried && !bm.content && /network|failed to fetch|load failed|networkerror/i.test(msg)) retryNow = true;
+          else bm.error = /network|failed to fetch|load failed|networkerror/i.test(msg)
             ? 'החיבור לשרת נקטע באמצע (אולי הוא התעדכן או התעורר משינה). לחץ על ⟳ כדי לנסות שוב.'
             : msg || 'משהו השתבש.';
         }
       } finally {
         clearInterval(watchdog);
+        if (frame) cancelAnimationFrame(frame);
+      }
+      if (retryNow) {
+        this.streaming = null;
+        chat.messages.pop();
+        el.remove();
+        await new Promise((r) => setTimeout(r, 2500));
+        return this.run({ variant, retried: true });
+      }
+      {
         if (timedOut && !bm.content) bm.error = 'המודל לא הגיב בזמן (אולי השרת התעורר משינה או שהמודל החינמי עמוס). לחץ על ⟳ כדי לנסות שוב.';
         if (frame) cancelAnimationFrame(frame);
         if (ctl.signal.aborted && !bm.content && !bm.error) bm.content = '_(נעצר)_';
@@ -1325,6 +1390,7 @@ Rules: if the question names projects, cover exactly those; if it asks about all
         this.fillBot(el, bm, false);
         this.persist();
         if (this.current === chat) this.renderFollowUps();
+        renderDiagrams(el);
       }
     },
 
