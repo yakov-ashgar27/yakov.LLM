@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,10 +53,24 @@ jobs:
             done
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+      # Only republish when something changed: a scheduled run with no new commits has nothing to deploy.
       - name: Build the static demo
+        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
         run: python scripts/build_demo.py
       - uses: actions/configure-pages@v5
+        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
         with: { path: dist }
+      # GitHub sometimes can't see an artifact uploaded seconds earlier ("No artifacts named
+      # github-pages"). That's a race on their side: wait and try once more instead of failing.
       - id: deploy
+        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before retrying the deploy
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
