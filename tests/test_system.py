@@ -353,7 +353,8 @@ def test_overloaded_model_falls_back(monkeypatch):
         monkeypatch.setenv("GEMINI_API_KEY", "AIza_test")
         monkeypatch.setitem(llm.PROVIDERS["gemini"], "base", url)
         assert "".join(llm.stream_answer("sys", [{"role": "user", "content": "q"}])) == "ok [1]."
-        assert FakeOverloaded.models == ["gemini-flash-latest", "gemini-flash-lite-latest"]
+        # busy main model: one retry after a short jittered pause, then the fallback
+        assert FakeOverloaded.models == ["gemini-flash-latest", "gemini-flash-latest", "gemini-flash-lite-latest"]
     finally:
         srv.shutdown()
 
@@ -893,3 +894,9 @@ def test_secrets_are_blanked_before_indexing_and_zip_bombs_refused(tmp_path):
     bomb = _zip({"word/document.xml": "<w:document xmlns:w='x'>" + " " * (extract.MAX_UNZIPPED + 10) + "</w:document>"})
     with pytest.raises(extract.ExtractError):
         extract.extract("bomb.docx", bomb)
+
+
+def test_fallback_models_are_live_aliases():
+    from yakovllm import llm
+    # fixed model names get retired by the provider (gemini-2.5-flash returned 404 on 30 Nov 2026)
+    assert all(m.endswith("-latest") for m in llm.PROVIDERS["gemini"]["fallbacks"])

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import re
 import time
 import urllib.error
@@ -80,7 +81,8 @@ PROVIDERS = {
                # answer starts in a few seconds instead of 15-30 ("low" is the fallback if refused).
                "reasoning": "minimal",
                # Free-tier models are sometimes overloaded (HTTP 503): fall back to these, in order.
-               "fallbacks": ["gemini-flash-lite-latest", "gemini-2.5-flash"]},
+               # "-latest" aliases follow Google's current models; fixed names get retired (2.5-flash was, Nov 2026)
+               "fallbacks": ["gemini-flash-lite-latest", "gemini-pro-latest"]},
     "openai": {"label": "LLM", "key": "LLM_API_KEY", "base": None,
                "model": "gpt-4o-mini", "fast": None, "max_source_chars": 2000},
 }
@@ -235,6 +237,7 @@ def stream_answer(system: str, messages: list[dict], max_tokens: int = 1800, inf
         return
     models = [p["model"]] + [m for m in p.get("fallbacks", []) if m != p["model"]]
     last: ClaudeError | None = None
+    failed: list[str] = []
     for i, model in enumerate(models):
         info.update(model=model, fallbacks=i)
         try:
@@ -252,8 +255,21 @@ def stream_answer(system: str, messages: list[dict], max_tokens: int = 1800, inf
             # 404 = this model name isn't available on the account: the next one may be.
             if (e.status not in RETRYABLE and e.status != 404) or getattr(e, "streamed", False):
                 raise
+            failed.append(f"{model}: {e.status or 'timeout'}")
             last = e
-            time.sleep(0.8 * (i + 1))
+            # busy (429/503) on the main model: one short retry with jitter before giving it up
+            if i == 0 and e.status in (429, 503):
+                time.sleep(1.5 + random.random())
+                try:
+                    yield from _stream_openai(p, model, system, messages, max_tokens)
+                    return
+                except ClaudeError as e2:
+                    if getattr(e2, "streamed", False):
+                        raise
+                    last = e2
+            time.sleep(0.5 * (i + 1) + random.random() * 0.3)
+    if last:
+        last.args = (f"{last.args[0] if last.args else 'error'} (tried: {', '.join(failed)})",)
     raise last or ClaudeError("המודל לא זמין כרגע.")
 
 

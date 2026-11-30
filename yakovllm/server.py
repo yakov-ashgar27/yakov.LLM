@@ -89,6 +89,7 @@ class RateLimiter:
 
 
 LIMITER = RateLimiter(int(os.environ.get("RATE_LIMIT", "30")))
+SEARCH_LIMITER = RateLimiter(int(os.environ.get("SEARCH_RATE_LIMIT", "150")))  # search-only calls are cheap
 MEMORY: Memory | None = None
 
 
@@ -267,7 +268,7 @@ class Handler(BaseHTTPRequestHandler):
         ix = STATE.index
         t = time.perf_counter()
         keywords = []
-        if rewrite and llm.has_key() and llm.needs_rewrite(q) and LIMITER.allow("r:" + self._client_ip()):
+        if rewrite and llm.has_key() and llm.needs_rewrite(q) and SEARCH_LIMITER.allow("r:" + self._client_ip()):
             keywords = llm.rewrite_query([{"role": "user", "content": q}], q)
         hits = ix.search(q, k=max(1, min(k, 20)), repo=repo or None, extra_terms=keywords)
         return {"query": q, "keywords": keywords, "ms": round((time.perf_counter() - t) * 1000, 2),
