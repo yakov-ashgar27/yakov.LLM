@@ -1,15 +1,29 @@
 name: Keep the server awake
-# Render's free plan puts a server to sleep after 15 idle minutes, and waking it takes ~50 s:
-# that was most of the wait on a first question. A ping every 10 minutes keeps it awake.
+# Render's free plan puts a server to sleep after 15 idle minutes, and a question that
+# arrives while it wakes (~50 s) can be cut off. GitHub runs short scheduled jobs only
+# every 1-2 hours in practice, so instead one job stays up for ~6 hours and pings every
+# 5 minutes; the hourly schedule starts the next one (queued, never two at once).
+# Actions minutes are free for public repositories.
 # (One always-on free service uses ~744 of the 750 free hours a month.)
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
+
+concurrency:
+  group: keep-warm
+  cancel-in-progress: false
 
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 358
     steps:
-      - run: curl -fsS -m 90 https://yakov-llm.onrender.com/api/health -o /dev/null -w "%{http_code} in %{time_total}s\n" || true
+      - name: Ping every 5 minutes for ~5h50m
+        run: |
+          end=$(( $(date +%s) + 350*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            curl -sS -m 90 https://yakov-llm.onrender.com/api/health -o /dev/null \
+              -w "$(date -u +%H:%M) %{http_code} in %{time_total}s\n" || echo "$(date -u +%H:%M) no answer"
+            sleep 300
+          done
