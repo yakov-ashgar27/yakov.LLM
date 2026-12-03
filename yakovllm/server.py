@@ -634,11 +634,7 @@ class Handler(BaseHTTPRequestHandler):
                                "knowledge, or unknown. For impact questions give a ranked impact map (component, relation, "
                                "distance, evidence, risk, confidence) and the tests to run. For 'why does it fail' weigh the "
                                "hypotheses with evidence for and against; never present one as the diagnosis. For comparisons use "
-                               "the fixed criteria table; don't invent scores. Root-cause investigation: follow its Verdict line. "
-                               "PROVEN ORIGIN: state the exact place and the condition that raises it, then what makes that condition "
-                               "true. MOST LIKELY or INSUFFICIENT EVIDENCE: your first sentence must say the cause is not proven yet, "
-                               "then give the top hypotheses (at least two when there are), each with its evidence and the check that "
-                               "would confirm or rule it out - never open with 'the cause is' / 'הסיבה היא'.\n</analysis>")
+                               "the fixed criteria table; don't invent scores.\n</analysis>")
                 if inv:
                     system += (f"\n\n<investigation>\nThis question was investigated in several steps ({inv.kind}): "
                                + "; ".join(inv.steps) + f". Projects in scope: {', '.join(inv.projects)}. Build the answer from "
