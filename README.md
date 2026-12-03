@@ -23,6 +23,10 @@ Beyond answering from the code, yakov.LLM now models it. Every number below is m
 - **Control center** ([`web/dashboard.html`](web/dashboard.html)): projects, findings, the knowledge graph, an impact explorer and live quality metrics, all from real data.
 - **Self-healing**: the knowledge base and the analysis store are written atomically with a backup; a corrupt file falls back to the last good one. CI fails on a measured regression ([`eval/regression_guard.py`](eval/regression_guard.py)).
 
+## Stability under load
+
+The whole server now idles at **~78 MB** (it was ~200 MB) and peaked at **107 MB with 40 concurrent users for 3 minutes** (1,010 requests, zero failures, no leak), far below Render's 512 MB. A memory guard ([`guard.py`](yakovllm/guard.py)) watches memory continuously and, well before the limit, defers heavy investigations (282 MB), switches to basic answers (348 MB), then queues new chats with a clean 503 the app retries by itself (410 MB). Connections, streaming answers and heavy analyses are bounded, and closed tabs stop their model stream. Details and measurements: [docs/STABILITY.md](docs/STABILITY.md).
+
 ## Where to look in the code
 
 - [`yakovllm/search.py`](yakovllm/search.py): BM25 written from scratch, with field weighting, repo focus and per-file diversity.
@@ -165,6 +169,7 @@ yakovllm/
   scan.py         proactive findings, lifecycle (new/changed/fixed), readiness criteria
   intel.py        the analysis store (data/intel.json): incremental, atomic, backed up
   reasoning.py    question understanding, routing, hypotheses, analysis sources
+  guard.py        memory monitor, load levels, bounded concurrency, heap trimming
   dialog.py       reply language, "2" means option 2
   extract.py      text from Word, PowerPoint, Excel and PDF
   ingest.py       clone/read repos -> data/kb.json

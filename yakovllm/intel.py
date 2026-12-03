@@ -111,9 +111,10 @@ class Intel:
     """Read side used by the server: graph queries, findings, metrics."""
 
     def __init__(self, data: dict, status: str = "ok"):
-        self.data = data
         self.status = status
         self.graph = G.Graph(data)
+        # the raw per-project graphs now live inside self.graph: don't keep a second copy
+        self.data = {k: v for k, v in data.items() if k != "repos"}
 
     @classmethod
     def load(cls, path: str | Path) -> "Intel":

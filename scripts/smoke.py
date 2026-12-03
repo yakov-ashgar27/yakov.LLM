@@ -70,6 +70,10 @@ def ask(messages: list[dict]) -> dict:
 def main() -> None:
     health = json.load(urllib.request.urlopen(BASE + "/api/health", timeout=120))
     print(f"server: mode={health.get('mode')} provider={health.get('provider')} chunks={health.get('chunks')}")
+    g = health.get("memory_guard") or {}
+    if g:
+        print(f"memory: {g.get('rss_mb')} MB now, peak {g.get('peak_mb')} MB, level {g.get('level')} "
+              f"(warn {g.get('warn_mb')} / shed {g.get('shed_mb')} / critical {g.get('critical_mb')} of {g.get('limit_mb')} MB)")
     bad = 0
     total_warn = 0
     for i, msgs in enumerate(QUESTIONS):
@@ -100,6 +104,9 @@ def main() -> None:
             print("ERROR:", r["error"])
         print(r["text"].strip() + "\n")
         bad += not r["text"].strip()
+    g = json.load(urllib.request.urlopen(BASE + "/api/health", timeout=60)).get("memory_guard") or {}
+    if g:
+        print(f"memory after the run: {g.get('rss_mb')} MB, peak {g.get('peak_mb')} MB, level {g.get('level')}")
     print(f"\nsummary: {len(QUESTIONS)} questions, {bad} failed, {total_warn} verification warnings in total")
     sys.exit(1 if bad else 0)
 

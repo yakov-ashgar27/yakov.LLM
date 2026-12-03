@@ -43,6 +43,11 @@ class GitHubSync:
 
     def check(self, force: bool = False) -> dict:
         """One sync pass. Returns {"added": [...], "updated": [...], "removed": [...]}."""
+        from .guard import GUARD, trim
+        if not GUARD.allow_heavy():   # low on memory: re-indexing waits for a calmer moment
+            GUARD.counts["deferred"] += 1
+            self.status["last_error"] = f"deferred: memory {GUARD.level}"
+            return {"deferred": True}
         if not self._lock.acquire(blocking=False):
             return {"busy": True}
         self.status["running"] = True
@@ -125,6 +130,7 @@ class GitHubSync:
         finally:
             self.status["running"] = False
             self._lock.release()
+            trim()  # cloning and indexing leave a large peak behind: hand it back
 
     # ------------------------------------------------------------ background
     def trigger(self) -> None:
@@ -134,8 +140,9 @@ class GitHubSync:
     def start(self) -> threading.Thread:
         def loop() -> None:
             while True:
-                self.check()
-                self._wake.wait(self.interval)
+                r = self.check()
+                # deferred for memory: try again in 5 minutes rather than a full interval
+                self._wake.wait(300 if isinstance(r, dict) and r.get("deferred") else self.interval)
                 self._wake.clear()
         t = threading.Thread(target=loop, name="github-sync", daemon=True)
         t.start()

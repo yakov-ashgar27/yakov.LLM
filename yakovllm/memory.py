@@ -28,7 +28,7 @@ from pathlib import Path
 
 MAX_QUESTIONS = 40       # per visitor
 MAX_NOTES = 60           # per visitor
-MAX_VISITORS = 5000
+MAX_VISITORS = 1500     # bounded: ~1500 x (40 questions + 60 notes) x <=600 chars stays well under 100 MB
 SAVE_DELAY = 5           # seconds: batch writes
 GITHUB_DELAY = 60
 
@@ -229,7 +229,7 @@ class Memory:
         if not visitor:
             return {}
         now = now or time.time()
-        text = str(text).strip()[:2000]
+        text = str(text).strip()[:600]
         name = detect_name(text) or (given_name.strip()[:30] or None)
         note = is_statement(text) and not (name and len(text.split()) <= 5)  # "hi, I'm Dana" is not a claim
         with self.lock:

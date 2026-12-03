@@ -33,6 +33,7 @@ import mimetypes
 import os
 import queue
 import re
+import socket
 import threading
 import time
 from collections import defaultdict, deque
@@ -43,6 +44,7 @@ from urllib.parse import parse_qs, urlparse
 
 from . import dialog, extract, investigate, llm, tokenizer, verify
 from . import intel as intel_mod, reasoning
+from .guard import GUARD, trim
 from .memory import Memory
 from . import memory as memory_mod
 from .search import Index, wants_all
@@ -77,7 +79,9 @@ class State:
     def swap(self, kb: dict) -> None:
         new = Index(kb)
         with self.lock:
-            self.index = new
+            old, self.index = self.index, new
+        del old, new, kb
+        trim()  # give the old index's memory back to the OS now, not "eventually"
 
     @property
     def intel(self) -> "intel_mod.Intel":
@@ -91,6 +95,8 @@ class State:
             loaded = intel_mod.Intel.load(path)
             with self.lock:
                 self._intel, self._intel_mtime = loaded, mtime
+            del loaded
+            trim()
         return self._intel
 
 
@@ -112,6 +118,9 @@ class RateLimiter:
             if len(q) >= self.limit:
                 return False
             q.append(now)
+            if len(self.hits) > 5000:  # bounded: forget clients with nothing in the window
+                for k in [k for k, v in self.hits.items() if not v or now - v[-1] > self.window]:
+                    del self.hits[k]
             return True
 
 
@@ -284,6 +293,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def intel_api(self, p: str, qs: dict):
         """Read-only views of the intelligence layer (graph, findings, metrics, benchmark)."""
+        if GUARD.at_least("shed") and p != "/api/intel":
+            return self._json({"error": "busy", "message": "Analysis is paused while the server is low on memory.",
+                               "retry_after": 30}, 503)
         it = STATE.intel
         arg = lambda k, d="": str(qs.get(k, [d])[0])[:200]
         if p == "/api/intel":
@@ -321,7 +333,7 @@ class Handler(BaseHTTPRequestHandler):
                 "owner": ix.kb.get("owner", ""), "owner_name": OWNER_NAME,
                 "repos": len(ix.repos), "chunks": ix.n, "built_at": ix.kb.get("built_at"),
                 "uptime_s": int(time.time() - STARTED), "sync": sync, "memory": memory().stats(), "metrics": METRICS.snapshot(),
-                "intel": self._intel_health(), "kb_status": STATE.kb_status,
+                "intel": self._intel_health(), "kb_status": STATE.kb_status, "memory_guard": GUARD.snapshot(),
                 "features": ["attachments", "extract", "memory"]}
 
     @staticmethod
@@ -421,6 +433,26 @@ class Handler(BaseHTTPRequestHandler):
         return self._json({"ok": True, "event": event, "sync": "ignored"})
 
     def chat(self):
+        """Admission first: under memory pressure or too many answers at once, a quick 503 with
+        Retry-After (the app waits and asks again by itself) instead of risking the whole server."""
+        slot = GUARD.admit_chat()
+        if slot is None:
+            body = json.dumps({"error": "busy", "message": "השרת עמוס כרגע. התשובה תגיע בעוד כמה שניות.",
+                               "retry_after": 5}).encode()
+            self.send_response(503)
+            self._cors()
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Retry-After", "5")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        try:
+            return self._chat()
+        finally:
+            slot.release()
+
+    def _chat(self):
         if not LIMITER.allow(self._client_ip()):
             return self._json({"error": "rate_limited", "message": "Too many questions, try again in a few minutes."}, 429)
         data = json.loads(self._body() or b"{}")
@@ -463,7 +495,10 @@ class Handler(BaseHTTPRequestHandler):
             # stages the app shows while it works: understanding -> searching/investigating -> writing
             choice = dialog.resolve_choice(messages)
             keywords = []
-            if llm.has_key() and not choice and llm.needs_rewrite(question):
+            degraded = GUARD.at_least("shed")       # low on memory: basic answers only
+            if degraded:
+                GUARD.counts["degraded"] += 1
+            if llm.has_key() and not choice and not degraded and llm.needs_rewrite(question):
                 send("status", {"stage": "understand"})
                 keywords = llm.rewrite_query(messages, question)
                 METRICS.add(rewrites=1 if keywords else 0)
@@ -481,10 +516,15 @@ class Handler(BaseHTTPRequestHandler):
             if folder and not repo and not ix.detect(search_text):
                 hits = []
             else:
-                hits = ix.answer_context(search_text, k=8 if not attachments else 6, repo=repo, extra_terms=keywords,
-                                         context_repos=context)
+                hits = ix.answer_context(search_text, k=(8 if not attachments else 6) if not degraded else 5, repo=repo,
+                                         extra_terms=keywords, context_repos=context)
             inv = None
             kind = None if folder or choice else investigate.classify(question)
+            # heavy work (multi-step investigation, graph analysis) needs a slot and spare memory;
+            # without one the answer still comes, from the plain search
+            heavy = GUARD.try_heavy() if (kind or not (folder or choice)) else None
+            if heavy is None:
+                kind = None
             if kind:
                 targets = [repo] if repo else (ix.detect(search_text) or context)[:3]
                 send("status", {"stage": "investigate", "kind": kind})
@@ -492,7 +532,9 @@ class Handler(BaseHTTPRequestHandler):
                 METRICS.add(investigations=1)
             # the reasoning layer: decide how deep to go and add the deterministic analyses
             analysis, reason_info = [], None
-            if not folder and not choice:
+            if heavy is None and not (folder or choice):
+                reason_info = {"level": "basic", "analyses": [], "load": GUARD.level}
+            if not folder and not choice and heavy is not None:
                 try:
                     intel = STATE.intel
                     scope = [repo] if repo else (ix.detect(search_text) or context)[:4]
@@ -513,8 +555,10 @@ class Handler(BaseHTTPRequestHandler):
                             METRICS.add(analyses=1)
                 except Exception as e:  # noqa: BLE001 - analysis is an extra; the answer goes on without it
                     reason_info = {"error": f"{type(e).__name__}: {e}"[:200]}
+            if heavy is not None:
+                heavy.release()
             # fewer tokens in = the answer starts sooner; a question about every project gets 2 per project
-            cap = 11 if len(hits) <= 11 else 30
+            cap = (11 if len(hits) <= 11 else 30) if not degraded else 8
             sources = (attachments + analysis + source_payload(ix, hits))[:cap + len(analysis)]
             search_ms = round((time.perf_counter() - t0) * 1000, 1)
             METRICS.add(search_ms=search_ms)
@@ -585,13 +629,24 @@ class Handler(BaseHTTPRequestHandler):
             answer_parts: list[str] = []
             first_ms = None
 
+            stop = threading.Event()   # set when the browser goes away: the model stream stops too
+
             def pump() -> None:
                 try:
                     for piece in stream:
+                        if stop.is_set():
+                            break
                         q.put(("delta", piece))
                     q.put(("end", None))
                 except Exception as e:  # noqa: BLE001 - reported to the browser below
                     q.put(("error", e))
+                finally:
+                    close = getattr(stream, "close", None)
+                    if close:
+                        try:
+                            close()
+                        except Exception:  # noqa: BLE001
+                            pass
 
             threading.Thread(target=pump, daemon=True).start()
             while True:
@@ -625,6 +680,8 @@ class Handler(BaseHTTPRequestHandler):
                           "fallbacks": model_info.get("fallbacks", 0)})
         except (BrokenPipeError, ConnectionResetError):
             METRICS.add(cancelled=1)
+            if "stop" in locals():
+                locals()["stop"].set()
             return  # the user pressed stop
         except Exception as e:
             METRICS.add(errors=1)
@@ -644,11 +701,67 @@ def start_sync() -> None:
     STATE.sync.start()
 
 
+class BoundedServer(ThreadingHTTPServer):
+    """At most MAX_CONNECTIONS requests in flight; beyond that, an instant 503 instead of a new thread."""
+    daemon_threads = True
+    request_queue_size = 128   # listen backlog: the default (5) makes the OS reset connections in a burst
+    max_connections = int(os.environ.get("MAX_CONNECTIONS") or 48)
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self._slots = threading.BoundedSemaphore(self.max_connections)
+
+    def process_request(self, request, client_address):
+        if not self._slots.acquire(timeout=2):
+            GUARD.counts["rejected"] += 1
+            threading.Thread(target=self._refuse, args=(request,), daemon=True).start()
+            return
+        super().process_request(request, client_address)
+
+    def _refuse(self, request) -> None:
+        """A clean 503: read what the client sent first, so closing doesn't reset the connection."""
+        try:
+            request.settimeout(1.0)
+            got = b""
+            while b"\r\n\r\n" not in got and len(got) < 65536:
+                chunk = request.recv(4096)
+                if not chunk:
+                    break
+                got += chunk
+            head, _, body = got.partition(b"\r\n\r\n")
+            m = re.search(rb"(?i)content-length:\s*(\d+)", head)
+            need = min(int(m.group(1)), 400_000) - len(body) if m else 0
+            while need > 0:
+                chunk = request.recv(min(65536, need))
+                if not chunk:
+                    break
+                need -= len(chunk)
+            request.sendall(b"HTTP/1.1 503 Service Unavailable\r\nRetry-After: 3\r\nContent-Type: application/json\r\n"
+                            b"Content-Length: 18\r\nAccess-Control-Allow-Origin: *\r\nConnection: close\r\n\r\n"
+                            b'{"error": "busy"}\n')
+            request.shutdown(socket.SHUT_WR)
+        except OSError:
+            pass
+        finally:
+            try:
+                request.close()
+            except OSError:
+                pass
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self._slots.release()
+
+
 def main() -> None:
     host = os.environ.get("HOST", "0.0.0.0")
     port = int(os.environ.get("PORT", "8000"))
+    trim()            # the index build's peak is garbage now: return it before serving
+    GUARD.start()
     start_sync()
-    httpd = ThreadingHTTPServer((host, port), Handler)
+    httpd = BoundedServer((host, port), Handler)
     httpd.daemon_threads = True
     ix = STATE.index
     print(f"yakov.LLM on http://localhost:{port} · {len(ix.repos)} repos · {ix.n} chunks · "

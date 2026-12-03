@@ -295,7 +295,11 @@
       + row('חקירות רב-שלביות', m.investigations) + row('ניתוחים (גרף/סריקה)', m.analyses)
       + row('סנכרון אחרון עם GitHub', h.sync && h.sync.last_check ? ago(new Date(h.sync.last_check * 1000).toISOString()) : undefined)
       + row('ניתוח הקוד עודכן', intel && intel.built_at ? ago(intel.built_at) : undefined)
-      + row('מצב מאגר הניתוח', intel ? intel.status : undefined);
+      + row('מצב מאגר הניתוח', intel ? intel.status : undefined)
+      + (h.memory_guard ? row('זיכרון', `${Math.round(h.memory_guard.rss_mb)} MB (שיא ${Math.round(h.memory_guard.peak_mb)}) מתוך ${h.memory_guard.limit_mb}`)
+        + row('מצב הגנת עומס', { normal: 'תקין', warn: 'אזהרה: חקירות כבדות נדחות', shed: 'עומס: תשובות בסיסיות בלבד', critical: 'קריטי: שאלות חדשות ממתינות' }[h.memory_guard.level] || h.memory_guard.level)
+        + row('ספי אזהרה / צמצום / קריטי', `${h.memory_guard.warn_mb} / ${h.memory_guard.shed_mb} / ${h.memory_guard.critical_mb} MB`)
+        + row('חקירות שנדחו / תשובות מצומצמות / סירובים', `${h.memory_guard.deferred} / ${h.memory_guard.degraded} / ${h.memory_guard.rejected}`) : '');
   }
 
   function renderBench(b) {

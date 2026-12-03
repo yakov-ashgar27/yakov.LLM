@@ -626,6 +626,7 @@ def build(repo: str, title: str, files: dict[str, str], deps: dict | None = None
 
 
 # ---------------------------------------------------------------- query side
+MAX_IMPACT_VISITS = 3000   # nodes one impact analysis may expand: bounds its time and memory
 RISK_TYPE = {"route": 1.0, "class": 0.8, "component": 0.7, "function": 0.6, "method": 0.6, "hook": 0.6, "table": 0.9,
              "env": 0.5, "file": 0.4, "test": 0.1, "test_file": 0.1}
 # when X changes, these relations carry the change to the *source* of the edge
@@ -743,8 +744,12 @@ class Graph:
             best[s] = {"dist": 0, "conf": 1.0, "chain": [], "via": None}
             q.append(s)
         tests: dict[int, dict] = {}
+        visited = 0
         while q:
             cur = q.popleft()
+            visited += 1
+            if visited > MAX_IMPACT_VISITS:  # memory/time budget per analysis
+                break
             st = best[cur]
             # tests covering this node
             for (_, d, t, p, line, conf, how) in self.out[cur]:

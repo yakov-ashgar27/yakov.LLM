@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import math
 import re
+from array import array
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -101,8 +102,10 @@ class Index:
         self.repos = {r["key"]: r for r in kb["repos"]}
         self.aliases = (kb.get("tokenizer") or {}).get("aliases") or tokenizer.repo_aliases(kb["repos"])
         self.chunks: list[dict] = kb["chunks"]
-        self.postings: dict[str, list[tuple[int, int]]] = defaultdict(list)
-        self.lengths: list[int] = []
+        # postings as two compact arrays per term (doc ids, term counts): ~8 bytes per entry
+        # instead of ~70 for a tuple in a list. Same results, a fraction of the memory.
+        self.postings: dict[str, tuple[array, array]] = {}
+        self.lengths = array("I")
         for i, c in enumerate(self.chunks):
             meta = f'{c["repo"]} {c["path"].replace("/", " ").replace(".", " ")} {c["title"]}'
             counts = Counter(tokenizer.tokenize(c["text"]))
@@ -110,7 +113,11 @@ class Index:
                 counts[t] += META_WEIGHT
             self.lengths.append(sum(counts.values()))
             for t, tf in counts.items():
-                self.postings[t].append((i, tf))
+                pl = self.postings.get(t)
+                if pl is None:
+                    pl = self.postings[t] = (array("I"), array("H"))
+                pl[0].append(i)
+                pl[1].append(min(tf, 65535))
         self.by_id = {c["id"]: c for c in self.chunks}
         # the squashed name of each chunk's file (and symbol), to spot questions that name it
         self.names: list[tuple[str, str]] = []
@@ -126,7 +133,8 @@ class Index:
         return cls(json.loads(Path(path).read_text(encoding="utf-8")))
 
     def idf(self, term: str) -> float:
-        df = len(self.postings.get(term, ()))
+        pl = self.postings.get(term)
+        df = len(pl[0]) if pl else 0
         return math.log(1 + (self.n - df + 0.5) / (df + 0.5))
 
     def search(self, query: str, k: int = 6, repo: str | None = None,
@@ -150,7 +158,7 @@ class Index:
             if not plist:
                 continue
             w = self.idf(term) * (1 + 0.3 * (qtf - 1))
-            for i, tf in plist:
+            for i, tf in zip(*plist):
                 dl = self.lengths[i]
                 scores[i] += w * tf * (K1 + 1) / (tf + K1 * (1 - B + B * dl / self.avg_len))
                 matched[i].append(term)
