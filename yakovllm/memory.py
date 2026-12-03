@@ -54,6 +54,27 @@ QUESTION_START = re.compile(
 CORRECTION = re.compile(r"לא נכון|טעית|טעות|בעצם|למעשה|תתקן|תיקון|זה לא|actually|wrong|incorrect|not true|mistake|correction", re.I)
 
 
+NOTE_KINDS = [  # what kind of thing the user told us; all of it stays unverified
+    ("preference", re.compile(r"אני מעדיף|תענה לי|תמיד ת|אל ת(?:כתוב|ענה)|בבקשה תמיד|i prefer|always (?:answer|use|write)|don'?t (?:use|write)|please always", re.I)),
+    ("decision", re.compile(r"החלטנו|החלטתי|נחליט|הוחלט|we decided|i decided|decision", re.I)),
+    ("task", re.compile(r"צריך ל|אני צריך|צריכה ל|משימה|todo|נעשה אחר כך|next i (?:need|will)|i need to|to do:", re.I)),
+    ("plan", re.compile(r"בעתיד|אני מתכנן|מתכננים|התוכנית|i plan|we plan|roadmap|later we", re.I)),
+    ("correction", CORRECTION),
+]
+CONTINUE = re.compile(r"תמשיך מ(?:איפה|היכן|המקום) ש|נמשיך מ|נחזור ל(?:מה|איפה) ש|מאיפה שעצרנו|continue (?:where|from where)|"
+                      r"pick (?:it )?up where|where we left off|let'?s continue", re.I)
+WORD = re.compile(r"[\wא-ת]{3,}")
+
+
+def note_kind(text: str) -> str:
+    return next((k for k, rx in NOTE_KINDS if rx.search(text)), "claim")
+
+
+def _overlap(a: str, b: str) -> float:
+    x, y = set(WORD.findall(a.lower())), set(WORD.findall(b.lower()))
+    return len(x & y) / max(1, min(len(x), len(y)))
+
+
 def detect_name(text: str) -> str | None:
     for rx in (HE_NAME, HE_INTRO, EN_NAME):
         m = rx.search(text if rx is not EN_NAME else text.strip())
@@ -202,7 +223,7 @@ class Memory:
 
     # ---------------------------------------------------------------- recording
     def record(self, visitor: str, chat: str, text: str, projects: list[str], now: float | None = None,
-               given_name: str = "") -> dict:
+               given_name: str = "", code_refs: dict | None = None) -> dict:
         """Store one user message. Returns what was learned: {"name": ..., "note": bool}."""
         visitor = re.sub(r"[^\w\-]", "", visitor or "")[:64]
         if not visitor:
@@ -229,8 +250,18 @@ class Memory:
                 v["names"].append(name)
             v["questions"] = (v["questions"] + [{"t": now, "chat": chat, "text": text, "projects": projects}])[-MAX_QUESTIONS:]
             if note:
-                v["notes"] = (v["notes"] + [{"t": now, "chat": chat, "text": text, "projects": projects,
-                                             "correction": bool(CORRECTION.search(text)), "verified": False}])[-MAX_NOTES:]
+                kind = note_kind(text)
+                same = [n for n in v["notes"] if _overlap(n["text"], text) >= 0.9]
+                if same:          # the same thing said again: refresh it, don't store a duplicate
+                    same[-1]["t"] = now
+                else:
+                    # a newer note about the same subject supersedes the older one (the newest wins)
+                    for n in v["notes"]:
+                        if not n.get("superseded") and n.get("kind", "claim") == kind and _overlap(n["text"], text) >= 0.6:
+                            n["superseded"] = now
+                    v["notes"] = (v["notes"] + [{"t": now, "chat": chat, "text": text, "projects": projects, "kind": kind,
+                                                 "correction": kind == "correction", "verified": False,
+                                                 **({"code_refs": code_refs} if code_refs else {})}])[-MAX_NOTES:]
         self._schedule()
         return {"name": name, "note": note}
 
@@ -259,10 +290,24 @@ class Memory:
                         lines.append("Projects they asked about: " + ", ".join(titles.get(p, p) for p in projects) + ".")
                     lines.append("Their last questions before this conversation:")
                     lines += [f"- {q['text'][:160]}" for q in earlier[-5:]]
-                    notes = [n for n in v["notes"] if n.get("chat") != chat][-5:]
+                    notes = [n for n in v["notes"] if n.get("chat") != chat and not n.get("superseded")][-8:]
                     if notes:
-                        lines.append("Things they told you before (UNVERIFIED claims, not facts about the projects):")
-                        lines += [f"- {n['text'][:200]}" for n in notes]
+                        lines.append("Things they told you before, by kind (ALL UNVERIFIED: never present them as facts about the projects; "
+                                     "when one conflicts with the code, the code wins and say so):")
+                        for n in notes:
+                            refs = n.get("code_refs") or {}
+                            ref = ("; mentions " + ", ".join(f"{k} ({'exists in the code' if ok else 'NOT found in the code'})"
+                                                              for k, ok in list(refs.items())[:3])) if refs else ""
+                            lines.append(f"- [{n.get('kind', 'claim')}, {_day(n['t'])}] {n['text'][:200]}{ref}")
+                    if CONTINUE.search(messages_text.split("\n")[-1] if messages_text else ""):
+                        last_chat = earlier[-1].get("chat")
+                        prev = [q for q in earlier if q.get("chat") == last_chat]
+                        open_tasks = [n["text"][:160] for n in v["notes"] if n.get("kind") in ("task", "plan") and not n.get("superseded")][-4:]
+                        lines.append("The user asks to CONTINUE where you stopped. Their previous conversation (" + _day(prev[-1]["t"]) + ") "
+                                     "was about " + (", ".join(titles.get(p, p) for p in {p for q in prev for p in q.get("projects", [])}) or "general questions")
+                                     + ". Its questions, in order: " + " | ".join(q["text"][:140] for q in prev[-6:])
+                                     + (". Open tasks/plans they mentioned: " + " | ".join(open_tasks) if open_tasks else "")
+                                     + ". Pick up from there: say in one line what you're continuing, then go on; don't start over.")
                 elif v["names"]:
                     lines.append(f"This visitor said their name is {', '.join(v['names'])} (not verified).")
             if name_now and not (v and _norm(name_now) in [_norm(n) for n in v["names"]][:-1] and lines):
@@ -276,6 +321,20 @@ class Memory:
                                  + ". It may be the same person or not (a name proves nothing): you may say you "
                                  "remember a conversation with someone by that name, but never reveal what was said in it.")
         return "\n".join(lines)
+
+    def continuation(self, visitor: str, chat: str) -> tuple[str, list[str]]:
+        """For "continue where we left off": (the previous conversation's questions, its projects)."""
+        visitor = re.sub(r"[^\w\-]", "", visitor or "")[:64]
+        with self.lock:
+            v = self.data["visitors"].get(visitor)
+            if not v:
+                return "", []
+            earlier = [q for q in v["questions"] if q.get("chat") != chat]
+            if not earlier:
+                return "", []
+            last = earlier[-1].get("chat")
+            prev = [q for q in earlier if q.get("chat") == last][-4:]
+            return " ".join(q["text"][:200] for q in prev), sorted({p for q in prev for p in q.get("projects", [])})
 
     # ---------------------------------------------------------------- the visitor's own data
     def feedback(self, visitor: str, chat: str, vote: str, question: str, answer: str) -> bool:

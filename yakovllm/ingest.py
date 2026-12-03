@@ -41,6 +41,7 @@ SKIP_DIRS = {".git", "node_modules", "dist", "build", ".venv", "venv", "__pycach
 SKIP_FILES = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock"}
 JSON_KEEP = {"package.json", "manifest.webmanifest", "tsconfig.json"}
 MAX_BYTES = 200_000
+CODE_FOR_INTEL = {".py", ".pyw", ".js", ".mjs", ".jsx", ".ts", ".tsx", ".java", ".kt", ".sql"}
 KB_VERSION = 6          # bump when chunks or metadata change shape: forces a full re-index
 IGNORE_FILE = ".yakovllm-ignore"  # optional, in a repo's root: glob patterns of files to skip
 CODE_EXT = {".py", ".pyw", ".ts", ".tsx", ".js", ".mjs", ".jsx", ".html", ".htm", ".css", ".sql", ".sh", ".bat",
@@ -238,13 +239,20 @@ def ingest_repo(path: Path, fallback_name: str, extra: dict | None = None) -> tu
     info = repo_info(path, fallback_name)
     ignore = ignore_patterns(path)
     files: dict[str, str] = {}
+    all_paths: list[str] = []          # every file in the repo (for structure metrics)
+    ignored_code: dict[str, str] = {}  # code kept out of the answers by .yakovllm-ignore, still analysed
+    redacted: dict[str, int] = {}
     for p in sorted(path.rglob("*")):
         if not p.is_file():
             continue
         rel = p.relative_to(path).as_posix()
+        if any(x in SKIP_DIRS for x in rel.split("/")[:-1]):
+            continue
+        all_paths.append(rel)
         if not wanted(rel) or p.stat().st_size > MAX_BYTES:
             continue
-        if any(fnmatch.fnmatch(rel, pat) for pat in ignore):
+        is_ignored = any(fnmatch.fnmatch(rel, pat) for pat in ignore)
+        if is_ignored and Path(rel).suffix.lower() not in CODE_FOR_INTEL:
             continue
         try:
             text, n = redact(p.read_text(encoding="utf-8"))
@@ -252,6 +260,10 @@ def ingest_repo(path: Path, fallback_name: str, extra: dict | None = None) -> tu
             continue
         if n:
             log(f"  {rel}: {n} secret-looking value(s) blanked")
+            redacted[rel] = n
+        if is_ignored:  # out of the answers, but the graph and the scan still see the code
+            ignored_code[rel] = text
+            continue
         files[rel] = text
     repo_key = info["name"].lower()
     chunks = []
@@ -274,6 +286,13 @@ def ingest_repo(path: Path, fallback_name: str, extra: dict | None = None) -> tu
             "files": len(files), "chunks": len(chunks) + len(fact_chunks) + 1, "loc": line_counts(path),
             "facts": fact_summary,
             "languages": dict(sorted(langs.items(), key=lambda kv: -kv[1])[:6])}
+    try:  # knowledge graph + proactive scan; an extra layer, never a reason to fail indexing
+        from . import intel
+        meta["_intel"] = intel.analyse(repo_key, title, {**files, **ignored_code},
+                                       {**meta, "_all_paths": all_paths[:20000], "_redacted": redacted},
+                                       facts.dependencies(path, skip))
+    except Exception as e:  # noqa: BLE001
+        log(f"  {repo_key}: intelligence layer skipped ({type(e).__name__}: {e})")
     if len(meta.get("description") or "") >= 20:  # the repo's own GitHub description says it best
         meta["summary"] = meta["description"]
     chunks.insert(0, overview_chunk(meta, files))
@@ -288,7 +307,16 @@ def build(paths: list[tuple[Path, str]], out: Path, owner: str = "") -> dict:
         meta, cs = ingest_repo(path, name)
         repos.append(meta)
         chunks.extend(cs)
+    analysed = {r["key"]: r["_intel"] for r in repos if r.get("_intel")}
+    if analysed:
+        from . import intel
+        intel.update(intel_path(out), analysed, [], keep={r["key"] for r in repos})
     return write_kb(repos, chunks, out, owner)
+
+
+def intel_path(kb_path: Path) -> Path:
+    """data/kb.json -> data/intel.json"""
+    return Path(kb_path).with_name("intel.json")
 
 
 ACCOUNT_PATH = "(all projects)"
@@ -319,6 +347,7 @@ def write_kb(repos: list[dict], chunks: list[dict], out: Path, owner: str = "") 
     acc = account_chunk(repos, owner)
     if acc:
         chunks = [acc] + chunks
+    repos = [{k: v for k, v in r.items() if not k.startswith("_")} for r in repos]
     kb = {
         "version": KB_VERSION,
         "owner": owner,

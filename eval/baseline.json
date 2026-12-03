@@ -1,0 +1,108 @@
+{
+ "measured_at": "2026-12-03T15:16:18Z",
+ "sets": [
+  {
+   "name": "dev",
+   "hidden": false,
+   "n": 38,
+   "hit5": 0.9473684210526315,
+   "precision5": 0.41052631578947374,
+   "recall5": 0.6622807017543858,
+   "mrr": 0.6781328320802004,
+   "hebrew_hit5": 0.95
+  },
+  {
+   "name": "hidden 1",
+   "hidden": true,
+   "n": 15,
+   "hit5": 0.6666666666666666,
+   "precision5": 0.26666666666666666,
+   "recall5": 0.6333333333333333,
+   "mrr": 0.5266666666666666,
+   "hebrew_hit5": 0.6666666666666666
+  },
+  {
+   "name": "hidden 2",
+   "hidden": true,
+   "n": 15,
+   "hit5": 0.6666666666666666,
+   "precision5": 0.25333333333333335,
+   "recall5": 0.6,
+   "mrr": 0.40859788359788357,
+   "hebrew_hit5": 0.5
+  },
+  {
+   "name": "hidden 3",
+   "hidden": true,
+   "n": 15,
+   "hit5": 0.6666666666666666,
+   "precision5": 0.24000000000000002,
+   "recall5": 0.5777777777777777,
+   "mrr": 0.5669312169312168,
+   "hebrew_hit5": 0.6666666666666666
+  }
+ ],
+ "commit": "92b2044",
+ "impact": {
+  "questions": 24,
+  "caller_recall_before": 0.7716269841269842,
+  "caller_recall_after": 0.9583333333333334,
+  "examples": [
+   {
+    "q": "What breaks if I change add_months?",
+    "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+    "truth": [
+     "backend/app/connectors/aws_ce.py",
+     "backend/app/connectors/posthog.py",
+     "backend/app/connectors/sandbox.py",
+     "backend/app/connectors/stripe_billing.py",
+     "backend/app/connectors/zendesk.py"
+    ]
+   },
+   {
+    "q": "מה יושפע אם אשנה את new_invite_code?",
+    "repo": "fitvision-ai",
+    "truth": [
+     "server/app/routers/admin.py",
+     "server/app/routers/auth.py"
+    ]
+   },
+   {
+    "q": "If we change handle_pr_merged, which parts are affected?",
+    "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+    "truth": [
+     "backend/app/api/integrations.py",
+     "backend/app/api/sunset.py"
+    ]
+   },
+   {
+    "q": "מי קורא ל-set_json ומה יישבר אם נשנה אותה?",
+    "repo": "fitvision-ai",
+    "truth": [
+     "server/app/routers/exercises.py",
+     "server/app/routers/trainer.py",
+     "server/app/services/alerts.py"
+    ]
+   },
+   {
+    "q": "What breaks if I change resolve_choice?",
+    "repo": "yakov.llm",
+    "truth": [
+     "yakovllm/llm.py",
+     "yakovllm/server.py"
+    ]
+   }
+  ]
+ },
+ "cross_project": {
+  "questions": 6,
+  "project_coverage_before": 0.5606060606060606,
+  "project_coverage_after": 1.0
+ },
+ "graph": {
+  "sampled": 120,
+  "precision": 1.0,
+  "recall": 0.875
+ },
+ "seconds": 9.7
+}

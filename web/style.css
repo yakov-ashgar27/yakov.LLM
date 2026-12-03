@@ -576,3 +576,33 @@ input.rename {
 .note-box.verify { border-color: color-mix(in srgb, var(--danger) 30%, var(--line)); }
 .note-box b { color: var(--ink); font-weight: 600; font-size: 13px; }
 .inv-summary { width: 100%; font-size: 12.5px; color: var(--muted); padding: 2px 2px 6px; }
+
+/* ---- reasoning layer: dig-deeper menu, impact map, findings ---- */
+.dig-wrap { position: relative; display: inline-flex; }
+.dig-menu {
+  position: absolute; bottom: calc(100% + 6px); inset-inline-start: 0; z-index: 30; min-width: 210px;
+  background: var(--raise); border: 1px solid var(--line); border-radius: var(--radius-m); box-shadow: var(--shadow);
+  padding: 6px; display: flex; flex-direction: column;
+}
+.dig-menu button { border: 0; background: none; color: var(--ink); text-align: start; padding: 9px 12px; border-radius: var(--radius-s); font-size: 14px; }
+.dig-menu button:hover, .dig-menu button:focus-visible { background: var(--accent-soft); color: var(--accent); outline: none; }
+.impact-box { margin: 6px 0 10px; border: 1px solid var(--line); border-radius: var(--radius-s); padding: 6px 10px; font-size: 13px; }
+.impact-box summary { cursor: pointer; color: var(--muted); }
+table.impact { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12.5px; }
+table.impact th, table.impact td { border-top: 1px solid var(--line); padding: 4px 6px; text-align: start; vertical-align: top; }
+table.impact td:first-child { font-family: var(--mono); font-size: 12px; word-break: break-all; }
+.risk-high { color: var(--danger); font-weight: 600; }
+.risk-medium { color: #b26a00; }
+:root[data-theme="dark"] .risk-medium { color: #f0b24a; }
+.impact-tests { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.findings-mini { list-style: none; padding: 0; margin: 6px 0 0; }
+.findings-mini li { padding: 4px 0; border-top: 1px solid var(--line); }
+.findings-mini small { color: var(--faint); display: block; }
+.sev { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--panel); }
+.sev-critical, .sev-high { background: rgba(196, 49, 75, .12); color: var(--danger); }
+.sev-medium { background: rgba(178, 106, 0, .12); color: #b26a00; }
+.dash-link {
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 6px; border-radius: var(--radius-m);
+  color: var(--muted); text-decoration: none; font-size: 14px;
+}
+.dash-link:hover { background: var(--accent-soft); color: var(--accent); }

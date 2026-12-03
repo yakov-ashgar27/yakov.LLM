@@ -39,12 +39,12 @@ jobs:
       - name: Commit the new knowledge base
         id: commit
         run: |
-          if git diff --quiet -- data/kb.json; then
+          if git diff --quiet -- data/kb.json data/intel.json && git ls-files --error-unmatch data/intel.json >/dev/null 2>&1; then
             echo "changed=false" >> "$GITHUB_OUTPUT"; echo "No project changed."
           else
             git config user.name "yakov.LLM bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/kb.json
+            git add data/kb.json data/intel.json
             git commit -m "Update knowledge base from GitHub"
             # main may have moved while we were indexing: replay our commit on top, retry a few times
             for i in 1 2 3; do

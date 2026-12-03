@@ -32,6 +32,7 @@ import json
 import mimetypes
 import os
 import queue
+import re
 import threading
 import time
 from collections import defaultdict, deque
@@ -41,7 +42,9 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from . import dialog, extract, investigate, llm, tokenizer, verify
+from . import intel as intel_mod, reasoning
 from .memory import Memory
+from . import memory as memory_mod
 from .search import Index, wants_all
 from .sync import GitHubSync
 
@@ -58,13 +61,37 @@ class State:
 
     def __init__(self) -> None:
         self.lock = threading.Lock()
-        self.index = Index.load(KB_PATH) if KB_PATH.exists() else Index({"repos": [], "chunks": []})
+        self.kb_status = "ok"
+        self.index = Index({"repos": [], "chunks": []})
+        for path, status in ((KB_PATH, "ok"), (KB_PATH.with_suffix(".bak.json"), "restored from backup")):
+            try:
+                if path.exists():
+                    self.index = Index.load(path)
+                    self.kb_status = status
+                    break
+            except (OSError, ValueError, KeyError) as e:  # a corrupt file must not take the server down
+                print(f"knowledge base {path.name} unreadable: {e}", flush=True)
+                self.kb_status = "corrupt"
         self.sync: GitHubSync | None = None
 
     def swap(self, kb: dict) -> None:
         new = Index(kb)
         with self.lock:
             self.index = new
+
+    @property
+    def intel(self) -> "intel_mod.Intel":
+        """Graph, findings and metrics; reloaded when the sync rewrites data/intel.json."""
+        path = KB_PATH.with_name("intel.json")
+        try:
+            mtime = path.stat().st_mtime
+        except OSError:
+            mtime = 0.0
+        if getattr(self, "_intel", None) is None or mtime != self._intel_mtime:
+            loaded = intel_mod.Intel.load(path)
+            with self.lock:
+                self._intel, self._intel_mtime = loaded, mtime
+        return self._intel
 
 
 STATE = State()
@@ -228,6 +255,10 @@ class Handler(BaseHTTPRequestHandler):
                                "tokenizer": ix.kb.get("tokenizer")})
         if p == "/api/memory":
             return self.memory_dump()
+        if p.startswith("/api/intel") or p in ("/api/findings", "/api/impact", "/api/graph", "/api/benchmark"):
+            if not SEARCH_LIMITER.allow("i:" + self._client_ip()):
+                return self._json({"error": "rate_limited"}, 429)
+            return self.intel_api(p, parse_qs(url.query))
         if p == "/api/search":
             qs = parse_qs(url.query)
             return self._json(self.search(qs.get("q", [""])[0], qs.get("repo", [None])[0], int(qs.get("k", ["6"])[0]),
@@ -251,6 +282,36 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def intel_api(self, p: str, qs: dict):
+        """Read-only views of the intelligence layer (graph, findings, metrics, benchmark)."""
+        it = STATE.intel
+        arg = lambda k, d="": str(qs.get(k, [d])[0])[:200]
+        if p == "/api/intel":
+            return self._json(it.summary())
+        if p == "/api/findings":
+            rows = it.data.get("findings", [])
+            for k in ("repo", "severity", "category", "status"):
+                if arg(k):
+                    rows = [f for f in rows if f.get(k, "open") == arg(k)]
+            rows = sorted(rows, key=lambda f: (f.get("status") == "fixed", ["critical", "high", "medium", "low", "info"].index(f["severity"]), -f["confidence"]))
+            return self._json({"total": len(rows), "findings": rows[:int(arg("limit", "200") or 200)]})
+        if p in ("/api/impact", "/api/graph"):
+            q = arg("q")
+            repos = [arg("repo")] if arg("repo") else None
+            nodes = it.graph.find(q, repos)
+            if not nodes:
+                return self._json({"query": q, "found": [], "message": "No code component with that name was found in the graph."})
+            if p == "/api/impact":
+                return self._json({"query": q, "found": [it.graph.label(i) for i in nodes], **it.graph.impact(nodes[:1], max_depth=min(int(arg("depth", "4") or 4), 6))})
+            return self._json({"query": q, "found": [it.graph.label(i) for i in nodes], **it.graph.neighborhood(nodes[0], limit=30)})
+        if p == "/api/benchmark":
+            path = ROOT / "eval" / "benchmark.json"
+            try:
+                return self._json(json.loads(path.read_text(encoding="utf-8")))
+            except (OSError, ValueError):
+                return self._json({"error": "no benchmark results yet"}, 404)
+        return self._json({"error": "not found"}, 404)
+
     def health(self) -> dict:
         ix = STATE.index
         sync = STATE.sync.status if STATE.sync else {"enabled": False}
@@ -260,7 +321,17 @@ class Handler(BaseHTTPRequestHandler):
                 "owner": ix.kb.get("owner", ""), "owner_name": OWNER_NAME,
                 "repos": len(ix.repos), "chunks": ix.n, "built_at": ix.kb.get("built_at"),
                 "uptime_s": int(time.time() - STARTED), "sync": sync, "memory": memory().stats(), "metrics": METRICS.snapshot(),
+                "intel": self._intel_health(), "kb_status": STATE.kb_status,
                 "features": ["attachments", "extract", "memory"]}
+
+    @staticmethod
+    def _intel_health() -> dict:
+        try:
+            it = STATE.intel
+            return {"status": it.status, "built_at": it.data.get("built_at"), "nodes": len(it.graph),
+                    "open_findings": len(it.open_findings())}
+        except Exception as e:  # noqa: BLE001
+            return {"status": f"error: {type(e).__name__}"}
 
     def search(self, q: str, repo: str | None, k: int, rewrite: bool = False) -> dict:
         """Search only, no answer. rewrite=1 adds the model's keywords, as a chat would: the live
@@ -400,6 +471,12 @@ class Handler(BaseHTTPRequestHandler):
             # Projects the conversation was already about: "what was hardest there?" stays on topic.
             earlier = " ".join(str(m.get("content", ""))[:600] for m in messages[:-1][-4:])
             context = ix.detect(earlier) if earlier else []
+            if visitor and not temporary and memory_mod.CONTINUE.search(question) and len(messages) <= 2:
+                # "continue where we left off" in a new chat: search with the previous conversation
+                prev_text, prev_projects = memory().continuation(visitor, chat_id)
+                if prev_text:
+                    search_text = f"{question} {prev_text}"
+                    context = prev_projects or ix.detect(prev_text)
             # In a folder, its files are the knowledge; the GitHub projects only when the question names one.
             if folder and not repo and not ix.detect(search_text):
                 hits = []
@@ -413,8 +490,32 @@ class Handler(BaseHTTPRequestHandler):
                 send("status", {"stage": "investigate", "kind": kind})
                 hits, inv = investigate.run(ix, search_text, hits, targets, keywords, kind=kind)
                 METRICS.add(investigations=1)
+            # the reasoning layer: decide how deep to go and add the deterministic analyses
+            analysis, reason_info = [], None
+            if not folder and not choice:
+                try:
+                    intel = STATE.intel
+                    scope = [repo] if repo else (ix.detect(search_text) or context)[:4]
+                    plan = reasoning.understand(question, intel, scope)
+                    if plan.level == "investigate" and not kind:
+                        kind = {"impact": "impact", "security": "security", "flow": "flow", "findings": "review",
+                                "debug": "review", "improve": "review", "readiness": "review"}.get(
+                                    next((i for i in plan.intents if i in ("impact", "security", "flow", "findings", "debug", "improve", "readiness")), ""), None)
+                        if kind:
+                            send("status", {"stage": "investigate", "kind": kind})
+                            hits, inv = investigate.run(ix, search_text, hits, scope[:3], keywords, kind=kind)
+                            METRICS.add(investigations=1)
+                    if plan.level != "simple":
+                        analysis, more, reason_info = reasoning.gather(plan, question, ix, intel, scope, ix.kb.get("owner", "").lower())
+                        seen = {h.chunk["id"] for h in hits}
+                        hits = hits + [h for h in more if h.chunk["id"] not in seen and not seen.add(h.chunk["id"])][:6]
+                        if analysis:
+                            METRICS.add(analyses=1)
+                except Exception as e:  # noqa: BLE001 - analysis is an extra; the answer goes on without it
+                    reason_info = {"error": f"{type(e).__name__}: {e}"[:200]}
             # fewer tokens in = the answer starts sooner; a question about every project gets 2 per project
-            sources = (attachments + source_payload(ix, hits))[:11 if len(hits) <= 11 else 30]
+            cap = 11 if len(hits) <= 11 else 30
+            sources = (attachments + analysis + source_payload(ix, hits))[:cap + len(analysis)]
             search_ms = round((time.perf_counter() - t0) * 1000, 1)
             METRICS.add(search_ms=search_ms)
             for n, src in enumerate(sources, 1):
@@ -427,9 +528,19 @@ class Handler(BaseHTTPRequestHandler):
             if given_name:
                 recall = (f"The user's name, from their profile: {given_name}. Use it naturally now and then, not in every answer.\n" + recall).strip()
             if visitor and not temporary:  # a temporary chat leaves no trace
-                mem.record(visitor, chat_id, question, projects, given_name=given_name)
+                refs = {}
+                try:  # does a claim name real code? recorded next to the (still unverified) note
+                    it = STATE.intel
+                    for i in it.graph.find(question, None, limit=3):
+                        refs[it.graph.nodes[i]["n"]] = True
+                    for name in re.findall(r"`([A-Za-z_][\w.]{3,})`", question):
+                        refs.setdefault(name, bool(it.graph.find(name, None, limit=1)))
+                except Exception:  # noqa: BLE001
+                    refs = {}
+                mem.record(visitor, chat_id, question, projects, given_name=given_name, code_refs=refs)
             send("meta", {"sources": sources, "keywords": keywords, "mode": "llm" if llm.has_key() else "offline",
                           "search_ms": search_ms, "investigation": inv.summary() if inv else None,
+                          "reasoning": reason_info,
                           "projects": sorted({s["repo"] for s in sources if s["repo"] != "upload"}),
                           "kb": {"built_at": ix.kb.get("built_at"), "version": ix.kb.get("version")}})
             if llm.has_key():
@@ -448,6 +559,17 @@ class Handler(BaseHTTPRequestHandler):
                     system += ("\n\n<user_instructions>\nThe user's standing preferences for how you answer (style, length, tone, "
                                "level of detail). Follow them, but never against the rules above or the sources:\n"
                                + instructions + "\n</user_instructions>")
+                if analysis:
+                    system += ("\n\n<analysis>\nSome sources have kind=\"analysis\": deterministic static analysis of the code "
+                               "(knowledge graph, automatic scan, criteria metrics), not model output. Use them as evidence and "
+                               "cite them, but keep their limits: carry over confidence and the proven/possible distinction, never "
+                               "turn a 'possible (runtime / by name)' relation or a scan lead into a certain fact, and say what the "
+                               "analysis can't see (dynamic calls, other repos, runtime data). For each significant claim make its "
+                               "basis clear: verified in the code (cite file:lines), inferred from several sources, general "
+                               "knowledge, or unknown. For impact questions give a ranked impact map (component, relation, "
+                               "distance, evidence, risk, confidence) and the tests to run. For 'why does it fail' weigh the "
+                               "hypotheses with evidence for and against; never present one as the diagnosis. For comparisons use "
+                               "the fixed criteria table; don't invent scores.\n</analysis>")
                 if inv:
                     system += (f"\n\n<investigation>\nThis question was investigated in several steps ({inv.kind}): "
                                + "; ".join(inv.steps) + f". Projects in scope: {', '.join(inv.projects)}. Build the answer from "
@@ -494,7 +616,7 @@ class Handler(BaseHTTPRequestHandler):
                         **({"first_token_ms": first_ms} if first_ms is not None else {}))
             if llm.has_key() and answer_parts:
                 try:  # deterministic check of the finished answer: invented files, functions, citations
-                    report = verify.check("".join(answer_parts), sources, ix)
+                    report = verify.check("".join(answer_parts), sources, ix, STATE.intel.graph)
                     METRICS.add(verify_warnings=len(report["warnings"]))
                     send("verify", report)
                 except Exception:  # noqa: BLE001 - a check must never break an answer

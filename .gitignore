@@ -6,3 +6,4 @@ dist/
 data/*.tmp
 .env
 eval/results.json
+data/*.bak.json

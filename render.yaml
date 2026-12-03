@@ -15,6 +15,7 @@ services:
         - yakovllm/**
         - web/**
         - Dockerfile
+        - eval/benchmark.json
     envVars:
       - key: GEMINI_API_KEY
         sync: false

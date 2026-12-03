@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מרכז שליטה · yakov.LLM</title>
+<meta name="theme-color" content="#b509ac">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+  (function () {
+    var t = localStorage.getItem('yakovllm.theme') || 'system';
+    if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+  body { overflow: auto; }
+  .dash { max-width: 1080px; margin: 0 auto; padding: 18px 18px 60px; }
+  .dash-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; position: sticky; top: 0; z-index: 5;
+    background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .dash-top h1 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
+  .dash-top .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .dash-top nav { display: flex; gap: 4px; margin-inline-start: auto; flex-wrap: wrap; }
+  .dash-top nav a { padding: 6px 11px; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: 14px; }
+  .dash-top nav a:hover, .dash-top nav a.on { background: var(--accent-soft); color: var(--accent); }
+  section { padding-top: 26px; scroll-margin-top: 64px; }
+  h2 { font-size: 17px; margin: 0 0 4px; }
+  .lede { color: var(--muted); margin: 0 0 14px; font-size: 14px; max-width: 70ch; }
+  .totals { display: flex; gap: 22px; flex-wrap: wrap; margin: 4px 0 18px; }
+  .totals div { font-size: 13px; color: var(--muted); }
+  .totals b { display: block; font-size: 22px; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  /* projects: one row each, the readiness criteria as a strip of cells */
+  .proj { display: grid; grid-template-columns: minmax(150px, 1.3fr) 2fr minmax(150px, 1.2fr); gap: 14px; align-items: center;
+    padding: 12px 0; border-top: 1px solid var(--line); }
+  .proj .name b { display: block; font-size: 15px; }
+  .proj .name small { color: var(--faint); font-size: 12px; }
+  .strip { display: flex; gap: 3px; align-items: center; }
+  .strip button { flex: 1; height: 22px; border: 0; border-radius: 3px; background: var(--line); padding: 0; min-width: 10px; }
+  .strip button.met { background: var(--accent); }
+  .strip .score { flex: none; width: 58px; text-align: end; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 15px; }
+  .proj .facts { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .crit-note { grid-column: 1 / -1; font-size: 13px; color: var(--muted); margin: -4px 0 0; min-height: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--faint); margin: 0 0 6px; }
+
+  /* findings */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .filters select, .filters input { font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius-s);
+    background: var(--raise); color: var(--ink); }
+  .finding { border-top: 1px solid var(--line); }
+  .finding summary { list-style: none; cursor: pointer; padding: 10px 0; display: grid; grid-template-columns: 74px 1fr auto; gap: 10px; align-items: baseline; }
+  .finding summary::-webkit-details-marker { display: none; }
+  .finding summary .t { font-size: 14.5px; }
+  .finding summary .w { color: var(--faint); font-size: 12px; font-family: var(--mono); direction: ltr; text-align: end; }
+  .finding .body { padding: 0 84px 14px 0; font-size: 14px; color: var(--muted); }
+  .finding .body p { margin: 4px 0; }
+  .finding .body b { color: var(--ink); font-weight: 600; }
+  .finding .snip { font-family: var(--mono); font-size: 12.5px; background: var(--code-bg); padding: 6px 8px; border-radius: var(--radius-s);
+    direction: ltr; text-align: left; overflow-x: auto; white-space: pre; }
+  .status { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); margin-inline-start: 6px; }
+  .status.new { border-color: var(--accent-line); color: var(--accent); }
+  .status.fixed { border-color: var(--ok); color: var(--ok); }
+  .more { margin-top: 10px; }
+
+  /* knowledge + quality */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .kv { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .kv td { padding: 5px 0; border-top: 1px solid var(--line); }
+  .kv td:last-child { text-align: end; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .explorer { display: flex; gap: 8px; margin: 8px 0; }
+  .explorer input { flex: 1; font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--raise); color: var(--ink); direction: ltr; }
+  .explorer button { border: 0; background: var(--accent); color: var(--accent-ink); border-radius: var(--radius-m); padding: 8px 16px; font-weight: 600; }
+  .note { font-size: 12.5px; color: var(--faint); }
+  .empty { color: var(--muted); font-size: 14px; padding: 10px 0; }
+  .bench td:nth-child(n+2) { text-align: end; font-variant-numeric: tabular-nums; }
+  @media (max-width: 760px) {
+    .proj { grid-template-columns: 1fr; gap: 6px; }
+    .cols { grid-template-columns: 1fr; }
+    .finding summary { grid-template-columns: 64px 1fr; }
+    .finding summary .w { grid-column: 2; text-align: start; }
+    .finding .body { padding: 0 0 14px; }
+    .dash-top nav { margin-inline-start: 0; width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+  }
+</style>
+</head>
+<body>
+<main class="dash">
+  <header class="dash-top">
+    <a class="back" href="./">→ לשיחה</a>
+    <h1>מרכז שליטה</h1>
+    <nav aria-label="חלקים">
+      <a href="#projects">פרויקטים</a><a href="#findings">ממצאים</a><a href="#knowledge">ידע</a><a href="#quality">איכות</a>
+    </nav>
+  </header>
+
+  <section id="projects" aria-labelledby="h-projects">
+    <h2 id="h-projects">מוכנות הפרויקטים</h2>
+    <p class="lede">כל פס הוא 10 קריטריונים קבועים שנבדקים אוטומטית בקוד, לא ציון שהומצא. לחיצה על משבצת מראה את הקריטריון.</p>
+    <div class="totals" id="totals"></div>
+    <div class="legend" id="legend"></div>
+    <div id="proj-list"><p class="empty">טוען…</p></div>
+  </section>
+
+  <section id="findings" aria-labelledby="h-findings">
+    <h2 id="h-findings">ממצאים</h2>
+    <p class="lede">בדיקות דטרמיניסטיות של הקוד, בלי מודל. כל ממצא הוא כיוון לבדיקה, עם הראיה, רמת הביטחון והצעה לתיקון. שום דבר לא משתנה בקוד אוטומטית.</p>
+    <div class="filters">
+      <label class="sr-only" for="f-repo">פרויקט</label><select id="f-repo"><option value="">כל הפרויקטים</option></select>
+      <label class="sr-only" for="f-sev">חומרה</label>
+      <select id="f-sev"><option value="">כל החומרות</option><option value="critical">קריטי</option><option value="high">גבוה</option><option value="medium">בינוני</option><option value="low">נמוך</option><option value="info">מידע</option></select>
+      <label class="sr-only" for="f-cat">קטגוריה</label>
+      <select id="f-cat"><option value="">כל הקטגוריות</option><option value="security">אבטחה</option><option value="testing">בדיקות</option><option value="reliability">אמינות</option><option value="quality">איכות קוד</option><option value="architecture">ארכיטקטורה</option><option value="docs">תיעוד</option></select>
+      <label class="sr-only" for="f-status">סטטוס</label>
+      <select id="f-status"><option value="open">פתוחים</option><option value="">הכול</option><option value="fixed">טופלו</option><option value="changed">השתנו</option></select>
+    </div>
+    <div id="find-list"><p class="empty">טוען…</p></div>
+  </section>
+
+  <section id="knowledge" aria-labelledby="h-knowledge">
+    <h2 id="h-knowledge">מרכז ידע</h2>
+    <p class="lede">גרף הידע: רכיבים וקשרים שחולצו מהקוד (Python לפי AST, ‏JS/TS לפי ייבוא מפוענח), עם קובץ ושורה לכל קשר.</p>
+    <h3 style="font-size:15px;margin:10px 0 0">מה יושפע אם אשנה…</h3>
+    <form class="explorer" id="explorer">
+      <label class="sr-only" for="ex-q">שם פונקציה, מחלקה, קובץ או נקודת קצה</label>
+      <input id="ex-q" placeholder="Index.search · GET /api/chat · render_page" autocomplete="off">
+      <button>נתח</button>
+    </form>
+    <div id="ex-out"></div>
+    <div class="cols" style="margin-top:18px">
+      <div><h3 style="font-size:15px">הגרף</h3><table class="kv" id="graph-stats"></table></div>
+      <div><h3 style="font-size:15px">בעיות שחוזרות בכמה פרויקטים</h3><table class="kv" id="recurring"></table>
+        <h3 style="font-size:15px;margin-top:18px">תלויות משותפות</h3><table class="kv" id="shared"></table></div>
+    </div>
+    <h3 style="font-size:15px;margin-top:18px">שינויים אחרונים במבנה הקוד</h3>
+    <div id="changes"></div>
+  </section>
+
+  <section id="quality" aria-labelledby="h-quality">
+    <h2 id="h-quality">מדדי איכות</h2>
+    <p class="lede">אחזור נמדד על סטי שאלות קבועים, כולל שלושה סטים נסתרים שלא שימשו לכיוונון. נתוני השרת הם מאז ההפעלה האחרונה שלו.</p>
+    <div class="cols">
+      <div><h3 style="font-size:15px">אחזור (Benchmark)</h3><div id="bench"><p class="empty">טוען…</p></div></div>
+      <div><h3 style="font-size:15px">השרת החי</h3><table class="kv" id="live"></table></div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const SEV = { critical: 'קריטי', high: 'גבוה', medium: 'בינוני', low: 'נמוך', info: 'מידע' };
+  const CAT = { security: 'אבטחה', testing: 'בדיקות', reliability: 'אמינות', quality: 'איכות קוד', architecture: 'ארכיטקטורה', docs: 'תיעוד' };
+  const RULE_HE = {
+    'complex-function': 'פונקציות מורכבות מדי', 'long-function': 'פונקציות ארוכות', 'hub-untested': 'רכיבים מרכזיים בלי בדיקות',
+    'untested-routes': 'נקודות קצה בלי בדיקות', 'doc-drift': 'תיעוד שלא תואם לקוד', 'swallowed-error': 'שגיאות שנבלעות בשקט',
+    'swallowed-error-js': 'catch ריק', 'unused-function': 'קוד שנראה לא בשימוש', 'large-file': 'קבצים גדולים מדי',
+    'weak-hash': 'פונקציית hash חלשה', 'sql-fstring-ident': 'שמות SQL שנבנים מ-f-string', 'sql-fstring': 'SQL שנבנה מ-f-string',
+    'inner-html': 'HTML שנבנה מנתונים', 'no-tests': 'אין בדיקות', 'no-ci': 'אין CI', 'no-readme': 'אין README',
+    'import-cycle': 'ייבוא מעגלי', 'requests-no-timeout': 'בקשת HTTP בלי timeout', 'secret-in-repo': 'סוד בקוד',
+    'env-undocumented': 'משתני סביבה לא מתועדים', 'many-todos': 'הרבה TODO', 'cors-any': 'CORS פתוח לכולם',
+    'shell-true': 'shell=True', 'eval-exec': 'eval/exec', 'verify-false': 'TLS לא מאומת', 'default-secret': 'סוד ברירת מחדל',
+  };
+  const CRIT_HE = {
+    'Automated tests exist': 'יש בדיקות אוטומטיות', '≥ 50% of endpoints have a test': 'לפחות 50% מנקודות הקצה נבדקות',
+    '≥ 30% of functions reached by a test': 'לפחות 30% מהפונקציות מכוסות בבדיקה', 'CI runs on every push': 'CI רץ בכל push',
+    'Container / reproducible deploy (Docker)': 'פריסה משוחזרת (Docker)', 'README': 'README',
+    'Config documented (.env.example or deploy file)': 'הגדרות מתועדות (‎.env.example)', 'No critical or high findings': 'אין ממצאים קריטיים או גבוהים',
+    'Average complexity ≤ 6': 'מורכבות ממוצעת ≤ 6', 'License': 'רישיון',
+  };
+  const get = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  let repos = {}, owner = '';
+  const ghUrl = (repo, path, line) => {
+    const r = repos[repo];
+    if (!r || !path || path.startsWith('(')) return '';
+    return `https://github.com/${encodeURIComponent(r.owner || owner)}/${encodeURIComponent(r.name || repo)}/blob/HEAD/${path.split('/').map(encodeURIComponent).join('/')}${line ? '#L' + line : ''}`;
+  };
+  const ago = (iso) => {
+    if (!iso) return '';
+    const d = (Date.now() - Date.parse(iso)) / 864e5;
+    return d < 1 ? 'היום' : d < 2 ? 'אתמול' : `לפני ${Math.round(d)} ימים`;
+  };
+
+  async function load() {
+    const [rp, intel, health] = await Promise.all([get('api/repos').catch(() => ({ repos: [] })), get('api/intel').catch(() => null), get('api/health').catch(() => null)]);
+    owner = rp.owner || '';
+    (rp.repos || []).forEach((r) => { repos[r.key] = r; });
+    if (!intel) { $('#proj-list').innerHTML = '<p class="empty">שכבת הניתוח עוד לא זמינה בשרת הזה.</p>'; return; }
+    renderProjects(intel);
+    renderKnowledge(intel);
+    renderLive(health, intel);
+    const sel = $('#f-repo');
+    Object.keys(intel.projects).sort().forEach((k) => sel.insertAdjacentHTML('beforeend', `<option value="${esc(k)}">${esc((repos[k] || {}).title || k)}</option>`));
+    loadFindings();
+    get('api/benchmark').then(renderBench).catch(() => { $('#bench').innerHTML = '<p class="empty">אין עדיין תוצאות מדידה בשרת.</p>'; });
+  }
+
+  function renderProjects(intel) {
+    const f = intel.findings;
+    $('#totals').innerHTML = `<div><b>${Object.keys(intel.projects).length}</b>פרויקטים</div><div><b>${intel.graph.nodes.toLocaleString()}</b>רכיבים בגרף</div>
+      <div><b>${intel.graph.edges.toLocaleString()}</b>קשרים</div><div><b>${f.open}</b>ממצאים פתוחים</div><div><b>${f.fixed}</b>טופלו</div>
+      <div><b>${(f.by_severity.critical || 0) + (f.by_severity.high || 0)}</b>קריטיים/גבוהים</div>`;
+    const rows = Object.entries(intel.projects).sort((a, b) => (b[1].readiness || {}).score - (a[1].readiness || {}).score);
+    const crit = (rows[0] && rows[0][1].readiness) ? rows[0][1].readiness.criteria : [];
+    $('#legend').textContent = 'הקריטריונים לפי הסדר: ' + crit.map((c) => `${CRIT_HE[c.criterion] || c.criterion} (${c.points})`).join(' · ');
+    $('#proj-list').innerHTML = rows.map(([k, m], idx) => {
+      const r = repos[k] || {};
+      const rd = m.readiness || { score: 0, criteria: [] };
+      const fnd = m.findings || {};
+      const pct = (v) => (v == null ? '—' : v + '%');
+      return `<div class="proj" data-k="${esc(k)}">
+        <div class="name"><b dir="auto">${esc(r.title || k)}</b><small>עודכן ${esc(ago(r.pushed_at || r.committed_at))} · ${m.source_files} קבצי קוד</small></div>
+        <div class="strip" role="group" aria-label="קריטריונים">${rd.criteria.map((c, i) => `<button class="${c.met ? 'met' : ''}" data-i="${i}" aria-label="${esc((CRIT_HE[c.criterion] || c.criterion) + ': ' + (c.met ? 'מתקיים' : 'לא מתקיים'))}" title="${esc(CRIT_HE[c.criterion] || c.criterion)}"></button>`).join('')}<span class="score">${rd.score}/${rd.max}</span></div>
+        <div class="facts">${m.test_files} קבצי בדיקה · נקודות קצה נבדקות ${pct(m.routes_tested_pct)}${m.routes ? ` מתוך ${m.routes}` : ''} · פונקציות מכוסות ${pct(m.symbols_tested_pct)}<br>מורכבות ממוצעת ${m.avg_complexity ?? '—'} · ממצאים: ${(fnd.critical || 0) + (fnd.high || 0)} גבוהים, ${fnd.medium || 0} בינוניים, ${fnd.low || 0} נמוכים</div>
+        <p class="crit-note" aria-live="polite"></p></div>`;
+    }).join('') || '<p class="empty">אין נתונים.</p>';
+    $('#proj-list').addEventListener('click', (e) => {
+      const b = e.target.closest('.strip button');
+      if (!b) return;
+      const row = b.closest('.proj');
+      const m = intel.projects[row.dataset.k];
+      const c = m.readiness.criteria[+b.dataset.i];
+      row.querySelector('.crit-note').textContent = `${c.met ? '✓' : '✗'} ${CRIT_HE[c.criterion] || c.criterion} (${c.points} נקודות)`;
+    });
+  }
+
+  async function loadFindings() {
+    const q = new URLSearchParams();
+    for (const [id, k] of [['#f-repo', 'repo'], ['#f-sev', 'severity'], ['#f-cat', 'category'], ['#f-status', 'status']]) if ($(id).value) q.set(k, $(id).value);
+    q.set('limit', '400');
+    const box = $('#find-list');
+    box.innerHTML = '<p class="empty">טוען…</p>';
+    try {
+      const d = await get('api/findings?' + q);
+      let shown = 40;
+      const draw = () => {
+        box.innerHTML = d.findings.slice(0, shown).map((f) => {
+          const ev = f.evidence || {};
+          const url = ghUrl(f.repo, ev.path, ev.line);
+          const isNew = f.first_seen && Date.now() - Date.parse(f.first_seen) < 7 * 864e5 && f.status !== 'fixed';
+          const where = ev.line ? `${ev.path}:${ev.line}` : ev.path;
+          return `<details class="finding"><summary><span class="sev sev-${f.severity}">${SEV[f.severity] || f.severity}</span>
+            <span class="t" dir="auto">${esc(f.title)}${f.status === 'fixed' ? '<span class="status fixed">טופל</span>' : f.status === 'changed' ? '<span class="status">השתנה</span>' : isNew ? '<span class="status new">חדש</span>' : ''}</span>
+            <span class="w">${esc(f.repo)} · ${esc(where)}</span></summary>
+            <div class="body"><p dir="auto"><b>למה:</b> ${esc(f.why)}</p><p dir="auto"><b>השפעה אפשרית:</b> ${esc(f.impact)}</p><p dir="auto"><b>הצעה:</b> ${esc(f.fix)}</p>
+            ${ev.snippet ? `<div class="snip">${esc(ev.snippet)}</div>` : ''}
+            <p class="note">${esc(CAT[f.category] || f.category)} · ביטחון ${Math.round(f.confidence * 100)}% · מזהה ${esc(f.id)} · נמצא ${esc(ago(f.first_seen))}${f.fixed_at ? ' · טופל ' + esc(ago(f.fixed_at)) : ''}${url ? ` · <a href="${url}" target="_blank" rel="noopener">פתח ב-GitHub</a>` : ''}</p></div></details>`;
+        }).join('') + (d.findings.length > shown ? `<button class="text-btn more">עוד ${d.findings.length - shown}</button>` : '');
+        const more = box.querySelector('.more');
+        if (more) more.onclick = () => { shown += 60; draw(); };
+        if (!d.findings.length) box.innerHTML = '<p class="empty">אין ממצאים בסינון הזה.</p>';
+      };
+      draw();
+    } catch { box.innerHTML = '<p class="empty">לא הצלחתי לטעון את הממצאים.</p>'; }
+  }
+  ['#f-repo', '#f-sev', '#f-cat', '#f-status'].forEach((id) => $(id).addEventListener('change', loadFindings));
+
+  function renderKnowledge(intel) {
+    const NT = { function: 'פונקציות', method: 'מתודות', class: 'מחלקות', component: 'קומפוננטות', route: 'נקודות קצה', table: 'טבלאות', test: 'בדיקות', file: 'קבצים', env: 'משתני סביבה', dependency: 'תלויות' };
+    const ET = { calls: 'קריאות', tested_by: 'נבדק ע״י', imports: 'ייבוא', renders: 'מרנדר', reads_from: 'קורא מטבלה', writes_to: 'כותב לטבלה', handled_by: 'מטופל ע״י', invokes: 'Frontend→Backend', configured_by: 'תלוי במשתנה סביבה', documents: 'מתועד ב' };
+    $('#graph-stats').innerHTML = Object.entries(intel.graph.node_types).filter(([k]) => NT[k]).map(([k, v]) => `<tr><td>${NT[k]}</td><td>${v.toLocaleString()}</td></tr>`).join('')
+      + Object.entries(intel.graph.edge_types).filter(([k]) => ET[k]).map(([k, v]) => `<tr><td>קשרי ${ET[k]}</td><td>${v.toLocaleString()}</td></tr>`).join('');
+    $('#recurring').innerHTML = intel.recurring.map((r) => `<tr><td title="${esc(r.projects.join(', '))}">${esc(RULE_HE[r.rule] || r.rule)}</td><td>${r.count} פרויקטים</td></tr>`).join('') || '<tr><td>אין</td><td></td></tr>';
+    $('#shared').innerHTML = intel.cross.shared_dependencies.map((d) => `<tr><td dir="ltr" style="text-align:start">${esc(d.dependency)}</td><td>${d.projects}</td></tr>`).join('') || '<tr><td>אין</td><td></td></tr>';
+    $('#changes').innerHTML = intel.changes.length ? `<table class="kv">${intel.changes.map((c) => `<tr><td>${esc(c.repo)}: ${c.added ? `+${c.added} ` : ''}${c.removed ? `−${c.removed} ` : ''}רכיבים <small class="note" dir="ltr">${esc([...c.added_sample.map((x) => '+' + x), ...c.removed_sample.map((x) => '−' + x)].slice(0, 6).join(' '))}</small></td><td>${esc(ago(c.at))}</td></tr>`).join('')}</table>`
+      : '<p class="empty">עוד לא נרשמו שינויים מאז שהניתוח התחיל לרוץ. כל עדכון בקוד ירשם כאן.</p>';
+  }
+
+  $('#explorer').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const q = $('#ex-q').value.trim();
+    if (!q) return;
+    const out = $('#ex-out');
+    out.innerHTML = '<p class="empty">מנתח…</p>';
+    try {
+      const d = await get('api/impact?q=' + encodeURIComponent(q));
+      if (!d.found.length) { out.innerHTML = `<p class="empty">${esc(d.message || 'לא נמצא רכיב בשם הזה.')}</p>`; return; }
+      const RISK = { high: 'גבוה', medium: 'בינוני', low: 'נמוך' };
+      out.innerHTML = `<p class="note" dir="ltr" style="text-align:start">${esc(d.changed.join(', '))} → ${d.total_affected} affected</p>
+        <table class="impact"><thead><tr><th>רכיב</th><th>מרחק</th><th>סיכון</th><th>ודאות</th><th>ראיה</th></tr></thead><tbody>
+        ${d.affected.map((a) => `<tr><td dir="ltr">${esc(a.node)}</td><td>${a.distance}</td><td class="risk-${a.risk}">${RISK[a.risk]}</td><td>${a.certainty.startsWith('proven') ? 'מוכח' : 'אפשרי'} · ${a.confidence}</td><td dir="ltr">${esc(a.evidence)}</td></tr>`).join('') || '<tr><td colspan="5">שום רכיב אחר לא תלוי בו לפי הגרף.</td></tr>'}</tbody></table>
+        <p class="note" dir="auto"><b>בדיקות להריץ:</b> ${d.tests_to_run.length ? d.tests_to_run.map((t) => `<span dir="ltr">${esc(t.test)}</span>`).join(' · ') : 'אף בדיקה לא מגיעה לקוד הזה'}</p>
+        <p class="note" dir="ltr" style="text-align:start">${esc(d.note)}</p>`;
+    } catch { out.innerHTML = '<p class="empty">הניתוח נכשל.</p>'; }
+  });
+
+  function renderLive(h, intel) {
+    if (!h) { $('#live').innerHTML = '<tr><td>השרת לא זמין</td><td></td></tr>'; return; }
+    const m = h.metrics || {};
+    const row = (k, v) => (v === undefined || v === null || v === '' ? '' : `<tr><td>${k}</td><td>${esc(v)}</td></tr>`);
+    $('#live').innerHTML = row('מודל', h.model ? `${h.provider} · ${h.model}` : 'לא מקוון') + row('שאלות מאז ההפעלה', m.chats)
+      + row('זמן עד מילה ראשונה (חציון)', m.first_token_ms_p50 != null ? (m.first_token_ms_p50 / 1000).toFixed(1) + ' שנ׳' : undefined)
+      + row('זמן תשובה מלא (חציון)', m.total_ms_p50 != null ? (m.total_ms_p50 / 1000).toFixed(1) + ' שנ׳' : undefined)
+      + row('מעברים למודל גיבוי', m.fallbacks) + row('שגיאות', m.errors) + row('אזהרות אימות בתשובות', m.verify_warnings)
+      + row('חקירות רב-שלביות', m.investigations) + row('ניתוחים (גרף/סריקה)', m.analyses)
+      + row('סנכרון אחרון עם GitHub', h.sync && h.sync.last_check ? ago(new Date(h.sync.last_check * 1000).toISOString()) : undefined)
+      + row('ניתוח הקוד עודכן', intel && intel.built_at ? ago(intel.built_at) : undefined)
+      + row('מצב מאגר הניתוח', intel ? intel.status : undefined);
+  }
+
+  function renderBench(b) {
+    const rows = (b.sets || []);
+    $('#bench').innerHTML = `<table class="kv bench"><thead><tr><td>סט</td><td>Hit@5</td><td>Recall@5</td><td>MRR</td></tr></thead>
+      ${rows.map((r) => `<tr><td>${esc(r.name)}${r.hidden ? ' <small class="note">(נסתר)</small>' : ''}</td><td>${Math.round(r.hit5 * 100)}%</td><td>${Math.round(r.recall5 * 100)}%</td><td>${r.mrr.toFixed(2)}</td></tr>`).join('')}</table>
+      ${b.graph ? `<p class="note">דיוק קשרי הקריאה בגרף מול grep: precision ${Math.round(b.graph.precision * 100)}%, recall ${Math.round(b.graph.recall * 100)}% (${b.graph.sampled} פונקציות).</p>` : ''}
+      <p class="note">נמדד ${esc(ago(b.measured_at))}${b.commit ? ' · ' + esc(b.commit) : ''}</p>`;
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

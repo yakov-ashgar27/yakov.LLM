@@ -26,10 +26,18 @@ SKIP_IDENTS = {"true", "false", "null", "none", "self", "this", "main", "print",
 class KnownNames:
     """Every file path and defined symbol in the knowledge base, per project (built once per index)."""
 
-    def __init__(self, ix):
+    def __init__(self, ix, graph=None):
         self.paths: dict[str, set[str]] = {}
         self.basenames: dict[str, set[str]] = {}
         self.symbols: dict[str, set[str]] = {}
+        # the knowledge graph also knows files kept out of the answer index (.yakovllm-ignore)
+        for n in (graph.nodes if graph is not None else []):
+            r = n.get("repo")
+            if n.get("p") and n["t"] in ("file", "test_file", "doc"):
+                self.paths.setdefault(r, set()).add(n["p"].lower())
+                self.basenames.setdefault(r, set()).add(n["p"].rsplit("/", 1)[-1].lower())
+            elif n["t"] in ("function", "method", "class", "component", "hook", "test"):
+                self.symbols.setdefault(r, set()).update({n["n"].lower(), n["n"].split(".")[-1].lower()})
         for c in ix.chunks:
             r = c["repo"]
             if not c["path"].startswith("("):
@@ -55,18 +63,18 @@ class KnownNames:
 _cache: dict[int, KnownNames] = {}
 
 
-def known(ix) -> KnownNames:
-    k = id(ix)
+def known(ix, graph=None) -> KnownNames:
+    k = (id(ix), id(graph))
     if k not in _cache:
         _cache.clear()  # only the live index matters
-        _cache[k] = KnownNames(ix)
+        _cache[k] = KnownNames(ix, graph)
     return _cache[k]
 
 
-def check(answer: str, sources: list[dict], ix) -> dict:
+def check(answer: str, sources: list[dict], ix, graph=None) -> dict:
     """{"warnings": [...], "checked": {...}}; warnings are short, user-facing, in the answer's language."""
     he = bool(re.search(r"[א-ת]", answer or ""))
-    names = known(ix)
+    names = known(ix, graph)
     in_play = sorted({s["repo"] for s in sources if s.get("repo") and s["repo"] != "upload"}) or list(ix.repos)
     everywhere = list(ix.repos)
     warnings: list[str] = []

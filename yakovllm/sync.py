@@ -19,7 +19,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-from . import history, ingest
+from . import history, ingest, intel
 
 
 class GitHubSync:
@@ -58,13 +58,18 @@ class GitHubSync:
                     chunks_by_repo.setdefault(c["repo"], []).append(c)
 
             result = {"added": [], "updated": [], "removed": []}
+            # projects the intelligence layer hasn't analysed yet (new layer, or a lost store) are
+            # re-indexed once even if GitHub says nothing changed
+            intel_data, _ = intel.load(ingest.intel_path(self.kb_path))
+            have_intel = set(intel_data.get("repos", {}))
+            analysed: dict[str, dict] = {}
             seen = set()
             for m in listed:
                 name = m["full_name"].split("/")[-1]
                 key = name.lower()
                 seen.add(key)
                 old = repos.get(key)
-                if old and not force and old.get("pushed_at") == m["pushed_at"]:
+                if old and not force and old.get("pushed_at") == m["pushed_at"] and key in have_intel:
                     continue
                 # one repo failing (clone error, unreadable commit) must not stop the others:
                 # it keeps its previous chunks and the failure is reported
@@ -78,6 +83,8 @@ class GitHubSync:
                 hist = history.fetch(m["full_name"], key, meta.get("title") or name)
                 if hist is None:  # no token or GitHub refused: keep the history we had
                     hist = [c for c in chunks_by_repo.get(key, []) if c.get("path") == history.PATH]
+                if meta.get("_intel"):
+                    analysed[key] = meta.pop("_intel")
                 repos[key] = meta
                 chunks_by_repo[key] = cs + hist
                 result["updated" if old else "added"].append(key)
@@ -89,11 +96,21 @@ class GitHubSync:
                     result["removed"].append(key)
 
             changed = any(v for k, v in result.items() if k != "failed")
+            if analysed or result["removed"]:
+                try:
+                    intel.update(ingest.intel_path(self.kb_path), analysed, result["removed"], keep=set(repos))
+                    self.status["intel_updated"] = time.time()
+                except Exception as e:  # noqa: BLE001 - the store keeps its previous good version
+                    result.setdefault("failed", []).append(f"intel: {type(e).__name__}: {e}"[:200])
             if changed or not self.kb_path.exists():
                 ordered = sorted(repos.values(), key=lambda r: r.get("pushed_at") or r.get("committed_at") or "", reverse=True)
                 chunks = [c for r in ordered for c in chunks_by_repo.get(r["key"], [])]
                 tmp = self.kb_path.with_suffix(".tmp")
                 new_kb = ingest.write_kb(ordered, chunks, tmp, owner=self.user)
+                json.loads(tmp.read_text(encoding="utf-8"))["chunks"]  # never replace a good KB with a broken file
+                if self.kb_path.exists():
+                    import shutil
+                    shutil.copyfile(self.kb_path, self.kb_path.with_suffix(".bak.json"))
                 tmp.replace(self.kb_path)
                 self.status["last_change"] = time.time()
                 if self.on_update:
