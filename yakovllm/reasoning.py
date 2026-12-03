@@ -27,7 +27,7 @@ INTENTS = {
                        r"flow of|step by step|request (?:path|lifecycle)|how does .* reach", re.I),
     "debug": re.compile(r"למה .*(?:נכשל|לא עובד|קורס|נתקע|שגיאה|מחזיר|איטי)|מדוע .*(?:נכשל|לא)|באג|תקלה|"
                         r"why (?:does|is|do|would) .*(?:fail|break|crash|error|slow|hang|return)|\bbug\b|debug|doesn'?t work", re.I),
-    "findings": re.compile(r"מצא (?:לי )?(?:בעי|באג|חולש)|בעיות (?:הנדסיות|חשובות|מרכזיות|בקוד)|נקודות (?:ה)?כשל|שאף אחד (?:עוד )?לא שאל|"
+    "findings": re.compile(r"מצא\b.{0,25}(?:בעי|באג|חולש)|(?:ה)?בעיות (?:ה)?(?:הנדסיות|חשובות|מרכזיות|בקוד)|נקודות (?:ה)?כשל|שאף אחד (?:עוד )?לא שאל|"
                            r"מה (?:הכי )?(?:בעייתי|חלש)|חוב טכני|find (?:me )?(?:problems|issues|bugs|weak)|failure points|"
                            r"what'?s wrong|technical debt|weak(?:ness|nesses|est)|risks?\b|code smells?|"
                            r"(?:find|list|show|what are|top|biggest|main)\b[^.?]{0,50}\b(?:problems|issues|bugs|weaknesses|risks|flaws)", re.I),
