@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-03T15:16:18Z",
+ "measured_at": "2026-12-03T15:34:55Z",
  "sets": [
   {
    "name": "dev",
@@ -42,7 +42,7 @@
    "hebrew_hit5": 0.6666666666666666
   }
  ],
- "commit": "92b2044",
+ "commit": "36cf471",
  "impact": {
   "questions": 24,
   "caller_recall_before": 0.7716269841269842,
@@ -102,7 +102,7 @@
  "graph": {
   "sampled": 120,
   "precision": 1.0,
-  "recall": 0.875
+  "recall": 0.9833333333333333
  },
- "seconds": 9.7
+ "seconds": 9.1
 }

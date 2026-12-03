@@ -67,6 +67,8 @@ def understand(question: str, intel, repos: list[str] | None) -> Plan:
     q = question.strip()
     intents = [k for k, rx in INTENTS.items() if rx.search(q)]
     syms = intel.graph.find(q, repos or None) if intel is not None and len(intel.graph) else []
+    if not syms and intel is not None and len(intel.graph) and set(intents) & {"impact", "flow", "debug"}:
+        syms = intel.graph.find(q, repos or None, loose=True)
     score = 0
     reasons = []
     words = len(q.split())
@@ -162,7 +164,7 @@ def gather(plan: Plan, question: str, ix, intel, repos: list[str], home: str) ->
         if "security" in plan.intents:
             rows = [f for f in rows if f["category"] == "security"] or rows
         if rows:
-            txt = scan.findings_text(rows, None, limit=22 if not scope or len(scope) > 1 else 16)
+            txt = scan.findings_text(rows, None, limit=14 if not scope or len(scope) > 1 else 10)
             out.append(_src("Scan findings", txt, where))
             info["analyses"].append(f"scan: {len(rows)} open findings")
             info["findings"] = [{k: f[k] for k in ("id", "repo", "severity", "title")} | {"where": f"{f['evidence']['path']}:{f['evidence']['line']}"}

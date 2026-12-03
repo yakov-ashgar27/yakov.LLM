@@ -633,6 +633,11 @@ REVERSE_IMPACT = {"calls": "calls it", "renders": "renders it", "extends": "inhe
                   "handled_by": "is served by it", "invokes": "calls this endpoint", "imports": "imports it"}
 
 
+PLAIN_WORDS = {"change", "changes", "breaks", "which", "where", "parts", "affected", "would", "calls", "called", "about",
+               "there", "these", "those", "function", "method", "class", "files", "after", "before", "happens", "should",
+               "could", "depends", "using", "things", "their", "every", "change?", "remove", "delete", "rename", "replace"}
+
+
 class Graph:
     """All projects' graphs merged, with adjacency both ways."""
 
@@ -683,26 +688,36 @@ class Graph:
         return {"nodes": len(self.nodes), "edges": sum(et.values()), "node_types": dict(nt.most_common()),
                 "edge_types": dict(et.most_common())}
 
-    def find(self, text: str, repos: list[str] | None = None, limit: int = 3) -> list[int]:
-        """Code names in the question (`render_page`, parseSSE, GET /api/chat, a file name) -> nodes."""
+    def find(self, text: str, repos: list[str] | None = None, limit: int = 3, loose: bool = False) -> list[int]:
+        """Code names in the question -> nodes. Only things that look like code count: `backticked`,
+        snake_case, camelCase / PascalCase with an inner capital, dotted names, file names, HTTP routes.
+        Plain words ("sync", "Ignore") never do, so ordinary questions don't pull in analysis noise."""
         found: list[int] = []
-        cands = set(re.findall(r"[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)?", text))
-        cands |= {m.group(0) for m in re.finditer(r"[\w./-]+\.(?:py|ts|tsx|js|jsx)", text)}
         for r in re.finditer(r"\b(GET|POST|PUT|PATCH|DELETE)\s+(/[\w/{}.:-]*)", text, re.I):
-            nid = _route_key(r.group(1), r.group(2))
-            for i in self.by_name.get(nid.lower(), []):
-                found.append(i)
+            for i in self.by_name.get(_route_key(r.group(1), r.group(2)).lower(), []):
+                if i not in found:
+                    found.append(i)
+        ticked = set(re.findall(r"`([^`\s]{3,80})`", text))
+        cands = set(ticked)
+        cands |= {m.group(0) for m in re.finditer(r"[\w./-]+\.(?:py|ts|tsx|js|jsx)\b", text)}
+        for m in re.finditer(r"(?<![\w$])[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)?", text):
+            w = m.group(0)
+            if "_" in w.strip("_") or "." in w or re.search(r"[a-z][A-Z]", w):
+                cands.add(w)
+            elif loose and len(w) >= 5 and w.lower() not in PLAIN_WORDS:
+                cands.add(w)  # the question is explicitly about code ("what breaks if I change tokenize?")
         for c in sorted(cands, key=len, reverse=True):
-            if len(c) < 4 or c.lower() in ("what", "which", "does", "file", "function", "this", "that", "with", "from", "change"):
+            c = c.rstrip("()")
+            if len(c) < 4:
                 continue
             if re.search(r"\.(py|ts|tsx|js|jsx)$", c):
                 hits = [i for i, n in enumerate(self.nodes) if n["t"] in ("file", "test_file") and (n["p"] == c or n["p"].endswith("/" + c))]
             else:
-                hits = self.by_name.get(c.lower(), [])
-                # prefer code identifiers that look like identifiers (snake/camel), not plain words
-                if not hits or (c.islower() and "_" not in c and len(hits) > 6):
-                    continue
-            hits = [i for i in hits if not repos or self.nodes[i]["repo"] in repos]
+                hits = self.by_name.get(c.lower(), []) or self.by_name.get(c.split(".")[-1].lower(), [])
+                if not hits or (len(hits) > 6 and c not in ticked):
+                    continue  # a name defined everywhere (`render`, `main`) says nothing about which one
+            hits = [i for i in hits if (not repos or self.nodes[i]["repo"] in repos)
+                    and self.nodes[i]["t"] not in ("project", "dependency", "doc", "env")]
             hits.sort(key=lambda i: (self.nodes[i]["t"] in ("test", "test_file"), -len(self.inc[i])))
             for i in hits[:2]:
                 if i not in found:

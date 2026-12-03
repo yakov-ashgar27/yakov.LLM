@@ -74,6 +74,8 @@ def main() -> None:
     total_warn = 0
     for i, msgs in enumerate(QUESTIONS):
         q = msgs[-1]["content"]
+        if i:
+            time.sleep(8)  # the free model tier allows only a few requests a minute: don't measure our own throttling
         try:
             r = ask(msgs)
         except Exception as e:  # noqa: BLE001
