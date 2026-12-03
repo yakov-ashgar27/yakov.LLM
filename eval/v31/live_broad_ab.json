@@ -1,0 +1,20 @@
+{
+ "before": {
+  "answers": 7,
+  "errors": 1,
+  "calibrated": "0/6",
+  "grounded": "3/6"
+ },
+ "after_v31": {
+  "answers": 7,
+  "errors": 0,
+  "calibrated": "3/7",
+  "grounded": "6/7"
+ },
+ "after_verdict_prompt": {
+  "answers": 7,
+  "errors": 0,
+  "calibrated": "3/7",
+  "grounded": "6/7"
+ }
+}
