@@ -1,0 +1,17 @@
+name: Fetch live rewrite keywords
+# Manual only: measures what the query rewrite adds, before changing when it runs.
+on:
+  workflow_dispatch:
+    inputs:
+      questions:
+        description: question file in the repo
+        default: eval/v31/rewrite_sample.json
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/fetch_rewrites.py "${{ inputs.questions }}"
