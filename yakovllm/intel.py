@@ -13,7 +13,7 @@ import threading
 import time
 from pathlib import Path
 
-from . import graph as G, scan
+from . import faults as F, graph as G, scan
 
 VERSION = 1
 
@@ -21,6 +21,10 @@ VERSION = 1
 def analyse(repo: str, title: str, files: dict[str, str], meta: dict, deps: dict | None) -> dict:
     """Everything the intelligence layer knows about one project (pure function of its files)."""
     g = G.build(repo, title, files, deps)
+    try:  # where the code can fail + how the project is built (root-cause and architecture questions)
+        g.update(F.extract(files))
+    except Exception:  # noqa: BLE001 - an extra layer: indexing goes on without it
+        g.update({"faults": [], "arch": {"layers": {}, "tables": {}}})
     findings, metrics = scan.scan_repo(repo, files, g, meta)
     metrics["readiness"] = scan.readiness(metrics)
     return {"graph": g, "findings": findings, "metrics": metrics,
@@ -116,6 +120,8 @@ class Intel:
     def __init__(self, data: dict, status: str = "ok"):
         self.status = status
         self.graph = G.Graph(data)
+        self.faults = {r: g.get("faults", []) for r, g in (data.get("repos") or {}).items()}
+        self.arch = {r: g.get("arch", {"layers": {}, "tables": {}}) for r, g in (data.get("repos") or {}).items()}
         # the raw per-project graphs now live inside self.graph: don't keep a second copy
         self.data = {k: v for k, v in data.items() if k != "repos"}
 

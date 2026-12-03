@@ -1,0 +1,1653 @@
+[
+{
+"cat": "impact",
+"q": "If we change the signature of isVisible, what else must change?",
+"repo": "the-map-lies",
+"truth": [
+"src/components/GameBoard.tsx"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "complex",
+"q": "ב-FitVision, מה קורה מהרגע שהממשק שולח בקשה ל-/plans/active ועד שמתקבלת תשובה? איפה זה עלול להיכשל?",
+"repo": "fitvision-ai",
+"truth": [
+"client/src/pages/trainee/Home.tsx",
+"server/app/routers/plans.py"
+],
+"lang": "he",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "complex",
+"q": "In DocMind, trace a request to /import/whatsapp from the UI to the server: which components are involved and where could it fail?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/documents.py",
+"mobile/js/app.js"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "complex",
+"q": "In FitVision, trace a request to /plans from the UI to the server: which components are involved and where could it fail?",
+"repo": "fitvision-ai",
+"truth": [
+"client/src/pages/trainer/TraineePage.tsx",
+"server/app/routers/plans.py"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "relations",
+"q": "מי משתמש ב-TierBars?",
+"repo": "featureledger-feature-p-l-safe-deprecation-radar",
+"truth": [
+"web/app/features/[key]/page.tsx"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "complex",
+"q": "In DocMind, trace a request to /assistant/message from the UI to the server: which components are involved and where could it fail?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/assistant.py",
+"frontend/js/views/assistant.js"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "complex",
+"q": "ב-DocMind, מה קורה מהרגע שהממשק שולח בקשה ל-/bundles ועד שמתקבלת תשובה? איפה זה עלול להיכשל?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/bundles.py",
+"mobile/js/views/bundles.js"
+],
+"lang": "he",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "relations",
+"q": "Who calls parseCsv in PulsePort?",
+"repo": "pulseport-analytics",
+"truth": [
+"frontend/src/components/DataStudio.tsx"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "impact",
+"q": "If we change the signature of useInstallPrompt, what else must change?",
+"repo": "the-map-lies",
+"truth": [
+"src/App.tsx"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "complex",
+"q": "ב-DocMind, מה קורה מהגרע שהממשק שולח בקשה ל-/auth/mfa ועד שמתקבלת תשובה? איפה זה עלול להיכשל?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/auth.py",
+"frontend/js/app.js"
+],
+"lang": "he",
+"kind": "files",
+"all_needed": true,
+"typo": true
+},
+{
+"cat": "architecture",
+"q": "How does WiFi-Doctor read its configuration and settings?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/config.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "code",
+"q": "What does onOnline do in FitVision?",
+"repo": "fitvision-ai",
+"truth": [
+"client/src/offline/sync.ts"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "code",
+"q": "איפה מוגדר deadEnds ואיך הוא עובד?",
+"repo": "the-map-lies",
+"truth": [
+"src/utils/levelGenerator.ts"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"q": "Where can PulsePort time out, and how is it handled?",
+"repo": "pulseport-analytics",
+"truth": [
+"backend/Dockerfile",
+"backend/app/connectors/service.py",
+"backend/scripts/export_static.py",
+"frontend/Dockerfile",
+"frontend/src/hooks/useApi.ts"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "relations",
+"q": "מי משתמש ב-TestRow?",
+"repo": "pulseport-analytics",
+"truth": [
+"frontend/src/components/DataStudio.tsx"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "relations",
+"q": "אילו קבצים קוראים ל-setToken ב-FitVision?",
+"repo": "fitvision-ai",
+"truth": [
+"client/src/auth/AuthContext.tsx"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "complex",
+"q": "ב-DocMind, מה קורה מהרגע שהממשק שולח בקשה ל-/reminders/calendar-link ועד שמתקבלת תשובה? איפה זה עלול להיכשל?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/account.py",
+"frontend/js/views/home.js"
+],
+"lang": "he",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "debugging",
+"q": "מה קורה ב-PulsePort כשמסד הנתונים או שירות לא זמין?",
+"repo": "pulseport-analytics",
+"truth": [
+"backend/app/database.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"q": "Why would PulsePort's API reject a request as invalid?",
+"repo": "pulseport-analytics",
+"truth": [
+"backend/app/connectors/service.py",
+"backend/app/services/experiments.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "complex",
+"q": "In DocMind, trace a request to /memory/checklists from the UI to the server: which components are involved and where could it fail?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/memory.py",
+"mobile/js/views/memory.js"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "relations",
+"q": "אילו קבצים קוארים ל-createRng ב-המפה משקרת?",
+"repo": "the-map-lies",
+"truth": [
+"src/utils/levelGenerator.ts"
+],
+"lang": "he",
+"kind": "files",
+"typo": true
+},
+{
+"cat": "architecture",
+"q": "How does DocMind read its configuration and settings?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/config.py",
+"backend/run.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "impact",
+"q": "מה יישבר אם נמחק את choose_direction?",
+"repo": "bomberman",
+"truth": [
+"bomberman/game.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "complex",
+"q": "ב-DocMind, מה קורה מהרגע שהממשק שולח בקשה ל-/auth/logout ועד שמתקבלת תשובה? איפה זה עלול להיכשל?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/auth.py",
+"frontend/js/api.js"
+],
+"lang": "he",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "impact",
+"q": "מה יישבר אם נמחק את parse_level?",
+"repo": "bomberman",
+"truth": [
+"bomberman/game.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"q": "מה קורה ב-GuardStream כשמסד הנתונים או שירות לא זמין?",
+"repo": "guardstream",
+"truth": [
+"backend/app/database.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "relations",
+"q": "Where is inBounds used?",
+"repo": "the-map-lies",
+"truth": [
+"src/utils/gameLogic.ts",
+"src/utils/levelGenerator.ts"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"q": "איך מאותחל צד הלקוח של המפה משקרת?",
+"repo": "the-map-lies",
+"truth": [
+"src/main.tsx"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "relations",
+"q": "אילו קבצים קוראים ל-bgUpdate ב-DocMind?",
+"repo": "docmind",
+"truth": [
+"mobile/js/core/phoneindex.js"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "complex",
+"q": "In DocMind, trace a request to /vault from the UI to the server: which components are involved and where could it fail?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/vault.py",
+"frontend/js/views/more.js"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "code",
+"q": "What does validateLevel do in The Map Lies?",
+"repo": "the-map-lies",
+"truth": [
+"src/utils/levelGenerator.ts"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "complex",
+"q": "In DocMind, trace a request to /vault/categories from the UI to the server: which components are involved and where could it fail?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/vault.py",
+"mobile/js/views/more.js"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "architecture",
+"q": "איפה נקודת הכניסה של השרת ב-yakov.LLM?",
+"repo": "yakov.llm",
+"truth": [
+"yakovllm/server.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"q": "איפה FitVision עלול להיתקע על timeout ואיך זה מטופל?",
+"repo": "fitvision-ai",
+"truth": [
+".github/workflows/ci.yml",
+"server/app/jobs.py",
+"server/app/services/email.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "relations",
+"q": "Who calls bgStart in DocMind?",
+"repo": "docmind",
+"truth": [
+"mobile/js/core/phoneindex.js"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"q": "איך מאותחל צד הלקוח של PulsePort?",
+"repo": "pulseport-analytics",
+"truth": [
+"frontend/src/main.tsx"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"q": "איך FitVision קורא הגדרות ומשתני סביבה?",
+"repo": "fitvision-ai",
+"truth": [
+"server/app/config.py",
+"server/app/main.py",
+"server/app/seed.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "complex",
+"q": "In FitVision, trace a request to /sessions from the UI to the server: which components are involved and where could it fail?",
+"repo": "fitvision-ai",
+"truth": [
+"client/src/offline/sync.ts",
+"server/app/routers/me.py"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "impact",
+"q": "מה יישבר אם נמחק את project_keys?",
+"repo": "yakov.llm",
+"truth": [
+"yakovllm/investigate.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "complex",
+"q": "In DocMind, trace a request to /conversations from the UI to the server: which components are involved and where could it fail?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/assistant.py",
+"frontend/js/views/assistant.js"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "code",
+"q": "מה עושה הפונקציה explain_ml ב-GuardStream?",
+"repo": "guardstream",
+"truth": [
+"backend/app/engine/scorer.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "complex",
+"q": "ב-DocMind, מה קורה מהרגע שהממשק שולח בקשה ל-/me/password ועד שמתקלת תשובה? איפה זה עלול להיכשל?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/account.py",
+"frontend/js/views/more.js"
+],
+"lang": "he",
+"kind": "files",
+"all_needed": true,
+"typo": true
+},
+{
+"cat": "impact",
+"q": "מה יושפע אם אשנה את rcord ב-yakov.LLM?",
+"repo": "yakov.llm",
+"truth": [
+"yakovllm/server.py"
+],
+"lang": "he",
+"kind": "files",
+"typo": true
+},
+{
+"cat": "impact",
+"q": "מה ישופע אם אשנה את collect_wifi_info ב-WiFi-Doctor?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/engine/system_monitor.py"
+],
+"lang": "he",
+"kind": "files",
+"typo": true
+},
+{
+"cat": "complex",
+"q": "In DocMind, trace a request to /categories from the UI to the server: which components are involved and where could it fail?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/account.py",
+"frontend/js/store.js"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "code",
+"q": "מה עושה הפונקציה deleteDoc ב-DocMind?",
+"repo": "docmind",
+"truth": [
+"mobile/js/core/repo.js"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "complex",
+"q": "ב-DocMind, מה קורה מהרגע שהממשק שולח בקשה ל-/vault/pin ועד שמתקבלת תשובה? איפה זה עלול להיכשל?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/vault.py",
+"mobile/js/views/more.js"
+],
+"lang": "he",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "impact",
+"q": "מה יישבר אם נמחק את riskDecision?",
+"repo": "guardstream",
+"truth": [
+"frontend/src/components/RiskCharts.tsx",
+"frontend/src/components/ui.tsx"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "relations",
+"q": "Who calls disconnect in GuardStream?",
+"repo": "guardstream",
+"truth": [
+"backend/app/main.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "docs",
+"q": "In Bomberman, what does the documentation say about: 3 הגדרות ומונחים?",
+"repo": "bomberman",
+"truth": [
+"docs/SRS.md"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"q": "How does PulsePort read its configuration and settings?",
+"repo": "pulseport-analytics",
+"truth": [
+"backend/app/config.py",
+"backend/app/connectors/service.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "relations",
+"q": "מי משתמש ב-wants_all?",
+"repo": "yakov.llm",
+"truth": [
+"yakovllm/server.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"q": "איפה נקודת הכניסה של השרת ב-WiFi-Doctor?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/main.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "relations",
+"q": "מי משתמש ב-analyzeEvents?",
+"repo": "pulseport-analytics",
+"truth": [
+"frontend/src/components/DataStudio.tsx"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "impact",
+"q": "What breaks if I change findTiles?",
+"repo": "the-map-lies",
+"truth": [
+"src/utils/levelGenerator.ts"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "relations",
+"q": "מי משתמש ב-scan_canaries?",
+"repo": "featureledger-feature-p-l-safe-deprecation-radar",
+"truth": [
+"backend/app/api/flags.py",
+"backend/app/worker.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"q": "How is the WiFi-Doctor frontend bootstrapped?",
+"repo": "wifi-doctor",
+"truth": [
+"frontend/src/main.tsx"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "code",
+"q": "Which code in DocMind is responsible for this: a whatsapp 'export chat → attach media' style zip containing the enrollment proof and a photo?",
+"repo": "docmind",
+"truth": [
+"scripts/make_sample_docs.py"
+],
+"lang": "en",
+"kind": "files",
+"described": true
+},
+{
+"cat": "complex",
+"q": "ב-DocMind, מה קורה מהרגע שהממשק שולח בקשה ל-/documents ועד שמתקבלת תשובה? איפה זה עלול להיכשל?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/documents.py",
+"frontend/js/components.js"
+],
+"lang": "he",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "relations",
+"q": "אילו קצבים קוראים ל-wilson_ci ב-PulsePort?",
+"repo": "pulseport-analytics",
+"truth": [
+"backend/app/ai_benchmark/evaluator.py",
+"backend/scripts/make_stats_fixtures.py"
+],
+"lang": "he",
+"kind": "files",
+"typo": true
+},
+{
+"cat": "architecture",
+"q": "How does GuardStream read its configuration and settings?",
+"repo": "guardstream",
+"truth": [
+"backend/app/config.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "relations",
+"q": "Who calls imageAsJpeg in DocMind?",
+"repo": "docmind",
+"truth": [
+"mobile/js/core/local.js"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "complex",
+"q": "In DocMind, trace a request to /connectors from the UI to the server: which components are involved and where could it fail?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/connectors.py",
+"mobile/js/views/more.js"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "docs",
+"q": "In FitVision, what does the documentation say about: מבנה הפרקים של מסמך ההגשה – פרויקט סיום א'?",
+"repo": "fitvision-ai",
+"truth": [
+"docs/00-תקציר-ומבנה-המסמך.md"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "relations",
+"q": "Where is looksLikeDocument used?",
+"repo": "docmind",
+"truth": [
+"mobile/js/core/phoneindex.js"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "docs",
+"q": "In FitVision, what does the documentation say about: 1 ארכיטקטורת התוכנה ומחסנית הטכנולוגיות?",
+"repo": "fitvision-ai",
+"truth": [
+"docs/06-טכנולוגיות.md"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"q": "What is the entry point of PulsePort's backend server?",
+"repo": "pulseport-analytics",
+"truth": [
+"backend/app/main.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "code",
+"q": "Explain UpliftInterval in PulsePort",
+"repo": "pulseport-analytics",
+"truth": [
+"frontend/src/components/AbTestLab.tsx"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "complex",
+"q": "In FitVision, trace a request to /dashboard from the UI to the server: which components are involved and where could it fail?",
+"repo": "fitvision-ai",
+"truth": [
+"client/src/pages/trainer/Dashboard.tsx",
+"server/app/routers/trainer.py"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "architecture",
+"q": "How is the FitVision frontend bootstrapped?",
+"repo": "fitvision-ai",
+"truth": [
+"client/src/main.tsx"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "flow",
+"sub": "route_to_db",
+"q": "איך הבקשה GET /me/audit ב-DocMind מגיעה עד מסד הנתונים?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/account.py",
+"backend/docmind/migrations/001_init.sql"
+],
+"lang": "he",
+"kind": "files",
+"all_needed": true,
+"model": "audit_log"
+},
+{
+"cat": "impact",
+"sub": "callers",
+"q": "מי תלוי ב-useOnline ב-FitVision?",
+"repo": "fitvision-ai",
+"truth": [
+"client/src/components/Layout.tsx"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "models",
+"q": "איפה מוגדר מודל הנתונים של FitVision?",
+"repo": "fitvision-ai",
+"truth": [
+"server/app/models.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "impact",
+"sub": "callers",
+"q": "מי תלוי ב-tokenize ב-yakov.LLM?",
+"repo": "yakov.llm",
+"truth": [
+"yakovllm/search.py",
+"yakovllm/server.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "async",
+"q": "מה רץ ברקע ב-GuardStream ואיך?",
+"repo": "guardstream",
+"truth": [
+"backend/app/engine/processor.py",
+"backend/app/main.py",
+"backend/app/simulator/generator.py",
+"frontend/src/hooks/useTransactionStream.ts"
+],
+"lang": "he",
+"kind": "files",
+"typo": true
+},
+{
+"cat": "architecture",
+"sub": "entry",
+"q": "Where does the WiFi-Doctor server start and how is it assembled?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/main.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "entry",
+"q": "איפה מתחיל השרת של FeatureLedger ואיך הוא מורכב?",
+"repo": "featureledger-feature-p-l-safe-deprecation-radar",
+"truth": [
+"backend/app/main.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "אני מקבל את השגיאה \"Prior parameters must be positive\" ב-PulsePort. למה זה קורה?",
+"repo": "pulseport-analytics",
+"truth": [
+"backend/app/stats_engine/bayesian.py"
+],
+"lang": "he",
+"kind": "files",
+"line": 68,
+"condition": "if a0 <= 0 or b0 <= 0:",
+"message": "Prior parameters must be positive"
+},
+{
+"cat": "debugging",
+"sub": "endpoint",
+"q": "למה הבקשה POST /register ב-FitVision נכשלת עם 409?",
+"repo": "fitvision-ai",
+"truth": [
+"server/app/routers/auth.py"
+],
+"lang": "he",
+"kind": "files",
+"status": "409"
+},
+{
+"cat": "flow",
+"sub": "endpoint_flow",
+"q": "איך עורבים הנתונים ב-/me/2fa/disable ב-DocMind, מהמסך לשרת וחזרה?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/account.py",
+"frontend/js/views/more.js"
+],
+"lang": "he",
+"kind": "files",
+"all_needed": true,
+"typo": true
+},
+{
+"cat": "debugging",
+"sub": "persist",
+"q": "Why would data not be saved in DocMind?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/connectors/google.py",
+"backend/docmind/db.py",
+"backend/docmind/services/memory.py",
+"backend/docmind/services/shared_learning.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "config",
+"q": "מאיפה yakov.LLM קורא את ההגדרות שלו?",
+"repo": "yakov.llm",
+"truth": [
+"yakovllm/guard.py",
+"yakovllm/history.py",
+"yakovllm/ingest.py",
+"yakovllm/memory.py",
+"yakovllm/server.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "impact",
+"sub": "callers",
+"q": "מי תלוי ב-findings_text ב-yakov.LLM?",
+"repo": "yakov.llm",
+"truth": [
+"yakovllm/reasoning.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "endpoint",
+"q": "Why does POST /chaos/{mode} in WiFi-Doctor return 422?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/routers/control.py"
+],
+"lang": "en",
+"kind": "files",
+"status": "422"
+},
+{
+"cat": "architecture",
+"sub": "data",
+"q": "How does DocMind manage its database connection?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/db.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "flow",
+"sub": "route_to_db",
+"q": "Trace POST /consent in FitVision from the route to the table it touches.",
+"repo": "fitvision-ai",
+"truth": [
+"server/app/models.py",
+"server/app/routers/me.py"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true,
+"model": "User"
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "אני מקבל את השגיאה \"Need at least two variants (e.g. A and B).\" ב-PulsePort. למה זה קורה?",
+"repo": "pulseport-analytics",
+"truth": [
+"frontend/src/lib/data/analyze.ts"
+],
+"lang": "he",
+"kind": "files",
+"line": 613,
+"condition": "if (variants.length < 2) throw new Error(\"Need at least two variants (e.g. A and B).\");",
+"message": "Need at least two variants (e.g. A and B)."
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "WiFi-Doctor keeps failing with something like \"A bufferbloat stress test is running;...\" - what is the cause?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/routers/control.py"
+],
+"lang": "en",
+"kind": "files",
+"line": 33,
+"condition": "if mode != \"none\" and service.stress.running:",
+"message": "A bufferbloat stress test is running; wait for it to finish."
+},
+{
+"cat": "architecture",
+"sub": "async",
+"q": "מה רץ ברקע ב-WiFi-Doctor ואיך?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/engine/prober.py",
+"backend/app/service.py",
+"frontend/src/components/Header.tsx",
+"frontend/src/components/IncidentTable.tsx",
+"frontend/src/hooks/useTelemetry.ts"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "persist",
+"q": "למה נתונים לא נשמרים ב-GuardStream?",
+"repo": "guardstream",
+"truth": [
+"backend/app/engine/processor.py",
+"backend/app/main.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "אני מקבל את השגיאה \"id_token nonce mismatch (possible replay)\" ב-FeatureLedger. למה זה קורה?",
+"repo": "featureledger-feature-p-l-safe-deprecation-radar",
+"truth": [
+"backend/app/auth/oidc.py"
+],
+"lang": "he",
+"kind": "files",
+"line": 99,
+"condition": "if not nonce or claims.get(\"nonce\") != nonce:",
+"message": "id_token nonce mismatch (possible replay)"
+},
+{
+"cat": "architecture",
+"sub": "config",
+"q": "מאיפה PulsePort קורא את ההגדרות שלו?",
+"repo": "pulseport-analytics",
+"truth": [
+"backend/app/config.py",
+"backend/app/connectors/service.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "flow",
+"sub": "route_to_db",
+"q": "How does GET /api/transactions in GuardStream read or write the database?",
+"repo": "guardstream",
+"truth": [
+"backend/app/main.py",
+"backend/app/models.py"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true,
+"model": "Transaction"
+},
+{
+"cat": "impact",
+"sub": "callers",
+"q": "What depends on mapTileAt?",
+"repo": "the-map-lies",
+"truth": [
+"src/components/Minimap.tsx"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "impact",
+"sub": "callers",
+"q": "מה יופע אם אשנה את make_window_icon ב-בומברמן?",
+"repo": "bomberman",
+"truth": [
+"bomberman/app.py"
+],
+"lang": "he",
+"kind": "files",
+"typo": true
+},
+{
+"cat": "architecture",
+"sub": "errors",
+"q": "How are errors handled globally in FitVision?",
+"repo": "fitvision-ai",
+"truth": [
+"client/src/App.tsx",
+"client/src/components/ErrorBoundary.tsx"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "flow",
+"sub": "endpoint_flow",
+"q": "Walk me through the data flow of /dashboard in DocMind, from the screen to the server and back.",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/account.py",
+"mobile/js/views/home.js"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "architecture",
+"sub": "layers",
+"q": "What are the backend layers of WiFi-Doctor and how do they talk to each other?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/main.py",
+"backend/app/routers/control.py",
+"backend/app/routers/incidents.py",
+"backend/app/routers/stress.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "flow",
+"sub": "endpoint_flow",
+"q": "איך עוברים הנתונים ב-/me/export ב-DocMind, מהמסך לשרת וחזרה?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/account.py",
+"frontend/js/views/more.js"
+],
+"lang": "he",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "I get the error \"level has more than one exit\" in Bomberman. Why does it happen?",
+"repo": "bomberman",
+"truth": [
+"bomberman/level.py"
+],
+"lang": "en",
+"kind": "files",
+"line": 78,
+"condition": "if exit_pos is not None:",
+"message": "level has more than one exit"
+},
+{
+"cat": "debugging",
+"sub": "env",
+"q": "למה DocMind עובד אצלי מקומית ונכשל בפרודקשן?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/config.py",
+"backend/run.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "אני מקבל את השגיאה \"level has no player start (P)\" ב-בומברמן. למה זה קורה?",
+"repo": "bomberman",
+"truth": [
+"bomberman/level.py"
+],
+"lang": "he",
+"kind": "files",
+"line": 88,
+"condition": "if player_start is None:",
+"message": "level has no player start (P)"
+},
+{
+"cat": "flow",
+"sub": "endpoint_flow",
+"q": "Which files handle /me/2fa/setup in DocMind on the frontend and on the backend?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/account.py",
+"frontend/js/views/more.js"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "debugging",
+"sub": "timeout",
+"q": "למה בקשה ב-GuardStream נתקעת או מגיעה ל-timeout?",
+"repo": "guardstream",
+"truth": [
+"backend/Dockerfile",
+"backend/app/realtime.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "למה FeatureLedger מחזיר \"rate limiter never yielded a token\"?",
+"repo": "featureledger-feature-p-l-safe-deprecation-radar",
+"truth": [
+"backend/app/connectors/ratelimit.py"
+],
+"lang": "he",
+"kind": "files",
+"line": 110,
+"condition": "if wait <= 0:",
+"message": "rate limiter never yielded a token"
+},
+{
+"cat": "architecture",
+"sub": "models",
+"q": "איפה מוגדר מודל הנתונים של yakov.LLM?",
+"repo": "yakov.llm",
+"truth": [
+"yakovllm/facts.py",
+"yakovllm/graph.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "bootstrap",
+"q": "How does the WiFi-Doctor web app boot in the browser?",
+"repo": "wifi-doctor",
+"truth": [
+"frontend/src/main.tsx"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "auth",
+"q": "איך עובד מנגנון האימות מקצה לקצה ב-DocMind?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/__init__.py",
+"backend/docmind/api/auth.py",
+"backend/docmind/security/auth.py",
+"backend/docmind/security/crypto.py",
+"backend/docmind/security/vault.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "integrations",
+"q": "Which external services does DocMind talk to, and where?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/assistant/llm.py",
+"backend/docmind/connectors/google.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "I get the error \"refusing to write an invalid intel store\" in yakov.LLM. Why does it happen?",
+"repo": "yakov.llm",
+"truth": [
+"yakovllm/intel.py"
+],
+"lang": "en",
+"kind": "files",
+"line": 101,
+"condition": "if not _valid(data):",
+"message": "refusing to write an invalid intel store"
+},
+{
+"cat": "architecture",
+"sub": "config",
+"q": "Where does DocMind read its configuration from?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/config.py",
+"backend/run.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "flow",
+"sub": "route_to_db",
+"q": "How does POST /me/2fa/enable in DocMind read or write the database?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/account.py",
+"backend/docmind/migrations/001_init.sql"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true,
+"model": "users"
+},
+{
+"cat": "flow",
+"sub": "route_to_db",
+"q": "How does POST /executive-digest in FeatureLedger read or write the database?",
+"repo": "featureledger-feature-p-l-safe-deprecation-radar",
+"truth": [
+"backend/app/api/reports.py",
+"db/migrations/0007_phase5_differentiators.sql"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true,
+"model": "executive_digests"
+},
+{
+"cat": "debugging",
+"sub": "login",
+"q": "Why can't a user log in to FitVision even with the right password?",
+"repo": "fitvision-ai",
+"truth": [
+"server/app/routers/auth.py",
+"server/app/security.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "flow",
+"sub": "endpoint_flow",
+"q": "Walk me through the data flow of /meta in DocMind, from the screen to the server and back.",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/account.py",
+"mobile/js/store.js"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "architecture",
+"sub": "data",
+"q": "איך GuardStream מנהל את החיבור למסד הנתונים?",
+"repo": "guardstream",
+"truth": [
+"backend/app/database.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "flow",
+"sub": "endpoint_flow",
+"q": "איך עוברים הנתונים ב-/vault/unlock ב-DocMind, מהמסך לשרת וחזרה?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/vault.py",
+"mobile/js/vault.js"
+],
+"lang": "he",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "architecture",
+"sub": "entry",
+"q": "איפה מתחיל השרת של PulsePort ואיך הוא מורכב?",
+"repo": "pulseport-analytics",
+"truth": [
+"backend/app/main.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "bootstrap",
+"q": "איך אפליקציית הווב של GuardStream עולה בדפדפן?",
+"repo": "guardstream",
+"truth": [
+"frontend/src/main.tsx"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "models",
+"q": "איפה מוגדר מודל הנתונים של DocMind?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/db.py",
+"backend/docmind/migrations/001_init.sql",
+"backend/docmind/migrations/003_external_index.sql"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "async",
+"q": "מה רץ ברקע ב-המפה משקרת ואיך?",
+"repo": "the-map-lies",
+"truth": [
+"src/App.tsx"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "impact",
+"sub": "callers",
+"q": "If I refactor lockScreen in DocMind, what else do I need to touch?",
+"repo": "docmind",
+"truth": [
+"mobile/js/views/more.js"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "impact",
+"sub": "callers",
+"q": "If I refactor snapshotInfo in PulsePort, what else do I need to touch?",
+"repo": "pulseport-analytics",
+"truth": [
+"frontend/src/App.tsx"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "config",
+"q": "מיפה FitVision קורא את ההגדרות שלו?",
+"repo": "fitvision-ai",
+"truth": [
+"server/app/config.py",
+"server/app/main.py",
+"server/app/seed.py"
+],
+"lang": "he",
+"kind": "files",
+"typo": true
+},
+{
+"cat": "impact",
+"sub": "callers",
+"q": "מי תלוי ב-inactive_days ב-FitVision?",
+"repo": "fitvision-ai",
+"truth": [
+"server/app/services/alerts.py"
+],
+"lang": "he",
+"kind": "files",
+"typo": true
+},
+{
+"cat": "architecture",
+"sub": "errors",
+"q": "איך מטופלות שגיאות באופן גלובלי ב-DocMind?",
+"repo": "docmind",
+"truth": [
+"backend/docmind/app.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "impact",
+"sub": "callers",
+"q": "מה יושפע אם אשנה את saveWorkout ב-FitVision?",
+"repo": "fitvision-ai",
+"truth": [
+"client/src/pages/trainee/Home.tsx",
+"client/src/pages/trainee/Live.tsx",
+"client/src/pages/trainee/Setup.tsx"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "GuardStream keeps failing with something like \"Could not connect to PostgreSQL...\" - what is the cause?",
+"repo": "guardstream",
+"truth": [
+"backend/app/database.py"
+],
+"lang": "en",
+"kind": "files",
+"line": 51,
+"condition": "",
+"message": "Could not connect to PostgreSQL"
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "PulsePort keeps failing with something like \"Pick at least two funnel steps....\" - what is the cause?",
+"repo": "pulseport-analytics",
+"truth": [
+"frontend/src/lib/data/analyze.ts"
+],
+"lang": "en",
+"kind": "files",
+"line": 125,
+"condition": "if (order.length < 2) throw new Error(\"Pick at least two funnel steps.\");",
+"message": "Pick at least two funnel steps."
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "אני מקבל את השגיאה \"Root element #root not found\" ב-WiFi-Doctor. למה זה קורה?",
+"repo": "wifi-doctor",
+"truth": [
+"frontend/src/main.tsx"
+],
+"lang": "he",
+"kind": "files",
+"line": 7,
+"condition": "if (!root) throw new Error('Root element #root not found');",
+"message": "Root element #root not found"
+},
+{
+"cat": "debugging",
+"sub": "persist",
+"q": "Why would data not be saved in yakov.LLM?",
+"repo": "yakov.llm",
+"truth": [
+"yakovllm/graph.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "data",
+"q": "How does FitVision manage its database connection?",
+"repo": "fitvision-ai",
+"truth": [
+"server/app/db.py",
+"server/app/db_init.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "auth",
+"q": "How does authentication work end to end in FitVision?",
+"repo": "fitvision-ai",
+"truth": [
+"server/app/routers/auth.py",
+"server/app/security.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "impact",
+"sub": "callers",
+"q": "What depends on isLeft?",
+"repo": "fitvision-ai",
+"truth": [
+"client/src/engine/engine.ts"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "I get the error \"level has no enemies\" in Bomberman. Why does it happen?",
+"repo": "bomberman",
+"truth": [
+"bomberman/level.py"
+],
+"lang": "en",
+"kind": "files",
+"line": 92,
+"condition": "if not enemies:",
+"message": "level has no enemies"
+},
+{
+"cat": "debugging",
+"sub": "persist",
+"q": "למה נתונים לא נשמרים ב-WiFi-Doctor?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/engine/recorder.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "timeout",
+"q": "למה בקשה ב-PulsePort נקתעת או מגיעה ל-timeout?",
+"repo": "pulseport-analytics",
+"truth": [
+"backend/Dockerfile",
+"backend/app/connectors/service.py",
+"backend/scripts/export_static.py",
+"frontend/Dockerfile",
+"frontend/src/hooks/useApi.ts"
+],
+"lang": "he",
+"kind": "files",
+"typo": true
+},
+{
+"cat": "flow",
+"sub": "endpoint_flow",
+"q": "Walk me through the data flow of /me/audit in DocMind, from the screen to the server and back.",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/account.py",
+"frontend/js/views/more.js"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+},
+{
+"cat": "flow",
+"sub": "route_to_db",
+"q": "איך הבקשה POST /webhooks/statsig ב-FeatureLedger מגיעה עד מסד הנתונים?",
+"repo": "featureledger-feature-p-l-safe-deprecation-radar",
+"truth": [
+"backend/app/api/flags.py",
+"db/migrations/0001_core.sql"
+],
+"lang": "he",
+"kind": "files",
+"all_needed": true,
+"model": "features"
+},
+{
+"cat": "debugging",
+"sub": "timeout",
+"q": "למה בקשה ב-FitVision נתקעת או מגיעה ל-timeout?",
+"repo": "fitvision-ai",
+"truth": [
+".github/workflows/ci.yml",
+"server/app/jobs.py",
+"server/app/services/email.py"
+],
+"lang": "he",
+"kind": "files"
+}
+]

@@ -1,0 +1,2310 @@
+{
+ "summary": {
+  "n": 140,
+  "with_rewrite_recall": 0.917,
+  "without_rewrite_recall": 0.92,
+  "better_with": 0,
+  "better_without": 1,
+  "same": 139,
+  "empty_keywords": 45
+ },
+ "rows": [
+  {
+   "q": "If we change the signature of isVisible, what else must change?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "isVisible",
+    "signature",
+    "visibility",
+    "is_visible",
+    "UI",
+    "render",
+    "display",
+    "נראה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "ב-FitVision, מה קורה מהרגע שהממשק שולח בקשה ל-/plans/active ועד שמתקבלת תשובה? איפה זה עלול להיכשל?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "FitVision",
+    "plans",
+    "active",
+    "API",
+    "request",
+    "response",
+    "endpoint",
+    "router",
+    "controller",
+    "database",
+    "ממשק",
+    "בקשה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "In DocMind, trace a request to /import/whatsapp from the UI to the server: which components are involved and where could it fail?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "import",
+    "whatsapp",
+    "/import/whatsapp",
+    "UI",
+    "server",
+    "component",
+    "request",
+    "fail",
+    "API",
+    "route",
+    "frontend"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "In FitVision, trace a request to /plans from the UI to the server: which components are involved and where could it fail?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מי משתמש ב-TierBars?",
+   "cat": "relations",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "In DocMind, trace a request to /assistant/message from the UI to the server: which components are involved and where could it fail?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "ב-DocMind, מה קורה מהרגע שהממשק שולח בקשה ל-/bundles ועד שמתקבלת תשובה? איפה זה עלול להיכשל?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "bundles",
+    "ממשק",
+    "בקשה",
+    "תשובה",
+    "API",
+    "endpoint",
+    "request",
+    "response",
+    "error",
+    "failure",
+    "service"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Who calls parseCsv in PulsePort?",
+   "cat": "relations",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "If we change the signature of useInstallPrompt, what else must change?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "ב-DocMind, מה קורה מהגרע שהממשק שולח בקשה ל-/auth/mfa ועד שמתקבלת תשובה? איפה זה עלול להיכשל?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "auth",
+    "mfa",
+    "login",
+    "authentication",
+    "API",
+    "request",
+    "response",
+    "אימות",
+    "ממשק",
+    "בקשה",
+    "תשובה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "How does WiFi-Doctor read its configuration and settings?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "WiFi-Doctor",
+    "config",
+    "configuration",
+    "settings",
+    "read",
+    "load",
+    "ini",
+    "json",
+    "yaml",
+    "properties",
+    "הגדרות"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "What does onOnline do in FitVision?",
+   "cat": "code",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איפה מוגדר deadEnds ואיך הוא עובד?",
+   "cat": "code",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "deadEnds",
+    "dead_ends",
+    "dead ends",
+    "deadEnd",
+    "logic",
+    "pathfinding",
+    "maze",
+    "board",
+    "מבנה נתונים",
+    "לוגיקה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Where can PulsePort time out, and how is it handled?",
+   "cat": "debugging",
+   "with": 0.4,
+   "without": 0.4,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מי משתמש ב-TestRow?",
+   "cat": "relations",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "אילו קבצים קוראים ל-setToken ב-FitVision?",
+   "cat": "relations",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "setToken",
+    "FitVision",
+    "קבצים",
+    "call",
+    "functions",
+    "auth",
+    "token",
+    "javascript",
+    "typescript"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "ב-DocMind, מה קורה מהרגע שהממשק שולח בקשה ל-/reminders/calendar-link ועד שמתקבלת תשובה? איפה זה עלול להיכשל?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "reminders",
+    "calendar-link",
+    "API",
+    "request",
+    "response",
+    "endpoint",
+    "controller",
+    "service",
+    "תזכורות",
+    "יומן"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מה קורה ב-PulsePort כשמסד הנתונים או שירות לא זמין?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "PulsePort",
+    "database",
+    "service",
+    "unavailable",
+    "error",
+    "fallback",
+    "health",
+    "מסד נתונים",
+    "שירות",
+    "לא זמין"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Why would PulsePort's API reject a request as invalid?",
+   "cat": "debugging",
+   "with": 0.5,
+   "without": 0.5,
+   "kw": [
+    "PulsePort",
+    "API",
+    "request",
+    "invalid",
+    "validate",
+    "error",
+    "schema",
+    "payload",
+    "bad request",
+    "status 400"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "In DocMind, trace a request to /memory/checklists from the UI to the server: which components are involved and where could it fail?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "memory",
+    "checklists",
+    "/memory/checklists",
+    "UI",
+    "server",
+    "component",
+    "request",
+    "trace",
+    "fail"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "אילו קבצים קוארים ל-createRng ב-המפה משקרת?",
+   "cat": "relations",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "How does DocMind read its configuration and settings?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מה יישבר אם נמחק את choose_direction?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "choose_direction",
+    "direction",
+    "navigation",
+    "route",
+    "path",
+    "בחר_כיוון",
+    "כיוון"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "ב-DocMind, מה קורה מהרגע שהממשק שולח בקשה ל-/auth/logout ועד שמתקבלת תשובה? איפה זה עלול להיכשל?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "auth",
+    "logout",
+    "/auth/logout",
+    "router",
+    "controller",
+    "token",
+    "session",
+    "authentication",
+    "התנתקות",
+    "בקשה",
+    "תשובה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מה יישבר אם נמחק את parse_level?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מה קורה ב-GuardStream כשמסד הנתונים או שירות לא זמין?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "GuardStream",
+    "database",
+    "unavailable",
+    "error",
+    "fallback",
+    "connection",
+    "service",
+    "מסד נתונים",
+    "שירות",
+    "זמין",
+    "exception",
+    "retry"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Where is inBounds used?",
+   "cat": "relations",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "inBounds",
+    "isInside",
+    "bounds",
+    "checkBounds",
+    "validateBounds",
+    "גבולות",
+    "בדיקת גבולות"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איך מאותחל צד הלקוח של המפה משקרת?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "המפה משקרת",
+    "client",
+    "init",
+    "map",
+    "initialize",
+    "frontend",
+    "app.js",
+    "main.js"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "אילו קבצים קוראים ל-bgUpdate ב-DocMind?",
+   "cat": "relations",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "In DocMind, trace a request to /vault from the UI to the server: which components are involved and where could it fail?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "/vault",
+    "vault",
+    "UI",
+    "server",
+    "component",
+    "request",
+    "trace",
+    "API",
+    "router"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "What does validateLevel do in The Map Lies?",
+   "cat": "code",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "validateLevel",
+    "The Map Lies",
+    "validation",
+    "level",
+    "map",
+    "validate",
+    "game",
+    "JSON"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "In DocMind, trace a request to /vault/categories from the UI to the server: which components are involved and where could it fail?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "vault",
+    "categories",
+    "/vault/categories",
+    "UI",
+    "server",
+    "component",
+    "request",
+    "route",
+    "API",
+    "כספות",
+    "קטגוריות"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איפה נקודת הכניסה של השרת ב-yakov.LLM?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "yakov.LLM",
+    "server",
+    "entry point",
+    "main",
+    "app",
+    "index",
+    "שרת",
+    "נקודת כניסה",
+    "run",
+    "start"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איפה FitVision עלול להיתקע על timeout ואיך זה מטופל?",
+   "cat": "debugging",
+   "with": 0.0,
+   "without": 0.0,
+   "kw": [
+    "FitVision",
+    "timeout",
+    "זמן קצוב",
+    "המתנה",
+    "request",
+    "async",
+    "await",
+    "fetch",
+    "axios",
+    "connection",
+    "error handling",
+    "catch"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Who calls bgStart in DocMind?",
+   "cat": "relations",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "bgStart",
+    "DocMind",
+    "call",
+    "caller",
+    "function",
+    "background",
+    "start",
+    "תחילת",
+    "התחל"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איך מאותחל צד הלקוח של PulsePort?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "PulsePort",
+    "client",
+    "init",
+    "initialize",
+    "bootstrap",
+    "startup",
+    "לקוח",
+    "אתחול",
+    "main.js",
+    "app.js",
+    "index.js"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איך FitVision קורא הגדרות ומשתני סביבה?",
+   "cat": "architecture",
+   "with": 0.6666666666666666,
+   "without": 0.6666666666666666,
+   "kw": [
+    "FitVision",
+    "config",
+    "configuration",
+    "environment variables",
+    "env",
+    "settings",
+    ".env",
+    "הגדרות",
+    "משתני סביבה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "In FitVision, trace a request to /sessions from the UI to the server: which components are involved and where could it fail?",
+   "cat": "complex",
+   "with": 0.5,
+   "without": 0.5,
+   "kw": [
+    "FitVision",
+    "sessions",
+    "/sessions",
+    "UI",
+    "server",
+    "router",
+    "component",
+    "api",
+    "request",
+    "endpoint",
+    "controller"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מה יישבר אם נמחק את project_keys?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "project_keys",
+    "keys",
+    "project",
+    "database",
+    "config",
+    "settings",
+    "מפתחות",
+    "פרויקט",
+    "יישבר"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "In DocMind, trace a request to /conversations from the UI to the server: which components are involved and where could it fail?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "conversations",
+    "UI",
+    "server",
+    "API",
+    "route",
+    "endpoint",
+    "request",
+    "component",
+    "frontend",
+    "backend",
+    "error"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מה עושה הפונקציה explain_ml ב-GuardStream?",
+   "cat": "code",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "ב-DocMind, מה קורה מהרגע שהממשק שולח בקשה ל-/me/password ועד שמתקלת תשובה? איפה זה עלול להיכשל?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "password",
+    "/me/password",
+    "auth",
+    "controller",
+    "endpoint",
+    "request",
+    "response",
+    "סיסמה",
+    "אימות",
+    "שגיאה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מה יושפע אם אשנה את rcord ב-yakov.LLM?",
+   "cat": "impact",
+   "with": 0.0,
+   "without": 0.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מה ישופע אם אשנה את collect_wifi_info ב-WiFi-Doctor?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "In DocMind, trace a request to /categories from the UI to the server: which components are involved and where could it fail?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "categories",
+    "UI",
+    "server",
+    "API",
+    "route",
+    "endpoint",
+    "request",
+    "component",
+    "controller",
+    "frontend",
+    "backend"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מה עושה הפונקציה deleteDoc ב-DocMind?",
+   "cat": "code",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "deleteDoc",
+    "DocMind",
+    "delete",
+    "document",
+    "מחיקה",
+    "מסמך",
+    "remove",
+    "db"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "ב-DocMind, מה קורה מהרגע שהממשק שולח בקשה ל-/vault/pin ועד שמתקבלת תשובה? איפה זה עלול להיכשל?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "vault",
+    "pin",
+    "API",
+    "request",
+    "response",
+    "handler",
+    "backend",
+    "error",
+    "נקודת קצה",
+    "בקשה",
+    "תשובה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מה יישבר אם נמחק את riskDecision?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "riskDecision",
+    "decision",
+    "risk",
+    "validation",
+    "evaluateRisk",
+    "סיכון",
+    "החלטה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Who calls disconnect in GuardStream?",
+   "cat": "relations",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "GuardStream",
+    "disconnect",
+    "connection",
+    "close",
+    "stream",
+    "session",
+    "terminate",
+    "cleanup"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "In Bomberman, what does the documentation say about: 3 הגדרות ומונחים?",
+   "cat": "docs",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "Bomberman",
+    "3 הגדרות ומונחים",
+    "הגדרות",
+    "מונחים",
+    "definitions",
+    "terms",
+    "documentation",
+    "README.md"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "How does PulsePort read its configuration and settings?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "PulsePort",
+    "config",
+    "configuration",
+    "settings",
+    "read",
+    "load",
+    "json",
+    "yaml",
+    "env",
+    "setup"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מי משתמש ב-wants_all?",
+   "cat": "relations",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "wants_all",
+    "wantsAll",
+    "function",
+    "def ",
+    "call",
+    "usage",
+    "מי משתמש",
+    "חיפוש"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איפה נקודת הכניסה של השרת ב-WiFi-Doctor?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "WiFi-Doctor",
+    "server",
+    "entry point",
+    "main",
+    "app.js",
+    "server.js",
+    "index.js",
+    "נקודת כניסה",
+    "שרת"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מי משתמש ב-analyzeEvents?",
+   "cat": "relations",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "What breaks if I change findTiles?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "findTiles",
+    "tiles",
+    "board",
+    "grid",
+    "search",
+    "find",
+    "מציאת",
+    "אריחים",
+    "game",
+    "logic"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מי משתמש ב-scan_canaries?",
+   "cat": "relations",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "How is the WiFi-Doctor frontend bootstrapped?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "WiFi-Doctor",
+    "frontend",
+    "bootstrap",
+    "package.json",
+    "npm",
+    "yarn",
+    "vite",
+    "react",
+    "webpack",
+    "src",
+    "index.js",
+    "App.js"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Which code in DocMind is responsible for this: a whatsapp 'export chat → attach media' style zip containing the enrollment proof and a photo?",
+   "cat": "code",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "whatsapp",
+    "export",
+    "chat",
+    "media",
+    "zip",
+    "enrollment",
+    "proof",
+    "photo",
+    "attachment",
+    "אישור",
+    "צרופה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "ב-DocMind, מה קורה מהרגע שהממשק שולח בקשה ל-/documents ועד שמתקבלת תשובה? איפה זה עלול להיכשל?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "documents",
+    "API",
+    "endpoint",
+    "request",
+    "response",
+    "router",
+    "controller",
+    "database",
+    "error",
+    "מסמכים",
+    "בקשה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "אילו קצבים קוראים ל-wilson_ci ב-PulsePort?",
+   "cat": "relations",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "How does GuardStream read its configuration and settings?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "GuardStream",
+    "config",
+    "configuration",
+    "settings",
+    "read",
+    "load",
+    "ini",
+    "json",
+    "yaml",
+    "environment",
+    "options",
+    "setup"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Who calls imageAsJpeg in DocMind?",
+   "cat": "relations",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "imageAsJpeg",
+    "DocMind",
+    "image",
+    "jpeg",
+    "convert",
+    "toJpeg",
+    "getImage",
+    "export"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "In DocMind, trace a request to /connectors from the UI to the server: which components are involved and where could it fail?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "connectors",
+    "UI",
+    "server",
+    "request",
+    "API",
+    "endpoint",
+    "router",
+    "controller",
+    "frontend",
+    "backend",
+    "חיבור"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "In FitVision, what does the documentation say about: מבנה הפרקים של מסמך ההגשה – פרויקט סיום א'?",
+   "cat": "docs",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "FitVision",
+    "מבנה הפרקים",
+    "מסמך הגשה",
+    "פרויקט סיום",
+    "documentation",
+    "docs",
+    "project"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Where is looksLikeDocument used?",
+   "cat": "relations",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "looksLikeDocument",
+    "document",
+    "detect",
+    "file",
+    "parser",
+    "utils",
+    "מסמך",
+    "זיהוי"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "In FitVision, what does the documentation say about: 1 ארכיטקטורת התוכנה ומחסנית הטכנולוגיות?",
+   "cat": "docs",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "FitVision",
+    "architecture",
+    "tech stack",
+    "technology",
+    "documentation",
+    "ארכיטקטורה",
+    "מחסנית טכנולוגיות",
+    "תיעוד"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "What is the entry point of PulsePort's backend server?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "PulsePort",
+    "backend",
+    "server",
+    "entry point",
+    "main.js",
+    "server.js",
+    "app.js",
+    "index.js",
+    "src",
+    "bin"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Explain UpliftInterval in PulsePort",
+   "cat": "code",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "In FitVision, trace a request to /dashboard from the UI to the server: which components are involved and where could it fail?",
+   "cat": "complex",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "FitVision",
+    "dashboard",
+    "/dashboard",
+    "UI",
+    "server",
+    "route",
+    "component",
+    "request",
+    "API",
+    "frontend",
+    "backend"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "How is the FitVision frontend bootstrapped?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "FitVision",
+    "frontend",
+    "bootstrap",
+    "index.js",
+    "App.js",
+    "main.tsx",
+    "package.json",
+    "vite",
+    "webpack",
+    "react"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איך הבקשה GET /me/audit ב-DocMind מגיעה עד מסד הנתונים?",
+   "cat": "flow",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "GET",
+    "/me/audit",
+    "DocMind",
+    "audit",
+    "route",
+    "controller",
+    "service",
+    "repository",
+    "database",
+    "מסד נתונים",
+    "בקשה",
+    "תיעוד"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מי תלוי ב-useOnline ב-FitVision?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איפה מוגדר מודל הנתונים של FitVision?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "FitVision",
+    "מודל נתונים",
+    "data model",
+    "schema",
+    "database",
+    "models",
+    "types",
+    "entities"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מי תלוי ב-tokenize ב-yakov.LLM?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "tokenize",
+    "yakov.LLM",
+    "LLM",
+    "dependency",
+    "dependencies",
+    "import",
+    "references",
+    "תלוי",
+    "קוד"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מה רץ ברקע ב-GuardStream ואיך?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "GuardStream",
+    "background",
+    "service",
+    "worker",
+    "thread",
+    "async",
+    "process",
+    "רץ",
+    "רקע"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Where does the WiFi-Doctor server start and how is it assembled?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איפה מתחיל השרת של FeatureLedger ואיך הוא מורכב?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "FeatureLedger",
+    "server",
+    "start",
+    "main",
+    "app",
+    "index",
+    "server.js",
+    "server.py",
+    "שרת",
+    "התחלה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "אני מקבל את השגיאה \"Prior parameters must be positive\" ב-PulsePort. למה זה קורה?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "PulsePort",
+    "Prior parameters must be positive",
+    "prior",
+    "parameters",
+    "positive",
+    "error",
+    "שגיאה",
+    "פרמטרים",
+    "חיוביים"
+   ],
+   "with_line": true,
+   "without_line": true
+  },
+  {
+   "q": "למה הבקשה POST /register ב-FitVision נכשלת עם 409?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איך עורבים הנתונים ב-/me/2fa/disable ב-DocMind, מהמסך לשרת וחזרה?",
+   "cat": "flow",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "2fa",
+    "disable",
+    "API",
+    "endpoint",
+    "frontend",
+    "backend",
+    "route",
+    "controller",
+    "אימות",
+    "שרת",
+    "מסך"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Why would data not be saved in DocMind?",
+   "cat": "debugging",
+   "with": 0.25,
+   "without": 0.25,
+   "kw": [
+    "DocMind",
+    "save",
+    "database",
+    "storage",
+    "persist",
+    "error",
+    "exception",
+    "שמירה",
+    "בסיס נתונים",
+    "שגיאה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מאיפה yakov.LLM קורא את ההגדרות שלו?",
+   "cat": "architecture",
+   "with": 0.6,
+   "without": 0.6,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מי תלוי ב-findings_text ב-yakov.LLM?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "findings_text",
+    "yakov",
+    "LLM",
+    "dependency",
+    "usage",
+    "מצא",
+    "חיפוש",
+    "code"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Why does POST /chaos/{mode} in WiFi-Doctor return 422?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "WiFi-Doctor",
+    "chaos",
+    "mode",
+    "POST",
+    "422",
+    "Unprocessable Entity",
+    "validation",
+    "api",
+    "routes",
+    "fastapi"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "How does DocMind manage its database connection?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "database",
+    "connection",
+    "db",
+    "sql",
+    "mongoose",
+    "sequelize",
+    "sqlite",
+    "mongodb",
+    "connect",
+    "pool",
+    "מסד נתונים"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Trace POST /consent in FitVision from the route to the table it touches.",
+   "cat": "flow",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "FitVision",
+    "POST",
+    "consent",
+    "route",
+    "router",
+    "endpoint",
+    "controller",
+    "handler",
+    "database",
+    "table",
+    "model",
+    "schema"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "אני מקבל את השגיאה \"Need at least two variants (e.g. A and B).\" ב-PulsePort. למה זה קורה?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "PulsePort",
+    "variants",
+    "Need at least two variants",
+    "A and B",
+    "שגיאה",
+    "אוריאנטים",
+    "AB testing"
+   ],
+   "with_line": true,
+   "without_line": true
+  },
+  {
+   "q": "WiFi-Doctor keeps failing with something like \"A bufferbloat stress test is running;...\" - what is the cause?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "WiFi-Doctor",
+    "bufferbloat",
+    "stress test",
+    "bufferbloat stress test",
+    "network test",
+    "iperf",
+    "lock",
+    "concurrency",
+    "busy",
+    "מבחן עומס",
+    "באפערבלואט"
+   ],
+   "with_line": true,
+   "without_line": true
+  },
+  {
+   "q": "מה רץ ברקע ב-WiFi-Doctor ואיך?",
+   "cat": "architecture",
+   "with": 0.4,
+   "without": 0.4,
+   "kw": [
+    "WiFi-Doctor",
+    "background",
+    "service",
+    "thread",
+    "task",
+    "worker",
+    "network",
+    "мониторинг",
+    "רץ ברקע",
+    "שירות"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "למה נתונים לא נשמרים ב-GuardStream?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "GuardStream",
+    "data",
+    "storage",
+    "save",
+    "database",
+    "persistence",
+    "נתונים",
+    "שמירה",
+    "שגיאה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "אני מקבל את השגיאה \"id_token nonce mismatch (possible replay)\" ב-FeatureLedger. למה זה קורה?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": true,
+   "without_line": true
+  },
+  {
+   "q": "מאיפה PulsePort קורא את ההגדרות שלו?",
+   "cat": "architecture",
+   "with": 0.5,
+   "without": 0.5,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "How does GET /api/transactions in GuardStream read or write the database?",
+   "cat": "flow",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "GuardStream",
+    "GET",
+    "/api/transactions",
+    "transactions",
+    "database",
+    "repository",
+    "query",
+    "sql",
+    "read",
+    "write"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "What depends on mapTileAt?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מה יופע אם אשנה את make_window_icon ב-בומברמן?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "How are errors handled globally in FitVision?",
+   "cat": "architecture",
+   "with": 0.5,
+   "without": 0.5,
+   "kw": [
+    "FitVision",
+    "error",
+    "handling",
+    "global",
+    "exception",
+    "try",
+    "catch",
+    "middleware",
+    "errorHandler",
+    "שגיאה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Walk me through the data flow of /dashboard in DocMind, from the screen to the server and back.",
+   "cat": "flow",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "dashboard",
+    "DocMind",
+    "data flow",
+    "frontend",
+    "backend",
+    "API",
+    "router",
+    "controller",
+    "service",
+    "component",
+    "לוח בקרה",
+    "נתונים"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "What are the backend layers of WiFi-Doctor and how do they talk to each other?",
+   "cat": "architecture",
+   "with": 0.75,
+   "without": 0.75,
+   "kw": [
+    "WiFi-Doctor",
+    "backend",
+    "layers",
+    "architecture",
+    "communication",
+    "api",
+    "server",
+    "database",
+    "services"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איך עוברים הנתונים ב-/me/export ב-DocMind, מהמסך לשרת וחזרה?",
+   "cat": "flow",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "/me/export",
+    "export",
+    "נתונים",
+    "שרת",
+    "מסך",
+    "api",
+    "router",
+    "handler",
+    "frontend",
+    "backend"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "I get the error \"level has more than one exit\" in Bomberman. Why does it happen?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "Bomberman",
+    "level",
+    "exit",
+    "more than one exit",
+    "map",
+    "validation",
+    "parser",
+    "שלב",
+    "יציאה"
+   ],
+   "with_line": true,
+   "without_line": true
+  },
+  {
+   "q": "למה DocMind עובד אצלי מקומית ונכשל בפרודקשן?",
+   "cat": "debugging",
+   "with": 0.5,
+   "without": 0.5,
+   "kw": [
+    "DocMind",
+    "production",
+    "local",
+    "deployment",
+    "config",
+    "environment",
+    "docker",
+    "פרודקשן",
+    "סביבה",
+    "הגדרות"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "אני מקבל את השגיאה \"level has no player start (P)\" ב-בומברמן. למה זה קורה?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": true,
+   "without_line": true
+  },
+  {
+   "q": "Which files handle /me/2fa/setup in DocMind on the frontend and on the backend?",
+   "cat": "flow",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "/me/2fa/setup",
+    "2fa",
+    "setup",
+    "frontend",
+    "backend",
+    "auth",
+    "security",
+    "api",
+    "routes",
+    "components"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "למה בקשה ב-GuardStream נתקעת או מגיעה ל-timeout?",
+   "cat": "debugging",
+   "with": 0.5,
+   "without": 0.5,
+   "kw": [
+    "GuardStream",
+    "timeout",
+    "request",
+    "בקשה",
+    "התאבדות",
+    "stuck",
+    "נתקעת",
+    "handler",
+    "stream",
+    "connection"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "למה FeatureLedger מחזיר \"rate limiter never yielded a token\"?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": true,
+   "without_line": true
+  },
+  {
+   "q": "איפה מוגדר מודל הנתונים של yakov.LLM?",
+   "cat": "architecture",
+   "with": 0.5,
+   "without": 0.5,
+   "kw": [
+    "yakov",
+    "LLM",
+    "מודל",
+    "נתונים",
+    "model",
+    "data",
+    "schema",
+    "database",
+    "types"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "How does the WiFi-Doctor web app boot in the browser?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "WiFi-Doctor",
+    "web app",
+    "boot",
+    "browser",
+    "main.js",
+    "index.html",
+    "app.js",
+    "init",
+    "startup",
+    "renderer"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איך עובד מנגנון האימות מקצה לקצה ב-DocMind?",
+   "cat": "architecture",
+   "with": 0.8,
+   "without": 0.8,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Which external services does DocMind talk to, and where?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "I get the error \"refusing to write an invalid intel store\" in yakov.LLM. Why does it happen?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "refusing to write an invalid intel store",
+    "yakov",
+    "LLM",
+    "intel",
+    "store",
+    "error",
+    "write",
+    "invalid"
+   ],
+   "with_line": true,
+   "without_line": true
+  },
+  {
+   "q": "Where does DocMind read its configuration from?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "How does POST /me/2fa/enable in DocMind read or write the database?",
+   "cat": "flow",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "How does POST /executive-digest in FeatureLedger read or write the database?",
+   "cat": "flow",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Why can't a user log in to FitVision even with the right password?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "FitVision",
+    "login",
+    "authentication",
+    "password",
+    "auth",
+    "user",
+    "התחברות",
+    "סיסמה",
+    "משתמש"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Walk me through the data flow of /meta in DocMind, from the screen to the server and back.",
+   "cat": "flow",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "meta",
+    "data flow",
+    "screen",
+    "server",
+    "API",
+    "request",
+    "response",
+    "handler",
+    "frontend",
+    "backend"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איך GuardStream מנהל את החיבור למסד הנתונים?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איך עוברים הנתונים ב-/vault/unlock ב-DocMind, מהמסך לשרת וחזרה?",
+   "cat": "flow",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איפה מתחיל השרת של PulsePort ואיך הוא מורכב?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "PulsePort",
+    "server",
+    "start",
+    "main",
+    "index",
+    "app",
+    "שרת",
+    "התחלה",
+    "entrypoint"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איך אפליקציית הווב של GuardStream עולה בדפדפן?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "GuardStream",
+    "web app",
+    "browser",
+    "frontend",
+    "initialization",
+    "startup",
+    "index.html",
+    "main.js",
+    "ריצה",
+    "דפדפן",
+    "אפליקציה"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איפה מוגדר מודל הנתונים של DocMind?",
+   "cat": "architecture",
+   "with": 0.3333333333333333,
+   "without": 0.3333333333333333,
+   "kw": [
+    "DocMind",
+    "מודל",
+    "נתונים",
+    "model",
+    "schema",
+    "database",
+    "data",
+    "models",
+    "types"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מה רץ ברקע ב-המפה משקרת ואיך?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "המפה משקרת",
+    "background",
+    "process",
+    "running",
+    "worker",
+    "timer",
+    "interval",
+    "async",
+    "backgroundProcess",
+    "רקים"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "If I refactor lockScreen in DocMind, what else do I need to touch?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "lockScreen",
+    "DocMind",
+    "auth",
+    "security",
+    "login",
+    "biometric",
+    "screen_lock",
+    "مسlock",
+    "נעילת_מסך",
+    "מנעול"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "If I refactor snapshotInfo in PulsePort, what else do I need to touch?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מיפה FitVision קורא את ההגדרות שלו?",
+   "cat": "architecture",
+   "with": 0.3333333333333333,
+   "without": 0.6666666666666666,
+   "kw": [
+    "FitVision",
+    "הגדרות",
+    "config",
+    "settings",
+    "json",
+    "yaml",
+    "environment",
+    "env",
+    "properties",
+    "loadConfig",
+    "readSettings"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מי תלוי ב-inactive_days ב-FitVision?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איך מטופלות שגיאות באופן גלובלי ב-DocMind?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "DocMind",
+    "error",
+    "errors",
+    "global",
+    "handler",
+    "handling",
+    "middleware",
+    "exception",
+    "שגיאות",
+    "גלובלי"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "מה יושפע אם אשנה את saveWorkout ב-FitVision?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "saveWorkout",
+    "FitVision",
+    "workout",
+    "save",
+    "database",
+    "storage",
+    "API",
+    "אימון",
+    "שמור"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "GuardStream keeps failing with something like \"Could not connect to PostgreSQL...\" - what is the cause?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "GuardStream",
+    "PostgreSQL",
+    "connection",
+    "Could not connect",
+    "database",
+    "config",
+    "env",
+    "host",
+    "port",
+    "חיבור",
+    "מסד נתונים"
+   ],
+   "with_line": true,
+   "without_line": true
+  },
+  {
+   "q": "PulsePort keeps failing with something like \"Pick at least two funnel steps....\" - what is the cause?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "PulsePort",
+    "funnel",
+    "steps",
+    "Pick at least two",
+    "validation",
+    "error",
+    "funnel steps"
+   ],
+   "with_line": true,
+   "without_line": true
+  },
+  {
+   "q": "אני מקבל את השגיאה \"Root element #root not found\" ב-WiFi-Doctor. למה זה קורה?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": true,
+   "without_line": true
+  },
+  {
+   "q": "Why would data not be saved in yakov.LLM?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "yakov",
+    "LLM",
+    "save",
+    "data",
+    "persistence",
+    "database",
+    "storage",
+    "יעקב"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "How does FitVision manage its database connection?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "How does authentication work end to end in FitVision?",
+   "cat": "architecture",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "FitVision",
+    "authentication",
+    "auth",
+    "login",
+    "token",
+    "JWT",
+    "session",
+    "middleware",
+    "user",
+    "password"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "What depends on isLeft?",
+   "cat": "impact",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "I get the error \"level has no enemies\" in Bomberman. Why does it happen?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": true,
+   "without_line": true
+  },
+  {
+   "q": "למה נתונים לא נשמרים ב-WiFi-Doctor?",
+   "cat": "debugging",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "למה בקשה ב-PulsePort נקתעת או מגיעה ל-timeout?",
+   "cat": "debugging",
+   "with": 0.4,
+   "without": 0.4,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "Walk me through the data flow of /me/audit in DocMind, from the screen to the server and back.",
+   "cat": "flow",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "איך הבקשה POST /webhooks/statsig ב-FeatureLedger מגיעה עד מסד הנתונים?",
+   "cat": "flow",
+   "with": 1.0,
+   "without": 1.0,
+   "kw": [
+    "POST",
+    "webhooks",
+    "statsig",
+    "FeatureLedger",
+    "database",
+    "מסד נתונים",
+    "controller",
+    "route",
+    "repository",
+    "model"
+   ],
+   "with_line": null,
+   "without_line": null
+  },
+  {
+   "q": "למה בקשה ב-FitVision נתקעת או מגיעה ל-timeout?",
+   "cat": "debugging",
+   "with": 0.0,
+   "without": 0.0,
+   "kw": [
+    "FitVision",
+    "timeout",
+    "request",
+    "בקשה",
+    "התנתקות",
+    "תקיעה",
+    "hang",
+    "delay",
+    "API",
+    "network"
+   ],
+   "with_line": null,
+   "without_line": null
+  }
+ ]
+}

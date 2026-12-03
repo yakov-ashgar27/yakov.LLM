@@ -124,6 +124,9 @@ class RateLimiter:
             return True
 
 
+# Skip the model's query rewrite (~3.6 s) when the question already has strong anchors (reasoning.anchored).
+# Measured in docs/YAKOV_LLM_3_1_ROOT_CAUSE_REPORT.md before turning it on.
+REWRITE_SKIP_ANCHORED = os.environ.get("REWRITE_SKIP_ANCHORED", "1") == "1"
 LIMITER = RateLimiter(int(os.environ.get("RATE_LIMIT", "30")))
 SEARCH_LIMITER = RateLimiter(int(os.environ.get("SEARCH_RATE_LIMIT", "150")))  # search-only calls are cheap
 MEMORY: Memory | None = None
@@ -501,7 +504,15 @@ class Handler(BaseHTTPRequestHandler):
                 GUARD.counts["degraded"] += 1
             stage = {}
             ts = time.perf_counter()
-            if llm.has_key() and not choice and not degraded and llm.needs_rewrite(question):
+            skip_reason = ""
+            if REWRITE_SKIP_ANCHORED and llm.has_key() and not choice and not folder:
+                try:
+                    skip_reason = reasoning.anchored(question, STATE.intel, ix.detect(search_text)[:4])
+                except Exception:  # noqa: BLE001
+                    skip_reason = ""
+                if skip_reason:
+                    METRICS.add(rewrite_skipped=1)
+            if llm.has_key() and not choice and not degraded and not skip_reason and llm.needs_rewrite(question):
                 send("status", {"stage": "understand"})
                 keywords = llm.rewrite_query(messages, question)
                 METRICS.add(rewrites=1 if keywords else 0)
@@ -550,7 +561,7 @@ class Handler(BaseHTTPRequestHandler):
                     plan = reasoning.understand(question, intel, scope)
                     if plan.level == "investigate" and not kind:
                         kind = {"impact": "impact", "security": "security", "flow": "flow", "findings": "review",
-                                "debug": "review", "improve": "review", "readiness": "review"}.get(
+                                "improve": "review", "readiness": "review"}.get(
                                     next((i for i in plan.intents if i in ("impact", "security", "flow", "findings", "debug", "improve", "readiness")), ""), None)
                         if kind:
                             send("status", {"stage": "investigate", "kind": kind})

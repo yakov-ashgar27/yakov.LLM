@@ -14,7 +14,7 @@ import re
 import time
 from dataclasses import dataclass, field
 
-from . import graph as G, scan
+from . import graph as G, rootcause, scan
 
 TIME_BUDGET = 1.2
 MAX_HYPOTHESES = 6
@@ -25,8 +25,12 @@ INTENTS = {
                          r"what happens if|depend(?:s|encies) on|callers? of|used by", re.I),
     "flow": re.compile(r"מה קורה (?:אחרי|כש)|מסלול|זרימ|שלב אחרי שלב|איך .* מגיע ל|end.to.end|what happens (?:when|after)|"
                        r"flow of|step by step|request (?:path|lifecycle)|how does .* reach", re.I),
-    "debug": re.compile(r"למה .*(?:נכשל|לא עובד|קורס|נתקע|שגיאה|מחזיר|איטי)|מדוע .*(?:נכשל|לא)|באג|תקלה|"
-                        r"why (?:does|is|do|would) .*(?:fail|break|crash|error|slow|hang|return)|\bbug\b|debug|doesn'?t work", re.I),
+    "debug": re.compile(r"למה .*(?:נכשל|לא עובד|קורס|נתקע|שגיאה|מחזיר|איטי|לא נשמר|לא מצליח|נדח|מקבל|עובד אצלי)|מדוע .*(?:נכשל|לא)|באג|תקלה|"
+                        r"שגיאה|קורס|נתקע|לא נשמר|לא מצליח להתחבר|שגיאת הרשאה|לא זמין|"
+                        r"why (?:does|is|do|would|can'?t|isn'?t) .*(?:fail|break|crash|error|slow|hang|return|reject|saved|log in|forbidden|denied|time)|"
+                        r"\bbug\b|debug|doesn'?t work|not working|keeps failing|what could be wrong|root cause|the error|i get .*error|"
+                        r"works locally|fails? in production|crash|time(?:s|d)? ?out|not (?:being )?saved|\b[45]\d\d\b", re.I),
+    "architecture": rootcause.ARCH_Q,
     "findings": re.compile(r"מצא\b.{0,25}(?:בעי|באג|חולש)|(?:ה)?בעיות (?:ה)?(?:הנדסיות|חשובות|מרכזיות|בקוד)|נקודות (?:ה)?כשל|שאף אחד (?:עוד )?לא שאל|"
                            r"מה (?:הכי )?(?:בעייתי|חלש)|חוב טכני|find (?:me )?(?:problems|issues|bugs|weak)|failure points|"
                            r"what'?s wrong|technical debt|weak(?:ness|nesses|est)|risks?\b|code smells?|"
@@ -93,6 +97,40 @@ def understand(question: str, intel, repos: list[str] | None) -> Plan:
     return Plan(level, intents, syms, score, reasons)
 
 
+def anchored(question: str, intel, scope: list[str]) -> str:
+    """Why the model's query rewrite can be skipped ("" = it can't): the deterministic layer already
+    holds strong anchors - a code name, a quoted error message, an endpoint path, or an engineering
+    intent inside a named project. Vague questions still get the rewrite."""
+    if intel is None or not len(intel.graph):
+        return ""
+    if re.search(r"[\"“”'`][^\"“”'`]{8,}[\"“”'`]", question):
+        return "quoted message"
+    if re.search(r"(?<![\w.])/[a-z][\w/{}-]{2,}", question):
+        return "endpoint path"
+    if intel.graph.find(question, scope or None, limit=1):
+        return "code name"
+    intents = {k for k, rx in INTENTS.items() if rx.search(question)}
+    if scope and intents & {"debug", "architecture", "impact", "flow"}:
+        return "intent in a named project"
+    return ""
+
+
+def _tables_from(g, start: int, depth: int = 2) -> list[str]:
+    """Tables a handler reaches (reads_from / writes_to), through the functions it calls."""
+    tabs, frontier, seen = [], [(start, 0)], set()
+    while frontier and len(seen) < 40:
+        n, d = frontier.pop(0)
+        if n in seen:
+            continue
+        seen.add(n)
+        for e in g.out[n]:
+            if e[2] in ("reads_from", "writes_to") and g.nodes[e[1]]["n"] not in tabs:
+                tabs.append(g.nodes[e[1]]["n"])
+            elif e[2] == "calls" and d < depth:
+                frontier.append((e[1], d + 1))
+    return tabs
+
+
 def _src(title: str, text: str, repo: str) -> dict:
     return {"id": f"{repo}:(analysis):{title}", "repo": repo, "path": "(analysis)", "start": 1, "end": 1,
             "title": title, "kind": "analysis", "text": text, "score": 1.0, "terms": [], "url": ""}
@@ -109,8 +147,23 @@ def gather(plan: Plan, question: str, ix, intel, repos: list[str], home: str) ->
     g = intel.graph
     scope = repos or None
     where = repos[0] if len(repos) == 1 else home
+    rca = None
+    if "debug" in plan.intents:
+        rca = rootcause.investigate(question, ix, intel, repos, plan.symbols)
+        if rca is not None:
+            out.append(_src("Root-cause investigation", rca.text, rca.hits[0].chunk["repo"] if rca.hits else where))
+            extra_hits = rca.hits + extra_hits
+            info["rootcause"] = rca.info
+            info["analyses"].append(f"root cause: {rca.info['verdict'].lower()}, {len(rca.info['hypotheses'])} hypotheses")
+    if "architecture" in plan.intents and repos:
+        arc = rootcause.architecture(question, ix, intel, repos)
+        if arc is not None:
+            out.append(_src("Architecture map", arc.text, repos[0]))
+            extra_hits = arc.hits + extra_hits
+            info["analyses"].append(f"architecture: {', '.join(arc.info['layers_asked']) or 'overview'}")
 
-    if plan.symbols and ("impact" in plan.intents or ("findings" not in plan.intents and plan.level == "investigate")):
+    if plan.symbols and ("impact" in plan.intents or ("findings" not in plan.intents and "debug" not in plan.intents
+                                                       and plan.level == "investigate")):
         rep = g.impact(plan.symbols[:2])
         out.append(_src("Impact analysis", G.impact_text(rep), g.nodes[plan.symbols[0]]["repo"]))
         info["impact"] = {"changed": rep["changed"], "total": rep["total_affected"],
@@ -135,7 +188,17 @@ def gather(plan: Plan, question: str, ix, intel, repos: list[str], home: str) ->
                 for e in g.inc[sym] + g.out[sym]:
                     if e[2] in ("invokes", "handled_by"):
                         other = g.nodes[e[0] if e[1] == sym else e[1]]
-                        extra_hits.extend(ix.search(f'{other["n"]} {other["p"]}', k=1, repo=other["repo"]))
+                        h = ix.chunk_at(other["repo"], other["p"], other["l"]) or next(iter(ix.search(f'{other["n"]} {other["p"]}', k=1, repo=other["repo"])), None)
+                        if h:
+                            extra_hits.append(h)
+                        if e[2] == "handled_by":   # ... and on to the tables it reads/writes, and where they are defined
+                            tabs = _tables_from(g, e[1])
+                            for path, line in rootcause.table_files(intel, other["repo"], tabs)[:2]:
+                                th = ix.chunk_at(other["repo"], path, line)
+                                if th:
+                                    extra_hits.append(th)
+                            if tabs:
+                                info["analyses"].append(f"route to tables: {', '.join(tabs[:3])}")
         nb = g.neighborhood(plan.symbols[0])
         lines = [f"# Direct relations of {nb['node']} (knowledge graph, both directions)"]
         lines += [f"- it {e['relation']} {e['node']} — evidence {e['evidence']}, confidence {e['confidence']}" for e in nb["outgoing"]]
@@ -144,7 +207,7 @@ def gather(plan: Plan, question: str, ix, intel, repos: list[str], home: str) ->
             out.append(_src("Relations", "\n".join(lines), g.nodes[plan.symbols[0]]["repo"]))
             info["analyses"].append(f"relations: {len(lines) - 1}")
 
-    if "debug" in plan.intents:
+    if "debug" in plan.intents and rca is None:
         lines = ["# Competing hypotheses (each searched separately; evidence for and against, not a diagnosis)"]
         n = 0
         for name, terms in HYPOTHESES[:MAX_HYPOTHESES]:

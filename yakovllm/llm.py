@@ -13,6 +13,8 @@ stream is Server-Sent Events, which we parse line by line.
 from __future__ import annotations
 
 import json
+import threading
+from collections import OrderedDict
 import os
 import random
 import re
@@ -360,12 +362,34 @@ def needs_rewrite(question: str) -> bool:
     return not re.search(r"\b\w+_\w+\b|\w+\(\)|\b\w+\.(?:py|ts|tsx|js|jsx|md|json|ya?ml|html|java|kt|css)\b", question or "")
 
 
+_REWRITE_CACHE: "OrderedDict[str, list[str]]" = OrderedDict()
+REWRITE_CACHE_SIZE = 256
+_rw_lock = threading.Lock()
+
+
 def rewrite_query(history: list[dict], question: str) -> list[str]:
-    """Search keywords from a fast model; [] when unavailable (search still works)."""
+    """Search keywords from a fast model; [] when unavailable (search still works).
+    Bounded LRU cache: the same question in the same context (suggested follow-ups, retries,
+    "shorter / deeper") doesn't pay the model again."""
     p = provider()
     if not p or not p["fast"]:
         return []
     convo = "\n".join(f'{m["role"]}: {str(m["content"])[:400]}' for m in history[-4:-1])
+    key = f'{p["fast"]}|{convo[-600:]}|{question.strip().lower()}'
+    with _rw_lock:
+        if key in _REWRITE_CACHE:
+            _REWRITE_CACHE.move_to_end(key)
+            return list(_REWRITE_CACHE[key])
+    words = _rewrite_call(p, convo, question)
+    if words:
+        with _rw_lock:
+            _REWRITE_CACHE[key] = words
+            while len(_REWRITE_CACHE) > REWRITE_CACHE_SIZE:
+                _REWRITE_CACHE.popitem(last=False)
+    return words
+
+
+def _rewrite_call(p: dict, convo: str, question: str) -> list[str]:
     user = f"Conversation so far:\n{convo or '(none)'}\n\nQuestion: {question}"
     if p["name"] == "anthropic":
         payload = {"model": p["fast"], "max_tokens": 200, "system": REWRITE_PROMPT,

@@ -1,12 +1,12 @@
 {
- "measured_at": "2026-12-03T19:00:03Z",
+ "measured_at": "2026-12-03T19:58:35Z",
  "sets": [
   {
    "name": "dev",
    "hidden": false,
    "n": 38,
    "hit5": 0.9473684210526315,
-   "precision5": 0.42105263157894735,
+   "precision5": 0.4263157894736842,
    "recall5": 0.6798245614035087,
    "mrr": 0.6952067669172932,
    "hebrew_hit5": 0.95
@@ -18,7 +18,7 @@
    "hit5": 0.6666666666666666,
    "precision5": 0.26666666666666666,
    "recall5": 0.6333333333333333,
-   "mrr": 0.52,
+   "mrr": 0.5274074074074073,
    "hebrew_hit5": 0.6666666666666666
   },
   {
@@ -28,7 +28,7 @@
    "hit5": 0.6666666666666666,
    "precision5": 0.25333333333333335,
    "recall5": 0.6,
-   "mrr": 0.40859788359788357,
+   "mrr": 0.39748677248677244,
    "hebrew_hit5": 0.5
   },
   {
@@ -42,7 +42,7 @@
    "hebrew_hit5": 0.6666666666666666
   }
  ],
- "commit": "4df68e1",
+ "commit": "4e5f0f2",
  "impact": {
   "questions": 24,
   "caller_recall_before": 0.8180555555555555,
@@ -94,13 +94,13 @@
  },
  "cross_project": {
   "questions": 6,
-  "project_coverage_before": 0.5454545454545454,
+  "project_coverage_before": 0.5303030303030303,
   "project_coverage_after": 1.0
  },
  "graph": {
   "sampled": 120,
   "precision": 1.0,
-  "recall": 0.9047619047619048
+  "recall": 0.9634146341463414
  },
- "seconds": 8.5
+ "seconds": 9.5
 }
