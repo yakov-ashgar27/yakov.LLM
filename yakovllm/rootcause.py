@@ -33,15 +33,15 @@ TIME_BUDGET = 0.5
 
 SYMPTOM = [  # (category, words in the question)
     ("auth", r"log ?in|sign ?in|התחבר|כניסה|token|טוקן|session|סשן|password|סיסמ|unauthori|401|not authenticated|מאומת"),
-    ("permission", r"forbidden|permission|הרשא|denied|access|גישה|role|תפקיד|admin|מנהל|403"),
-    ("validation", r"invalid|לא תקינ|reject|נדח|422|400|validation|ולידצי|bad request|format|פורמט|missing field|שדה חסר"),
+    ("permission", r"forbidden|permission|הרשא|denied|\\baccess\\b|גישה|\\broles?\\b|תפקיד|\\badmin\\w*|מנהל|403"),
+    ("validation", r"invalid|לא תקינ|reject|נדח|422|400|validation|ולידצי|bad request|\\bformat\\b|פורמט|missing field|שדה חסר"),
     ("not_found", r"not found|404|לא נמצא|missing|חסר|doesn'?t exist|לא קיים"),
     ("conflict", r"409|conflict|already exists|כבר קיים|duplicate|כפיל|busy|תפוס"),
     ("timeout", r"timeout|time out|timed out|hang|נתקע|תקוע|stuck|never (?:returns|finishes)|לא מסתיים"),
     ("network", r"unavailable|לא זמין|offline|connection|חיבור|network|רשת|upstream|external|חיצוני|502|503|refused"),
     ("database", r"not (?:be |being |get |getting )?(?:saved|stored|persisted|written)|(?:isn'?t|aren'?t|wasn'?t|weren'?t|doesn'?t|don'?t|never) "
                  r"(?:get )?(?:saved|stored|persisted|save|store|persist)|לא נשמר|לא נשמרים|לא נשמרות|לא נכתב|נמחק|נעלם|persist|database|"
-                 r"מסד|db\b|table|טבלה|lost (?:data|changes)|נתונים נעלמים|commit|transaction|rollback"),
+                 r"מסד|db\b|\\btables?\\b|טבלה|lost (?:data|changes)|נתונים נעלמים|commit|transaction|rollback"),
     ("config", r"locally|מקומית|אצלי|production|פרודקשן|ייצור|environment|סביבה|env\b|config|הגדר|deploy|פריס|works on my|staging|"
                r"on the server|בשרת|after deploy|אחרי (?:ה)?פריסה|render|docker|heroku|vercel"),
     ("startup", r"start ?up|on start|boot|עולה|בעלייה|crash on|קורס בעלייה|won'?t start|לא עולה|import error"),
@@ -227,11 +227,17 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int]) 
 
     # ---- 6. verdict
     exact = [o for o in origin if o[0] >= 0.99]
+    same_func = len({(r, p["path"], p["func"]) for _, r, p in exact}) == 1
     if len(exact) == 1:
         s, r, p = exact[0]
         verdict = (f"PROVEN ORIGIN: the message is raised only at {r}:{p['path']}:{p['line']} (in {p['func']})"
                    + (f", when `{p['cond']}`" if p.get("cond") else ", (no guarding condition: read the lines above it)")
                    + ". Why that condition is true at runtime still needs the inputs / data / environment.")
+    elif exact and same_func:
+        s, r, p = exact[0]
+        verdict = (f"PROVEN ORIGIN: the message is raised in {r}:{p['path']} ({p['func']}) in {len(exact)} places - "
+                   + "; ".join(f"line {q['line']} when `{q.get('cond') or '?'}`" for _, _, q in exact)
+                   + ". Which of these conditions is true needs the runtime inputs; the checks below tell them apart.")
     elif len(hyps) >= 2 and hyps[0]["score"] >= 1.5 * max(hyps[1]["score"], 1) and hyps[0]["for"]:
         verdict = f"MOST LIKELY: {hyps[0]['cat']} (score {hyps[0]['score']} vs {hyps[1]['score']}) - a hypothesis, not proven."
     elif hyps and hyps[0]["for"] and len(hyps) == 1:
@@ -286,20 +292,20 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int]) 
     return Report("\n".join(lines)[:4500], hits, info)
 
 
-ARCH_Q = re.compile(r"ארכיטקט|שכבות|שכבה|בנוי|מבנה|layers?|architecture|structure|organi[sz]ed|how .* (?:built|assembled|wired)|"
-                    r"boot|bootstrap|עולה בדפדפן|מאותחל|entry point|נקודת (?:ה)?כניסה|where does .* start|מתחיל|"
-                    r"end to end|מקצה לקצה|background|ברקע|real.?time|זמן אמת|live updates|external services|שירותים חיצוניים|"
-                    r"integrat|אינטגרצי|handled globally|גלובלי|configuration|הגדרות|data model|מודל הנתונים|database connection|"
-                    r"חיבור למסד|navigation|ניווט|routing|how .* (?:work|works)|איך עובד|איך .* עובדת", re.I)
+ARCH_Q = re.compile(r"ארכיטקט|שכבות|שכבה|בנוי|מבנה|\b(?:layers?|architecture|structure|organi[sz]ed)\b|\bhow\b.*\b(?:built|assembled|wired)\b|"
+                    r"\bboot(?:s|ed|strap(?:ped)?)?\b|עולה בדפדפן|מאותחל|\bentry ?points?\b|נקודת (?:ה)?כניסה|\bwhere does\b.*\bstart\b|מתחיל|"
+                    r"\bend to end\b|מקצה לקצה|\bbackground\b|ברקע|\breal.?time\b|זמן אמת|\blive updates\b|\bexternal services\b|שירותים חיצוניים|"
+                    r"\bintegrat\w*|אינטגרצי|\bhandled globally\b|גלובלי|\bconfiguration\b|הגדרות|\bdata model\b|מודל הנתונים|\bdatabase connection\b|"
+                    r"חיבור למסד|\bnavigation\b|ניווט|\brouting\b|איך עובד|איך .* עובדת|\bhow does (?:the )?(?:\w+ ){0,3}(?:auth\w*|login|sign.?in)\b.*\bwork", re.I)
 LAYER_Q = [("bootstrap", r"boot|bootstrap|browser|דפדפן|מאותחל|frontend start|client side|צד הלקוח"),
            ("entry", r"entry|start|assembled|נקודת (?:ה)?כניסה|מתחיל|server start|השרת"),
            ("routing", r"navigation|ניווט|routing|router|pages|מסכים"),
-           ("api", r"api|endpoint|routes|נקודות קצה"),
+           ("api", r"\\bapi\\b|\\bendpoints?\\b|\\broutes\\b|נקודות קצה"),
            ("data_access", r"database connection|חיבור למסד|session|engine|db connection|connection pool"),
            ("data_model", r"data model|מודל הנתונים|tables|טבלאות|schema|סכמה|models"),
-           ("auth", r"auth|login|אימות|התחבר|password|סיסמ|token|הרשא"),
-           ("async", r"background|ברקע|jobs?|scheduler|worker|async|תזמון"),
-           ("realtime", r"real.?time|זמן אמת|live|websocket|push|streaming"),
+           ("auth", r"\\bauth\\w*|\\blog ?in\\b|אימות|התחבר|\\bpasswords?\\b|סיסמ|\\btokens?\\b|הרשא"),
+           ("async", r"\\bbackground\\b|ברקע|\\bjobs?\\b|\\bschedul\\w+|\\bworkers?\\b|\\basync\\b|תזמון"),
+           ("realtime", r"\\breal.?time\\b|זמן אמת|\\blive\\b|websocket|\\bpush\\w*|\\bstreaming\\b"),
            ("integrations", r"external|חיצוני|integrat|אינטגרצי|third.party|api keys?"),
            ("error_handling", r"errors?.*(?:handled|globally)|שגיאות|error handling|גלובלי|crash"),
            ("config", r"config|setting|הגדרות|environment|env\b|משתני סביבה")]

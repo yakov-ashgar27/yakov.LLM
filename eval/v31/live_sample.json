@@ -1,0 +1,295 @@
+[
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "למה FeatureLedger מחזיר \"rate limiter never yielded a token\"?",
+"repo": "featureledger-feature-p-l-safe-deprecation-radar",
+"truth": [
+"backend/app/connectors/ratelimit.py"
+],
+"lang": "he",
+"kind": "files",
+"line": 110,
+"condition": "if wait <= 0:",
+"message": "rate limiter never yielded a token"
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "אני מקבל את השגיאה \"Old Office formats (.doc/.ppt/.xls) aren\" ב-yakov.LLM. למה זה קורה?",
+"repo": "yakov.llm",
+"truth": [
+"yakovllm/extract.py"
+],
+"lang": "he",
+"kind": "files",
+"line": 116,
+"condition": "elif low.endswith((\".doc\", \".ppt\", \".xls\")):",
+"message": "Old Office formats (.doc/.ppt/.xls) aren"
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "WiFi-Doctor keeps failing with something like \"ping binary not found...\" - what is the cause?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/engine/prober.py"
+],
+"lang": "en",
+"kind": "files",
+"line": 393,
+"condition": "",
+"message": "ping binary not found"
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "FeatureLedger keeps failing with something like \"no feature folders found (looked for...\" - what is the cause?",
+"repo": "featureledger-feature-p-l-safe-deprecation-radar",
+"truth": [
+"backend/app/tools/draft_manifest.py"
+],
+"lang": "en",
+"kind": "files",
+"line": 166,
+"condition": "if not fdirs:",
+"message": "no feature folders found (looked for children of:"
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "אני מקבל את השגיאה \"No text found in this PDF (it may be a scanned image).\" ב-yakov.LLM. למה זה קורה?",
+"repo": "yakov.llm",
+"truth": [
+"yakovllm/extract.py"
+],
+"lang": "he",
+"kind": "files",
+"line": 100,
+"condition": "if not out:",
+"message": "No text found in this PDF (it may be a scanned image)."
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "GuardStream keeps failing with something like \"Could not connect to PostgreSQL...\" - what is the cause?",
+"repo": "guardstream",
+"truth": [
+"backend/app/database.py"
+],
+"lang": "en",
+"kind": "files",
+"line": 51,
+"condition": "",
+"message": "Could not connect to PostgreSQL"
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "I get the error \"Could not connect to Redis\" in GuardStream. Why does it happen?",
+"repo": "guardstream",
+"truth": [
+"backend/app/main.py"
+],
+"lang": "en",
+"kind": "files",
+"line": 83,
+"condition": "",
+"message": "Could not connect to Redis"
+},
+{
+"cat": "debugging",
+"sub": "error_message",
+"q": "WiFi-Doctor keeps failing with something like \"A bufferbloat stress test is running;...\" - what is the cause?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/routers/control.py"
+],
+"lang": "en",
+"kind": "files",
+"line": 33,
+"condition": "if mode != \"none\" and service.stress.running:",
+"message": "A bufferbloat stress test is running; wait for it to finish."
+},
+{
+"cat": "debugging",
+"sub": "endpoint",
+"q": "למה הבקשה POST /register ב-FitVision נכשלת עם 409?",
+"repo": "fitvision-ai",
+"truth": [
+"server/app/routers/auth.py"
+],
+"lang": "he",
+"kind": "files",
+"status": "409"
+},
+{
+"cat": "debugging",
+"sub": "env",
+"q": "למה WiFi-Doctor עובד אצלי מקומית וכשל בפרודקשן?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/config.py"
+],
+"lang": "he",
+"kind": "files",
+"typo": true
+},
+{
+"cat": "debugging",
+"sub": "env",
+"q": "Why does PulsePort work locally but fail in production?",
+"repo": "pulseport-analytics",
+"truth": [
+"backend/app/config.py",
+"backend/app/connectors/service.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "persist",
+"q": "למה נתונים לא נשמרים ב-WiFi-Doctor?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/engine/recorder.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "persist",
+"q": "למה נתונים לא נשמרים ב-GuardStream?",
+"repo": "guardstream",
+"truth": [
+"backend/app/engine/processor.py",
+"backend/app/main.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "startup",
+"q": "למה השרת של FeatureLedger עלול לקרוס בעלייה?",
+"repo": "featureledger-feature-p-l-safe-deprecation-radar",
+"truth": [
+"backend/app/main.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "timeout",
+"q": "למה בקשה ב-FitVision נתקעת או מגיעה ל-timeout?",
+"repo": "fitvision-ai",
+"truth": [
+".github/workflows/ci.yml",
+"server/app/jobs.py",
+"server/app/services/email.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "bootstrap",
+"q": "איך אפליקציית הווב של PulsePort עולה בדפדפן?",
+"repo": "pulseport-analytics",
+"truth": [
+"frontend/src/main.tsx"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "async",
+"q": "מה רץ ברקע ב-WiFi-Doctor ואיך?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/engine/prober.py",
+"backend/app/service.py",
+"frontend/src/components/Header.tsx",
+"frontend/src/components/IncidentTable.tsx",
+"frontend/src/hooks/useTelemetry.ts"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "entry",
+"q": "Where does the WiFi-Doctor server start and how is it assembled?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/main.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "models",
+"q": "איפה מוגדר מודל הנתונים של WiFi-Doctor?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/models.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "config",
+"q": "מאיפה בומברמן קורא את ההגדרות שלו?",
+"repo": "bomberman",
+"truth": [
+"bomberman/renderer.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "architecture",
+"sub": "data",
+"q": "How does PulsePort manage its database connection?",
+"repo": "pulseport-analytics",
+"truth": [
+"backend/app/connectors/service.py",
+"backend/app/database.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "flow",
+"sub": "route_to_db",
+"q": "How does POST /login in FitVision read or write the database?",
+"repo": "fitvision-ai",
+"truth": [
+"server/app/models.py",
+"server/app/routers/auth.py"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true,
+"model": "User"
+},
+{
+"cat": "flow",
+"sub": "endpoint_flow",
+"q": "Walk me through the data flow of /dashboard in DocMind, from the screen to the server and back.",
+"repo": "docmind",
+"truth": [
+"backend/docmind/api/account.py",
+"mobile/js/views/home.js"
+],
+"lang": "en",
+"kind": "files",
+"all_needed": true
+}
+]

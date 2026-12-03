@@ -161,8 +161,8 @@ def test_reasoning_routes_by_intent_and_names(shop, tmp_path):
     assert info["impact"]["total"] >= 3
     dbg = reasoning.understand("למה יצירת הזמנה נכשלת?", it, ["shop"])
     srcs, _, _ = reasoning.gather(dbg, "למה יצירת הזמנה נכשלת?", ix, it, ["shop"], "u")
-    hyp = next(s for s in srcs if s["title"] == "Hypotheses")
-    assert "not a diagnosis" in hyp["text"] and hyp["text"].count("\n- ") >= 4
+    rca = next(s for s in srcs if s["title"] == "Root-cause investigation")      # replaced the keyword hypotheses
+    assert "Verdict:" in rca["text"] and "check:" in rca["text"]
 
 
 # ---------------------------------------------------------------- API + security

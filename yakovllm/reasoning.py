@@ -147,8 +147,23 @@ def gather(plan: Plan, question: str, ix, intel, repos: list[str], home: str) ->
     g = intel.graph
     scope = repos or None
     where = repos[0] if len(repos) == 1 else home
+    rca = None
+    if "debug" in plan.intents:
+        rca = rootcause.investigate(question, ix, intel, repos, plan.symbols)
+        if rca is not None:
+            out.append(_src("Root-cause investigation", rca.text, rca.hits[0].chunk["repo"] if rca.hits else where))
+            extra_hits = rca.hits + extra_hits
+            info["rootcause"] = rca.info
+            info["analyses"].append(f"root cause: {rca.info['verdict'].lower()}, {len(rca.info['hypotheses'])} hypotheses")
+    if "architecture" in plan.intents and repos:
+        arc = rootcause.architecture(question, ix, intel, repos)
+        if arc is not None:
+            out.append(_src("Architecture map", arc.text, repos[0]))
+            extra_hits = arc.hits + extra_hits
+            info["analyses"].append(f"architecture: {', '.join(arc.info['layers_asked']) or 'overview'}")
 
-    if plan.symbols and ("impact" in plan.intents or ("findings" not in plan.intents and plan.level == "investigate")):
+    if plan.symbols and ("impact" in plan.intents or ("findings" not in plan.intents and "debug" not in plan.intents
+                                                       and plan.level == "investigate")):
         rep = g.impact(plan.symbols[:2])
         out.append(_src("Impact analysis", G.impact_text(rep), g.nodes[plan.symbols[0]]["repo"]))
         info["impact"] = {"changed": rep["changed"], "total": rep["total_affected"],
@@ -192,20 +207,6 @@ def gather(plan: Plan, question: str, ix, intel, repos: list[str], home: str) ->
             out.append(_src("Relations", "\n".join(lines), g.nodes[plan.symbols[0]]["repo"]))
             info["analyses"].append(f"relations: {len(lines) - 1}")
 
-    rca = None
-    if "debug" in plan.intents:
-        rca = rootcause.investigate(question, ix, intel, repos, plan.symbols)
-        if rca is not None:
-            out.append(_src("Root-cause investigation", rca.text, rca.hits[0].chunk["repo"] if rca.hits else where))
-            extra_hits = rca.hits + extra_hits
-            info["rootcause"] = rca.info
-            info["analyses"].append(f"root cause: {rca.info['verdict'].lower()}, {len(rca.info['hypotheses'])} hypotheses")
-    if "architecture" in plan.intents and repos:
-        arc = rootcause.architecture(question, ix, intel, repos)
-        if arc is not None:
-            out.append(_src("Architecture map", arc.text, repos[0]))
-            extra_hits = arc.hits + extra_hits
-            info["analyses"].append(f"architecture: {', '.join(arc.info['layers_asked']) or 'overview'}")
     if "debug" in plan.intents and rca is None:
         lines = ["# Competing hypotheses (each searched separately; evidence for and against, not a diagnosis)"]
         n = 0

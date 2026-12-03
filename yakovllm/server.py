@@ -126,7 +126,7 @@ class RateLimiter:
 
 # Skip the model's query rewrite (~3.6 s) when the question already has strong anchors (reasoning.anchored).
 # Measured in docs/YAKOV_LLM_3_1_ROOT_CAUSE_REPORT.md before turning it on.
-REWRITE_SKIP_ANCHORED = os.environ.get("REWRITE_SKIP_ANCHORED", "0") == "1"
+REWRITE_SKIP_ANCHORED = os.environ.get("REWRITE_SKIP_ANCHORED", "1") == "1"
 LIMITER = RateLimiter(int(os.environ.get("RATE_LIMIT", "30")))
 SEARCH_LIMITER = RateLimiter(int(os.environ.get("SEARCH_RATE_LIMIT", "150")))  # search-only calls are cheap
 MEMORY: Memory | None = None

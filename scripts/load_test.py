@@ -46,6 +46,10 @@ QUESTIONS = [
     "איך מריצים את FitVision מקומית?",
     "Which components could be reused across my projects?",
     "who calls parseSSE",
+    'I get the error "refusing to write an invalid intel store" in yakov.LLM. Why?',
+    "Why would data not be saved in DocMind?",
+    "How does the FitVision web app boot in the browser?",
+    "למה FitVision עובד אצלי מקומית ונכשל בפרודקשן?",
 ]
 
 
