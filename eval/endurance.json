@@ -1,69 +1,70 @@
 {
- "minutes": 4.0,
- "requests": 875,
+ "minutes": 62.0,
+ "requests": 13176,
  "uncontrolled_failures": {},
  "memory_mb": {
-  "start": 91.1,
-  "mean": 189.9,
-  "peak": 270.9,
-  "end_idle": 0.0,
-  "trend_mb_per_hour_under_load": 3269.8,
+  "start": 95.6,
+  "mean": 201.4,
+  "peak": 235.4,
+  "end_idle": 229.3,
+  "trend_mb_per_hour_under_load": 112.4,
   "warn": 282,
   "limit": 512
  },
- "cpu_mean_pct": 24.8,
+ "cpu_mean_pct": 23.0,
  "phases": [
   {
    "phase": "10 users",
-   "requests": 239,
+   "requests": 1858,
    "outcomes": {
-    "hung_up": 34,
-    "ok": 205
+    "hung_up": 230,
+    "ok": 1628
    },
-   "latency_p50": 2.11,
-   "latency_p95": 4.58,
-   "rss_mean": 172.2,
-   "rss_peak": 244.2,
-   "cpu_mean": 18.9
+   "latency_p50": 2.09,
+   "latency_p95": 4.27,
+   "rss_mean": 129.7,
+   "rss_peak": 158.1,
+   "cpu_mean": 17.0
   },
   {
    "phase": "25 users",
-   "requests": 271,
+   "requests": 4068,
    "outcomes": {
-    "hung_up": 24,
-    "ok": 247
+    "ok": 3602,
+    "hung_up": 466
    },
-   "latency_p50": 4.38,
-   "latency_p95": 6.74,
-   "rss_mean": 165.5,
-   "rss_peak": 188.9,
-   "cpu_mean": 33.4
+   "latency_p50": 4.4,
+   "latency_p95": 6.84,
+   "rss_mean": 195.5,
+   "rss_peak": 205.5,
+   "cpu_mean": 25.4
   },
   {
    "phase": "40 users + deep",
-   "requests": 365,
+   "requests": 5367,
    "outcomes": {
-    "hung_up": 44,
-    "ok": 321
+    "hung_up": 623,
+    "ok": 4742,
+    "http_503": 2
    },
-   "latency_p50": 7.69,
-   "latency_p95": 10.63,
-   "rss_mean": 195.6,
-   "rss_peak": 270.9,
-   "cpu_mean": 39.3
+   "latency_p50": 7.84,
+   "latency_p95": 10.66,
+   "rss_mean": 219.2,
+   "rss_peak": 229.3,
+   "cpu_mean": 32.4
   },
   {
-   "phase": "10 users",
-   "requests": 239,
+   "phase": "10 users again",
+   "requests": 1883,
    "outcomes": {
-    "hung_up": 34,
-    "ok": 205
+    "hung_up": 222,
+    "ok": 1661
    },
-   "latency_p50": 2.11,
-   "latency_p95": 4.58,
-   "rss_mean": 172.2,
-   "rss_peak": 244.2,
-   "cpu_mean": 18.9
+   "latency_p50": 2.09,
+   "latency_p95": 4.19,
+   "rss_mean": 232.5,
+   "rss_peak": 235.4,
+   "cpu_mean": 19.1
   },
   {
    "phase": "idle / recovery",
@@ -71,22 +72,22 @@
    "outcomes": {},
    "latency_p50": null,
    "latency_p95": null,
-   "rss_mean": 239.0,
-   "rss_peak": 244.0,
-   "cpu_mean": 0.9
+   "rss_mean": 229.4,
+   "rss_peak": 234.6,
+   "cpu_mean": 0.2
   }
  ],
  "faults_injected": {
-  "429": 51,
-  "503": 23,
-  "hang": 12,
-  "cut": 20,
-  "rewrite_500": 42,
-  "streams": 875
+  "429": 878,
+  "503": 374,
+  "hang": 199,
+  "cut": 223,
+  "rewrite_500": 625,
+  "streams": 13174
  },
  "syncs_under_load": [
   {
-   "t": 110,
+   "t": 420,
    "result": {
     "added": [],
     "updated": [
@@ -98,7 +99,7 @@
    "chunks": 7595
   },
   {
-   "t": 220,
+   "t": 840,
    "result": {
     "added": [],
     "updated": [
@@ -110,32 +111,100 @@
    "chunks": 7595
   },
   {
-   "t": 270.08578991889954,
-   "error": "<urlopen error [Errno 111] Connection refused>"
+   "t": 1260,
+   "result": {
+    "added": [],
+    "updated": [
+     "fitvision-ai"
+    ],
+    "removed": []
+   },
+   "error": null,
+   "chunks": 7595
+  },
+  {
+   "t": 1680,
+   "result": {
+    "added": [],
+    "updated": [
+     "guardstream"
+    ],
+    "removed": []
+   },
+   "error": null,
+   "chunks": 7595
+  },
+  {
+   "t": 2100,
+   "result": {
+    "added": [],
+    "updated": [
+     "pulseport-analytics"
+    ],
+    "removed": []
+   },
+   "error": null,
+   "chunks": 7595
+  },
+  {
+   "t": 2520,
+   "result": {
+    "added": [],
+    "updated": [
+     "the-map-lies"
+    ],
+    "removed": []
+   },
+   "error": null,
+   "chunks": 7595
+  },
+  {
+   "t": 2940,
+   "result": {
+    "added": [],
+    "updated": [
+     "wifi-doctor"
+    ],
+    "removed": []
+   },
+   "error": null,
+   "chunks": 7595
+  },
+  {
+   "t": 3360,
+   "result": {
+    "added": [],
+    "updated": [
+     "yakov-ashgar27"
+    ],
+    "removed": []
+   },
+   "error": null,
+   "chunks": 7595
   }
  ],
  "guard": {
   "level": "normal",
-  "peak_mb": 346.7,
-  "trims": 6,
-  "deferred": 9,
+  "peak_mb": 235.4,
+  "trims": 64,
+  "deferred": 0,
   "degraded": 0,
-  "rejected": 0,
-  "busy": 9,
-  "level_changes": 2
+  "rejected": 2,
+  "busy": 71,
+  "level_changes": 0
  },
  "server_metrics": {
-  "chats": 875,
+  "chats": 13174,
   "errors": 0,
-  "cancelled": 102,
-  "fallbacks": 20,
-  "investigations": 572,
-  "analyses": 672
+  "cancelled": 1541,
+  "fallbacks": 266,
+  "investigations": 8695,
+  "analyses": 10453
  },
  "alive_at_end": true,
- "measured_at": "2026-12-03T17:21:02Z",
+ "measured_at": "2026-12-03T18:27:35Z",
  "pass": false,
  "failures": [
-  "memory grows 3269.8 MB/h"
+  "memory grows 112.4 MB/h"
  ]
 }

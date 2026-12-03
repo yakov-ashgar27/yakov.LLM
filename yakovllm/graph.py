@@ -711,6 +711,18 @@ class Graph:
             for i in self.by_name.get(_route_key(r.group(1), r.group(2)).lower(), []):
                 if i not in found:
                     found.append(i)
+        # a bare endpoint path ("/me/audit", "/api/orders/{id}") names the routes that serve it, any method
+        if not found:
+            for r in re.finditer(r"(?<![\w.])(/(?:api/)?[a-z][\w-]*(?:/[\w{}:-]+)*)", text):
+                want = _route_key("GET", r.group(1)).split(" ", 1)[1]
+                for i, n in enumerate(self.nodes):
+                    if n["t"] == "route" and (not repos or n["repo"] in repos):
+                        rp = n["n"].split(" ", 1)[1]
+                        if rp == want or (len(want) > 3 and _strip_prefix_match(want, rp) and want.endswith(rp)):
+                            if i not in found:
+                                found.append(i)
+                if len(found) >= limit:
+                    break
         ticked = set(re.findall(r"`([^`\s]{3,80})`", text))
         cands = set(ticked)
         cands |= {m.group(0) for m in re.finditer(r"[\w./-]+\.(?:py|ts|tsx|js|jsx)\b", text)}

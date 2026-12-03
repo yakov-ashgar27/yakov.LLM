@@ -130,6 +130,12 @@ def gather(plan: Plan, question: str, ix, intel, repos: list[str], home: str) ->
                 out.append(_src("Flow path", "# Path between the two components (knowledge graph)\n" + "\n".join(f"- {h}" for h in hops),
                                 g.nodes[plan.symbols[0]]["repo"]))
                 info["analyses"].append(f"flow path: {len(hops)} hops")
+        for sym in plan.symbols[:2]:   # an endpoint: bring the code of who calls it and who serves it
+            if g.nodes[sym]["t"] == "route":
+                for e in g.inc[sym] + g.out[sym]:
+                    if e[2] in ("invokes", "handled_by"):
+                        other = g.nodes[e[0] if e[1] == sym else e[1]]
+                        extra_hits.extend(ix.search(f'{other["n"]} {other["p"]}', k=1, repo=other["repo"]))
         nb = g.neighborhood(plan.symbols[0])
         lines = [f"# Direct relations of {nb['node']} (knowledge graph, both directions)"]
         lines += [f"- it {e['relation']} {e['node']} — evidence {e['evidence']}, confidence {e['confidence']}" for e in nb["outgoing"]]

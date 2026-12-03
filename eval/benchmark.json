@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-03T17:39:01Z",
+ "measured_at": "2026-12-03T19:00:03Z",
  "sets": [
   {
    "name": "dev",
@@ -8,7 +8,7 @@
    "hit5": 0.9473684210526315,
    "precision5": 0.42105263157894735,
    "recall5": 0.6798245614035087,
-   "mrr": 0.6956766917293232,
+   "mrr": 0.6952067669172932,
    "hebrew_hit5": 0.95
   },
   {
@@ -42,7 +42,7 @@
    "hebrew_hit5": 0.6666666666666666
   }
  ],
- "commit": "8f93504",
+ "commit": "4df68e1",
  "impact": {
   "questions": 24,
   "caller_recall_before": 0.8180555555555555,
@@ -94,7 +94,7 @@
  },
  "cross_project": {
   "questions": 6,
-  "project_coverage_before": 0.5303030303030303,
+  "project_coverage_before": 0.5454545454545454,
   "project_coverage_after": 1.0
  },
  "graph": {
@@ -102,5 +102,5 @@
   "precision": 1.0,
   "recall": 0.9047619047619048
  },
- "seconds": 10.5
+ "seconds": 8.5
 }
