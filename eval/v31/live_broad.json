@@ -1,0 +1,85 @@
+[
+{
+"cat": "debugging",
+"sub": "endpoint",
+"q": "למה הבקשה POST /register ב-FitVision נכשלת עם 409?",
+"repo": "fitvision-ai",
+"truth": [
+"server/app/routers/auth.py"
+],
+"lang": "he",
+"kind": "files",
+"status": "409"
+},
+{
+"cat": "debugging",
+"sub": "env",
+"q": "למה WiFi-Doctor עובד אצלי מקומית וכשל בפרודקשן?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/config.py"
+],
+"lang": "he",
+"kind": "files",
+"typo": true
+},
+{
+"cat": "debugging",
+"sub": "env",
+"q": "Why does PulsePort work locally but fail in production?",
+"repo": "pulseport-analytics",
+"truth": [
+"backend/app/config.py",
+"backend/app/connectors/service.py"
+],
+"lang": "en",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "persist",
+"q": "למה נתונים לא נשמרים ב-WiFi-Doctor?",
+"repo": "wifi-doctor",
+"truth": [
+"backend/app/engine/recorder.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "persist",
+"q": "למה נתונים לא נשמרים ב-GuardStream?",
+"repo": "guardstream",
+"truth": [
+"backend/app/engine/processor.py",
+"backend/app/main.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "startup",
+"q": "למה השרת של FeatureLedger עלול לקרוס בעלייה?",
+"repo": "featureledger-feature-p-l-safe-deprecation-radar",
+"truth": [
+"backend/app/main.py"
+],
+"lang": "he",
+"kind": "files"
+},
+{
+"cat": "debugging",
+"sub": "timeout",
+"q": "למה בקשה ב-FitVision נתקעת או מגיעה ל-timeout?",
+"repo": "fitvision-ai",
+"truth": [
+".github/workflows/ci.yml",
+"server/app/jobs.py",
+"server/app/services/email.py"
+],
+"lang": "he",
+"kind": "files"
+}
+]
