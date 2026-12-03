@@ -1,0 +1,348 @@
+"""Root-cause analysis: investigate why something fails, with evidence, before the model writes a word.
+
+For "why does X fail / crash / hang / not save / deny access / work locally but not in production?":
+
+ 1. Symptom  - what kind of failure (auth, permission, validation, not found, conflict, timeout,
+               network, database, config, startup, slow), the HTTP status, a quoted error message,
+               the endpoint and the code names in the question.
+ 2. Entry    - where the failing path starts: the code that raises the quoted message (exact),
+               the route that serves the endpoint, or the named function.
+ 3. Path     - follow the knowledge graph from the entry (calls, handled_by) a few hops: the code
+               that actually runs.
+ 4. Failure points on the path - every raise / error response / except / timeout / DB write /
+               environment read there, with the condition (`if ...`) that leads to it.
+ 5. Hypotheses - one per failure category, scored by evidence: matches the symptom, sits on the path,
+               matches the message, matches the status; evidence for and against; what is missing;
+               a concrete check that tells the hypotheses apart.
+ 6. Verdict  - "proven origin" only when the quoted message is raised in exactly one place;
+               "most likely" when one hypothesis clearly leads; otherwise "insufficient evidence".
+Deterministic, no model calls, bounded: <= 60 nodes, <= 3 hops, <= 25 failure points, time budget.
+"""
+from __future__ import annotations
+
+import re
+import time
+from collections import defaultdict
+from dataclasses import dataclass, field
+
+TOOLING_CFG = re.compile(r"(?:^|/)(?:playwright|vite|vitest|jest|webpack|eslint|tailwind|postcss|babel|next|tsup)\.config\.|(?:^|/)(?:e2e|scripts|tools)/")
+MAX_NODES = 60
+MAX_DEPTH = 3
+MAX_POINTS = 25
+TIME_BUDGET = 0.5
+
+SYMPTOM = [  # (category, words in the question)
+    ("auth", r"log ?in|sign ?in|התחבר|כניסה|token|טוקן|session|סשן|password|סיסמ|unauthori|401|not authenticated|מאומת"),
+    ("permission", r"forbidden|permission|הרשא|denied|access|גישה|role|תפקיד|admin|מנהל|403"),
+    ("validation", r"invalid|לא תקינ|reject|נדח|422|400|validation|ולידצי|bad request|format|פורמט|missing field|שדה חסר"),
+    ("not_found", r"not found|404|לא נמצא|missing|חסר|doesn'?t exist|לא קיים"),
+    ("conflict", r"409|conflict|already exists|כבר קיים|duplicate|כפיל|busy|תפוס"),
+    ("timeout", r"timeout|time out|timed out|hang|נתקע|תקוע|stuck|never (?:returns|finishes)|לא מסתיים"),
+    ("network", r"unavailable|לא זמין|offline|connection|חיבור|network|רשת|upstream|external|חיצוני|502|503|refused"),
+    ("database", r"not (?:be |being |get |getting )?(?:saved|stored|persisted|written)|(?:isn'?t|aren'?t|wasn'?t|weren'?t|doesn'?t|don'?t|never) "
+                 r"(?:get )?(?:saved|stored|persisted|save|store|persist)|לא נשמר|לא נשמרים|לא נשמרות|לא נכתב|נמחק|נעלם|persist|database|"
+                 r"מסד|db\b|table|טבלה|lost (?:data|changes)|נתונים נעלמים|commit|transaction|rollback"),
+    ("config", r"locally|מקומית|אצלי|production|פרודקשן|ייצור|environment|סביבה|env\b|config|הגדר|deploy|פריס|works on my|staging|"
+               r"on the server|בשרת|after deploy|אחרי (?:ה)?פריסה|render|docker|heroku|vercel"),
+    ("startup", r"start ?up|on start|boot|עולה|בעלייה|crash on|קורס בעלייה|won'?t start|לא עולה|import error"),
+    ("slow", r"slow|איטי|latency|performance|ביצועים|takes (?:long|forever)|לוקח הרבה זמן"),
+    ("server", r"crash|קורס|500|exception|traceback|חריגה|error|שגיאה|fails|נכשל|broken|שבור|doesn'?t work|לא עובד"),
+]
+# competing explanations for each symptom: what else commonly produces the same observable failure
+RELATED = {"database": ["error", "validation", "permission", "conflict"], "config": ["network", "database", "startup", "auth"],
+           "timeout": ["network", "database", "slow"], "auth": ["permission", "config", "validation"],
+           "permission": ["auth", "not_found"], "validation": ["not_found", "conflict", "auth"], "network": ["timeout", "config"],
+           "startup": ["config", "database", "network"], "slow": ["database", "network", "timeout"],
+           "server": ["error", "validation", "database", "network", "config"], "not_found": ["permission", "validation"],
+           "conflict": ["validation", "database"]}
+CHECKS = {  # a concrete way to tell a hypothesis apart from the others
+    "auth": "repeat the request with a fresh valid token / correct credentials: if it now succeeds, it was authentication",
+    "permission": "repeat it as a user with the required role (e.g. admin): if it succeeds, it was authorization",
+    "validation": "send a minimal valid payload and add fields one by one: the field that flips it to an error is the cause",
+    "not_found": "check the id / record / file actually exists for this user before the call",
+    "conflict": "check whether the record or the resource already exists / is in use when the call is made",
+    "timeout": "time each step (or add a log around the external call / query): the step that eats the time is the cause",
+    "network": "call the external service / database directly from the same machine: if it fails there too, it's connectivity",
+    "database": "check the transaction is committed and no exception is swallowed around the write; then look in the table",
+    "config": "compare the environment variables between the two environments (names listed below): a missing or different one is the cause",
+    "startup": "start the server locally with the production environment variables and read the first traceback",
+    "slow": "measure the request with and without the heavy step (query / loop / external call) on the path",
+    "server": "read the server log / traceback for the failing request: the first frame inside the project is the origin",
+    "error": "reproduce it and read the traceback: the first frame inside the project is the origin",
+}
+CAT_HE = {"auth": "אימות", "permission": "הרשאות", "validation": "ולידציה", "not_found": "לא נמצא", "conflict": "התנגשות",
+          "timeout": "timeout", "network": "רשת/שירות חיצוני", "database": "מסד נתונים", "config": "הגדרות/סביבה",
+          "startup": "עליית השרת", "slow": "ביצועים", "server": "שגיאת שרת", "error": "שגיאה", "rate_limit": "הגבלת קצב"}
+
+
+@dataclass
+class Report:
+    text: str
+    hits: list = field(default_factory=list)
+    info: dict = field(default_factory=dict)
+
+
+def symptom(question: str) -> dict:
+    q = question.lower()
+    cats = [c for c, rx in SYMPTOM if re.search(rx, q, re.I)]
+    status = [int(x) for x in re.findall(r"\b([45]\d\d)\b", q)]
+    quoted = [m.strip(" .") for m in re.findall(r"[\"“”'`](.{8,160}?)[\"“”'`]", question)]
+    quoted = [x.rstrip(".…").strip() for x in quoted if len(x.split()) >= 2]
+    return {"cats": cats or ["server"], "status": status, "quoted": quoted}
+
+
+def _words(t: str) -> set[str]:
+    return {w for w in re.findall(r"[a-zA-Z][a-zA-Z0-9_]{2,}|[א-ת]{3,}", (t or "").lower())}
+
+
+def _msg_match(quoted: str, msg: str) -> float:
+    """How well a (possibly partial) quoted error matches a message literal (0..1)."""
+    if not msg:
+        return 0.0
+    q, m = quoted.lower().rstrip(". "), msg.lower()
+    if q in m or (len(m) >= 12 and m in q):
+        return 1.0
+    a, b = _words(q), _words(m)
+    return len(a & b) / len(a) if a else 0.0
+
+
+def investigate(question: str, ix, intel, scope: list[str], symbols: list[int]) -> Report | None:
+    t0 = time.perf_counter()
+    sym = symptom(question)
+    repos = [r for r in (scope or list(intel.faults)) if r in intel.faults]
+    if not repos:
+        return None
+    g = intel.graph
+    steps = [f"symptom: {', '.join(sym['cats'])}" + (f", status {sym['status']}" if sym["status"] else "")
+             + (f", message \"{sym['quoted'][0][:60]}\"" if sym["quoted"] else "")]
+
+    # ---- 2. entry: exact message origin > named route/function > nothing
+    origin = []
+    if sym["quoted"]:
+        for r in repos if scope else list(intel.faults):
+            for p in intel.faults.get(r, []):
+                s = max(_msg_match(q, p.get("msg", "")) for q in sym["quoted"])
+                if s >= 0.6 and p["kind"] in ("raise", "error_response"):
+                    origin.append((s, r, p))
+        origin.sort(key=lambda x: -x[0])
+        best = origin[0][0] if origin else 0
+        origin = [o for o in origin if o[0] >= best - 0.05][:4]
+        if origin:
+            repos = sorted({o[1] for o in origin}) if not scope else repos
+            steps.append(f"message origin: {len(origin)} place(s) raise it")
+    entry_nodes = list(symbols[:2])
+    for s, r, p in origin[:2]:  # the function that raises the message is an entry too
+        nid = next((i for i, n in enumerate(g.nodes) if n["repo"] == r and n["p"] == p["path"]
+                    and n["t"] in ("function", "method") and n["l"] <= p["line"] <= (n["e"] or n["l"])), None)
+        if nid is not None:
+            entry_nodes.append(nid)
+
+    # ---- 3. path: what runs from the entry (forward over calls / handled_by), bounded
+    on_path: dict[tuple, int] = {}   # (repo, path, func) -> distance
+    seen, frontier = set(), [(n, 0) for n in entry_nodes]
+    while frontier and len(seen) < MAX_NODES and time.perf_counter() - t0 < TIME_BUDGET:
+        n, d = frontier.pop(0)
+        if n in seen:
+            continue
+        seen.add(n)
+        nd = g.nodes[n]
+        if nd["t"] in ("function", "method", "component", "hook", "test"):
+            on_path[(nd["repo"], nd["p"], nd["n"].split(".")[-1])] = d
+        if d >= MAX_DEPTH:
+            continue
+        for e in g.out[n]:
+            if e[2] in ("calls", "handled_by", "invokes") and e[5] >= 0.5:
+                frontier.append((e[1], d + 1))
+    if entry_nodes:
+        steps.append(f"followed the code from {len(entry_nodes)} entry point(s): {len(on_path)} functions on the path")
+
+    # ---- 4. failure points: on the path first; otherwise the ones that match the symptom
+    qwords = _words(question)
+    related = {c for cat in sym["cats"] for c in RELATED.get(cat, [])} - set(sym["cats"])
+    core_files = {r: set(sum((intel.arch.get(r, {}).get("layers", {}).get(l, []) for l in ("config", "entry", "data_access")), []))
+                  for r in repos}
+    scored = []
+    for r in repos:
+        for p in intel.faults.get(r, []):
+            func = (p.get("func") or "").split(".")[-1]
+            dist = on_path.get((r, p["path"], func))
+            s = 0.0
+            if p.get("cat") in sym["cats"]:
+                s += 3
+            elif p.get("cat") in related:
+                s += 1.5
+                if p["kind"] == "except" and p.get("swallow"):
+                    s += 1.5   # a swallowed error is a classic hidden cause
+            if p.get("code") and p["code"] in sym["status"]:
+                s += 4
+            if dist is not None:
+                s += 3 - 0.5 * dist
+            if sym["quoted"] and p.get("msg"):
+                s += 6 * max(_msg_match(q, p["msg"]) for q in sym["quoted"])
+            s += 0.4 * len(qwords & _words(f'{p.get("msg", "")} {p.get("cond", "")} {func} {p["path"]}'))
+            if p["kind"] == "except" and p.get("swallow"):
+                s += 1 if ("database" in sym["cats"] or "server" in sym["cats"]) else 0
+            if p["kind"] in ("env", "env_required") and "config" in sym["cats"]:
+                s += 1.5
+            if TOOLING_CFG.search(p["path"]):
+                s -= 2.5   # test-runner / bundler configs rarely explain a production failure
+            if p["path"] in core_files.get(r, ()):
+                s += 1.5   # files the architecture map knows as config / entry / data access
+            if s >= 3 or dist is not None:
+                scored.append((s, r, p, dist))
+    scored.sort(key=lambda x: -x[0])
+    # keep the strongest per category so competing hypotheses survive the cut, not 25 of the same kind
+    points, per_cat = [], defaultdict(int)
+    for item in scored:
+        c = item[2].get("cat", "error")
+        if per_cat[c] < (10 if c in sym["cats"] else 4):
+            points.append(item)
+            per_cat[c] += 1
+        if len(points) >= MAX_POINTS:
+            break
+
+    # ---- 5. hypotheses per category
+    by_cat: dict[str, list] = defaultdict(list)
+    for s, r, p, dist in points:
+        by_cat[p.get("cat", "error")].append((s, r, p, dist))
+    hyps = []
+    for cat, items in by_cat.items():
+        score = sum(s for s, *_ in items[:4]) + (3 if cat in sym["cats"] else 0)
+        for_ = [f'{r}:{p["path"]}:{p["line"]} {p["kind"]}' + (f' {p.get("exc")}' if p.get("exc") else "")
+                + (f' {p.get("code")}' if p.get("code") else "") + (f' "{p["msg"][:70]}"' if p.get("msg") else "")
+                + (f' when `{p["cond"][:80]}`' if p.get("cond") else "") + (f' (in {p["func"]}, {dist} hop(s) from the entry)' if dist is not None else "")
+                for s, r, p, dist in items[:3]]
+        against = []
+        if cat in sym["cats"] and not any(d is not None for *_, d in items) and on_path:
+            against.append("none of these is on the code path that runs from the entry")
+        if sym["status"] and not any(p.get("code") in sym["status"] for _, _, p, _ in items) and cat not in ("config", "database", "timeout", "network"):
+            against.append(f"no {sym['status'][0]} is raised in this category")
+        hyps.append({"cat": cat, "score": round(score, 1), "for": for_, "against": against, "check": CHECKS.get(cat, CHECKS["error"])})
+    for cat in sym["cats"]:  # a symptom category with no evidence at all is a hypothesis we couldn't support
+        if cat not in by_cat and cat != "server":
+            hyps.append({"cat": cat, "score": 0.0, "for": [], "against": ["no matching failure point found in the indexed code"],
+                         "check": CHECKS.get(cat, CHECKS["error"])})
+    hyps.sort(key=lambda h: -h["score"])
+    hyps = hyps[:5]
+
+    # ---- 6. verdict
+    exact = [o for o in origin if o[0] >= 0.99]
+    if len(exact) == 1:
+        s, r, p = exact[0]
+        verdict = (f"PROVEN ORIGIN: the message is raised only at {r}:{p['path']}:{p['line']} (in {p['func']})"
+                   + (f", when `{p['cond']}`" if p.get("cond") else ", (no guarding condition: read the lines above it)")
+                   + ". Why that condition is true at runtime still needs the inputs / data / environment.")
+    elif len(hyps) >= 2 and hyps[0]["score"] >= 1.5 * max(hyps[1]["score"], 1) and hyps[0]["for"]:
+        verdict = f"MOST LIKELY: {hyps[0]['cat']} (score {hyps[0]['score']} vs {hyps[1]['score']}) - a hypothesis, not proven."
+    elif hyps and hyps[0]["for"] and len(hyps) == 1:
+        verdict = f"MOST LIKELY: {hyps[0]['cat']} - the only category with evidence; still a hypothesis."
+    else:
+        verdict = "INSUFFICIENT EVIDENCE to name one cause: several hypotheses fit equally; use the checks below to tell them apart."
+    missing = ["runtime values: the request payload, the user's role/token, the data in the database",
+               "the server log / traceback of the failing call"]
+    if "config" in sym["cats"] or any(h["cat"] == "config" for h in hyps):
+        envs = sorted({p["msg"] for r in repos for p in intel.faults.get(r, []) if p["kind"] in ("env", "env_required") and p.get("msg")})[:12]
+        if envs:
+            missing.insert(0, "the environment variables in each environment: " + ", ".join(envs))
+
+    # error handling on the path: swallowed errors hide the real cause
+    swallowed = [f'{r}:{p["path"]}:{p["line"]} except {p.get("exc", "")}' for s, r, p, d in points if p["kind"] == "except" and p.get("swallow")][:3]
+    tests = []
+    for n in entry_nodes + [i for i in list(seen)[:20]]:
+        for e in g.out[n] if n < len(g.out) else []:
+            if e[2] == "tested_by":
+                tests.append(g.label(e[1]))
+    tests = list(dict.fromkeys(tests))[:5]
+
+    lines = ["# Root-cause investigation (deterministic: code paths, raise sites and conditions; no model)",
+             "Steps: " + "; ".join(steps), "Verdict: " + verdict, "Hypotheses, strongest evidence first:"]
+    for i, h in enumerate(hyps, 1):
+        lines.append(f"{i}. {h['cat']} (evidence score {h['score']})")
+        lines += [f"   for: {x}" for x in h["for"]] or ["   for: (none)"]
+        lines += [f"   against: {x}" for x in h["against"]]
+        lines.append(f"   check: {h['check']}")
+    if swallowed:
+        lines.append("Errors swallowed on the path (they can hide the real cause): " + "; ".join(swallowed))
+    lines.append("Tests that cover this path: " + ("; ".join(tests) if tests else "none found"))
+    lines.append("Missing to be certain: " + "; ".join(missing))
+
+    # evidence: the exact code of the origin and the strongest failure points
+    hits, seen_c = [], set()
+    for s, r, p in origin[:2]:
+        h = ix.chunk_at(r, p["path"], p["line"])
+        if h and h.chunk["id"] not in seen_c:
+            seen_c.add(h.chunk["id"])
+            hits.append(h)
+    for s, r, p, d in points[:8]:
+        if len(hits) >= 6:
+            break
+        h = ix.chunk_at(r, p["path"], p["line"])
+        if h and h.chunk["id"] not in seen_c:
+            seen_c.add(h.chunk["id"])
+            hits.append(h)
+    info = {"verdict": verdict.split(":")[0], "top": hyps[0]["cat"] if hyps else None, "hypotheses": [(h["cat"], h["score"]) for h in hyps],
+            "points": len(points), "path_functions": len(on_path), "origin": [f'{r}:{p["path"]}:{p["line"]}' for s, r, p in origin[:3]],
+            "ms": round((time.perf_counter() - t0) * 1000, 1)}
+    return Report("\n".join(lines)[:4500], hits, info)
+
+
+ARCH_Q = re.compile(r"ארכיטקט|שכבות|שכבה|בנוי|מבנה|layers?|architecture|structure|organi[sz]ed|how .* (?:built|assembled|wired)|"
+                    r"boot|bootstrap|עולה בדפדפן|מאותחל|entry point|נקודת (?:ה)?כניסה|where does .* start|מתחיל|"
+                    r"end to end|מקצה לקצה|background|ברקע|real.?time|זמן אמת|live updates|external services|שירותים חיצוניים|"
+                    r"integrat|אינטגרצי|handled globally|גלובלי|configuration|הגדרות|data model|מודל הנתונים|database connection|"
+                    r"חיבור למסד|navigation|ניווט|routing|how .* (?:work|works)|איך עובד|איך .* עובדת", re.I)
+LAYER_Q = [("bootstrap", r"boot|bootstrap|browser|דפדפן|מאותחל|frontend start|client side|צד הלקוח"),
+           ("entry", r"entry|start|assembled|נקודת (?:ה)?כניסה|מתחיל|server start|השרת"),
+           ("routing", r"navigation|ניווט|routing|router|pages|מסכים"),
+           ("api", r"api|endpoint|routes|נקודות קצה"),
+           ("data_access", r"database connection|חיבור למסד|session|engine|db connection|connection pool"),
+           ("data_model", r"data model|מודל הנתונים|tables|טבלאות|schema|סכמה|models"),
+           ("auth", r"auth|login|אימות|התחבר|password|סיסמ|token|הרשא"),
+           ("async", r"background|ברקע|jobs?|scheduler|worker|async|תזמון"),
+           ("realtime", r"real.?time|זמן אמת|live|websocket|push|streaming"),
+           ("integrations", r"external|חיצוני|integrat|אינטגרצי|third.party|api keys?"),
+           ("error_handling", r"errors?.*(?:handled|globally)|שגיאות|error handling|גלובלי|crash"),
+           ("config", r"config|setting|הגדרות|environment|env\b|משתני סביבה")]
+
+
+def architecture(question: str, ix, intel, scope: list[str]) -> Report | None:
+    """The layers of the project(s), and the code of the layers the question is about."""
+    repos = [r for r in scope if r in intel.arch] if scope else []
+    if not repos:
+        return None
+    want = [l for l, rx in LAYER_Q if re.search(rx, question, re.I)]
+    lines = ["# Architecture map (from code signals: entry points, routers, data access, auth, background work...)"]
+    hits, seen = [], set()
+    for r in repos[:2]:
+        a = intel.arch[r]
+        layers = a.get("layers", {})
+        lines.append(f"## {r}")
+        for layer in ("entry", "bootstrap", "routing", "api", "data_access", "data_model", "auth", "async", "realtime",
+                      "integrations", "error_handling", "config"):
+            if layers.get(layer):
+                mark = " <- asked" if layer in want else ""
+                lines.append(f"- {layer}: " + ", ".join(layers[layer][:5]) + mark)
+        missing = [l for l in want if not layers.get(l)]
+        if missing:
+            lines.append("- not found in the code: " + ", ".join(missing))
+        for layer in (want or ["entry", "bootstrap", "api", "data_access"])[:4]:
+            for path in layers.get(layer, [])[:2]:
+                for i in ix.chunks_of(r, path):
+                    c = ix.chunks[i]
+                    if c.get("kind") in ("code", "config", "page") and c["id"] not in seen:
+                        seen.add(c["id"])
+                        from .search import Hit
+                        hits.append(Hit(c, 1.0, []))
+                        break
+    return Report("\n".join(lines)[:3000], hits[:6], {"layers_asked": want, "repos": repos[:2]})
+
+
+def table_files(intel, repo: str, tables: list[str]) -> list[tuple[str, int]]:
+    """Where tables are defined (CREATE TABLE / __tablename__), for route -> database flows."""
+    out = []
+    for t in tables:
+        loc = (intel.arch.get(repo, {}).get("tables") or {}).get(t.lower())
+        if loc:
+            path, line = loc.rsplit(":", 1)
+            out.append((path, int(line)))
+    return out

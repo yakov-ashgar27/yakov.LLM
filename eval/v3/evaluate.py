@@ -74,6 +74,10 @@ def score(q: dict, meta: dict, all_projects: set[str]) -> dict:
         got = truth & files
         rank = next((i for i, f in enumerate(order, 1) if f in truth), None)
         top5 = order[:5]
+        if q.get("line"):  # the exact failing line (raise/throw) must be inside a source the model gets
+            r["line_hit"] = any(s["repo"] == q["repo"] and s["path"] == q["truth"][0] and (s.get("start") or 0) <= q["line"] <= (s.get("end") or 0)
+                                for s in meta.get("sources", []))
+        r["sub"] = q.get("sub")
         r.update(recall=len(got) / len(truth), hit=bool(got), all=got == truth, rank=rank,
                  precision5=(sum(f in truth for f in top5) / len(top5)) if top5 else 0.0, missing=sorted(truth - got)[:4])
     elif q["kind"] == "projects":
@@ -97,9 +101,12 @@ def summarize(rows: list[dict]) -> dict:
         if ranks:
             out["mrr"] = round(statistics.mean((1 / x["rank"]) if x["rank"] else 0 for x in ranks), 3)
             out["precision5"] = round(statistics.mean(x["precision5"] for x in ranks), 3)
-        alls = [x for x in sel if "all" in x and x["cat"] == "complex"]
+        alls = [x for x in sel if "all" in x and x["cat"] in ("complex", "flow")]
         if alls:
             out["all_files"] = round(statistics.mean(x["all"] for x in alls), 3)
+        lh = [x for x in sel if "line_hit" in x]
+        if lh:
+            out["line_hit"] = round(statistics.mean(x["line_hit"] for x in lh), 3)
         pr = [x for x in sel if "precision" in x]
         if pr:
             out["project_precision"] = round(statistics.mean(x["precision"] for x in pr), 3)
@@ -109,19 +116,21 @@ def summarize(rows: list[dict]) -> dict:
             "by_category": {c: agg([x for x in rows if x["cat"] == c]) for c in cats},
             "hebrew": agg([x for x in rows if x["lang"] == "he" and x["cat"] != "unanswerable"]),
             "english": agg([x for x in rows if x["lang"] == "en" and x["cat"] != "unanswerable"]),
-            "with_typos": agg([x for x in rows if x["typo"]])}
+            "with_typos": agg([x for x in rows if x["typo"]]),
+            "by_sub": {sb: agg([x for x in rows if x.get("sub") == sb]) for sb in sorted({x.get("sub") for x in rows if x.get("sub")})}}
 
 
 def main() -> None:
     base = sys.argv[1].rstrip("/")
     which = sys.argv[2] if len(sys.argv) > 2 else "all"
     tag = sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else "run"
-    names = ["dev", "validation", "hidden"] if which == "all" else [which]
+    qdir = Path(sys.argv[sys.argv.index("--dir") + 1]) if "--dir" in sys.argv else HERE
+    names = [n for n in ("dev", "validation", "hidden") if (qdir / f"{n}.json").exists()] if which == "all" else [which]
     repos = json.load(urllib.request.urlopen(base + "/api/repos"))["repos"]
     all_projects = {r["key"] for r in repos}
     report = {"tag": tag, "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "splits": {}}
     for name in names:
-        qs = json.loads((HERE / f"{name}.json").read_text(encoding="utf-8"))
+        qs = json.loads((qdir / f"{name}.json").read_text(encoding="utf-8"))
         rows = [score(q, meta_for(base, q["q"]), all_projects) for q in qs]
         report["splits"][name] = {"summary": summarize(rows), "rows": rows}
         s = report["splits"][name]["summary"]
@@ -132,7 +141,7 @@ def main() -> None:
             print(f"  {c:13} n={a['n']:3} hit {a['hit']:.0%} recall {a['recall']:.0%} {extra}")
         print(f"  hebrew hit {s['hebrew']['hit']:.0%} · english hit {s['english']['hit']:.0%}"
               + (f" · with typos hit {s['with_typos']['hit']:.0%}" if s["with_typos"] else ""))
-    out = HERE / f"results_{tag}.json"
+    out = qdir / f"results_{tag}.json"
     out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

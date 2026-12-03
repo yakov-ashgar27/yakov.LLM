@@ -1,0 +1,1167 @@
+{
+ "tag": "rca2",
+ "measured_at": "2026-12-03T19:36:51Z",
+ "splits": {
+  "dev": {
+   "summary": {
+    "overall": {
+     "n": 49,
+     "hit": 1,
+     "recall": 0.909,
+     "mrr": 0.148,
+     "precision5": 0.073,
+     "all_files": 1,
+     "line_hit": 0.9
+    },
+    "by_category": {
+     "architecture": {
+      "n": 12,
+      "hit": 1,
+      "recall": 0.914,
+      "mrr": 0.127,
+      "precision5": 0.083
+     },
+     "debugging": {
+      "n": 24,
+      "hit": 1,
+      "recall": 0.858,
+      "mrr": 0.154,
+      "precision5": 0.058,
+      "line_hit": 0.9
+     },
+     "flow": {
+      "n": 8,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.175,
+      "precision5": 0.125,
+      "all_files": 1
+     },
+     "impact": {
+      "n": 5,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.124,
+      "precision5": 0.04
+     }
+    },
+    "hebrew": {
+     "n": 27,
+     "hit": 1,
+     "recall": 0.921,
+     "mrr": 0.153,
+     "precision5": 0.067,
+     "all_files": 1,
+     "line_hit": 1
+    },
+    "english": {
+     "n": 22,
+     "hit": 1,
+     "recall": 0.895,
+     "mrr": 0.142,
+     "precision5": 0.082,
+     "all_files": 1,
+     "line_hit": 0.75
+    },
+    "with_typos": {
+     "n": 6,
+     "hit": 1,
+     "recall": 0.844,
+     "mrr": 0.17,
+     "precision5": 0.1,
+     "all_files": 1,
+     "line_hit": 1
+    },
+    "by_sub": {
+     "async": {
+      "n": 1,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.083,
+      "precision5": 0.0
+     },
+     "auth": {
+      "n": 1,
+      "hit": 1,
+      "recall": 0.8,
+      "mrr": 0.091,
+      "precision5": 0.0
+     },
+     "bootstrap": {
+      "n": 3,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.077,
+      "precision5": 0.0
+     },
+     "callers": {
+      "n": 5,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.124,
+      "precision5": 0.04
+     },
+     "config": {
+      "n": 2,
+      "hit": 1,
+      "recall": 0.833,
+      "mrr": 0.225,
+      "precision5": 0.3
+     },
+     "data": {
+      "n": 1,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.2,
+      "precision5": 0.2
+     },
+     "endpoint": {
+      "n": 3,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.189,
+      "precision5": 0.133
+     },
+     "endpoint_flow": {
+      "n": 1,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.2,
+      "precision5": 0.2,
+      "all_files": 1
+     },
+     "entry": {
+      "n": 1,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.2,
+      "precision5": 0.2
+     },
+     "env": {
+      "n": 3,
+      "hit": 1,
+      "recall": 0.611,
+      "mrr": 0.117,
+      "precision5": 0.067
+     },
+     "error_message": {
+      "n": 10,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.179,
+      "precision5": 0.06,
+      "line_hit": 0.9
+     },
+     "errors": {
+      "n": 1,
+      "hit": 1,
+      "recall": 0.5,
+      "mrr": 0.077,
+      "precision5": 0.0
+     },
+     "login": {
+      "n": 1,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.111,
+      "precision5": 0.0
+     },
+     "persist": {
+      "n": 2,
+      "hit": 1,
+      "recall": 0.625,
+      "mrr": 0.107,
+      "precision5": 0.0
+     },
+     "realtime": {
+      "n": 2,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.097,
+      "precision5": 0.0
+     },
+     "route_to_db": {
+      "n": 7,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.172,
+      "precision5": 0.114,
+      "all_files": 1
+     },
+     "startup": {
+      "n": 2,
+      "hit": 1,
+      "recall": 1.0,
+      "mrr": 0.183,
+      "precision5": 0.1
+     },
+     "timeout": {
+      "n": 3,
+      "hit": 1,
+      "recall": 0.5,
+      "mrr": 0.101,
+      "precision5": 0.0
+     }
+    }
+   },
+   "rows": [
+    {
+     "cat": "debugging",
+     "lang": "he",
+     "typo": false,
+     "q": "אני מקבל את השגיאה \"Prior parameters must be positive\" ב-PulsePort. למה זה קורה?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: proven origin, 5 hypotheses",
+      "scan: 13 open findings"
+     ],
+     "n_sources": 18,
+     "line_hit": true,
+     "sub": "error_message",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 6,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "he",
+     "typo": false,
+     "q": "אני מקבל את השגיאה \"id_token nonce mismatch (possible replay)\" ב-FeatureLedger. למה זה קורה?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: proven origin, 5 hypotheses",
+      "scan: 37 open findings",
+      "doc drift: 1"
+     ],
+     "n_sources": 19,
+     "line_hit": true,
+     "sub": "error_message",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 6,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "en",
+     "typo": false,
+     "q": "PulsePort keeps failing with something like \"p must be in (0, 1)...\" - what is the cause?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: most likely, 5 hypotheses",
+      "scan: 13 open findings"
+     ],
+     "n_sources": 20,
+     "line_hit": false,
+     "sub": "error_message",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 8,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "en",
+     "typo": false,
+     "q": "PulsePort keeps failing with something like \"Pick at least two funnel steps....\" - what is the cause?",
+     "level": "investigate",
+     "analyses": [
+      "impact map: 10 affected, 2 tests",
+      "relations: 4",
+      "root cause: most likely, 5 hypotheses"
+     ],
+     "n_sources": 22,
+     "line_hit": true,
+     "sub": "error_message",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 10,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "en",
+     "typo": false,
+     "q": "I get the error \"level rows must all have the same length\" in Bomberman. Why does it happen?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: proven origin, 4 hypotheses",
+      "scan: 7 open findings"
+     ],
+     "n_sources": 16,
+     "line_hit": true,
+     "sub": "error_message",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 6,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "he",
+     "typo": false,
+     "q": "אני מקבל את השגיאה \"level has no player start (P)\" ב-בומברמן. למה זה קורה?",
+     "level": "investigate",
+     "analyses": [
+      "impact map: 5 affected, 15 tests",
+      "relations: 7",
+      "root cause: most likely, 4 hypotheses",
+      "architecture: entry"
+     ],
+     "n_sources": 22,
+     "line_hit": true,
+     "sub": "error_message",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 5,
+     "precision5": 0.2,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "he",
+     "typo": false,
+     "q": "למה yakov.LLM מחזיר \"refusing to write an invalid intel\"?",
+     "level": "investigate",
+     "analyses": [
+      "impact map: 0 affected, 3 tests",
+      "flow path: 2 hops",
+      "relations: 1",
+      "root cause: most likely, 2 hypotheses"
+     ],
+     "n_sources": 22,
+     "line_hit": true,
+     "sub": "error_message",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 6,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "he",
+     "typo": true,
+     "q": "אני מקבל את השיגאה \"level has no exit (X)\" ב-בומברמן. למה זה קורה?",
+     "level": null,
+     "analyses": [],
+     "n_sources": 13,
+     "line_hit": true,
+     "sub": "error_message",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 6,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "en",
+     "typo": false,
+     "q": "I get the error \"level has more than one exit\" in Bomberman. Why does it happen?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: proven origin, 4 hypotheses",
+      "scan: 7 open findings"
+     ],
+     "n_sources": 15,
+     "line_hit": true,
+     "sub": "error_message",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 5,
+     "precision5": 0.2,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "he",
+     "typo": false,
+     "q": "אני מקבל את השגיאה \"Root element #root not found\" ב-WiFi-Doctor. למה זה קורה?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: proven origin, 5 hypotheses",
+      "scan: 9 open findings"
+     ],
+     "n_sources": 16,
+     "line_hit": true,
+     "sub": "error_message",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 3,
+     "precision5": 0.2,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "he",
+     "typo": false,
+     "q": "למה הבקשה POST /login ב-FitVision נכשלת עם 429?",
+     "level": "investigate",
+     "analyses": [
+      "impact map: 1 affected, 4 tests",
+      "route to tables: AuditLog, Users",
+      "relations: 5",
+      "root cause: insufficient evidence to name one cause, 5 hypotheses"
+     ],
+     "n_sources": 22,
+     "sub": "endpoint",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 6,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "en",
+     "typo": false,
+     "q": "Why does POST /start in WiFi-Doctor return 409?",
+     "level": "investigate",
+     "analyses": [
+      "impact map: 6 affected, 2 tests",
+      "relations: 4",
+      "root cause: most likely, 4 hypotheses"
+     ],
+     "n_sources": 21,
+     "sub": "endpoint",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 5,
+     "precision5": 0.2,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "en",
+     "typo": false,
+     "q": "Why does POST /chaos/{mode} in WiFi-Doctor return 422?",
+     "level": "investigate",
+     "analyses": [
+      "impact map: 6 affected, 1 tests",
+      "relations: 3",
+      "root cause: most likely, 2 hypotheses"
+     ],
+     "n_sources": 21,
+     "sub": "endpoint",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 5,
+     "precision5": 0.2,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "he",
+     "typo": true,
+     "q": "למה בומברמן עובד אצלי מקומית ונשל בפרודקשן?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: most likely, 1 hypotheses",
+      "scan: 7 open findings"
+     ],
+     "n_sources": 7,
+     "sub": "env",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 5,
+     "precision5": 0.2,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "en",
+     "typo": false,
+     "q": "Why would data not be saved in DocMind?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: insufficient evidence to name one cause, 3 hypotheses",
+      "scan: 14 open findings"
+     ],
+     "n_sources": 21,
+     "sub": "persist",
+     "recall": 0.25,
+     "hit": true,
+     "all": false,
+     "rank": 14,
+     "precision5": 0.0,
+     "missing": [
+      "docmind:backend/docmind/connectors/google.py",
+      "docmind:backend/docmind/services/memory.py",
+      "docmind:backend/docmind/services/shared_learning.py"
+     ]
+    },
+    {
+     "cat": "debugging",
+     "lang": "he",
+     "typo": false,
+     "q": "למה DocMind עובד אצלי מקומית ונכשל בפרודקשן?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: most likely, 4 hypotheses",
+      "scan: 14 open findings"
+     ],
+     "n_sources": 14,
+     "sub": "env",
+     "recall": 0.5,
+     "hit": true,
+     "all": false,
+     "rank": 12,
+     "precision5": 0.0,
+     "missing": [
+      "docmind:backend/run.py"
+     ]
+    },
+    {
+     "cat": "debugging",
+     "lang": "he",
+     "typo": true,
+     "q": "למה בקשה ב-PulsePort נקתעת או מגיעה ל-timeout?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: most likely, 3 hypotheses",
+      "scan: 13 open findings"
+     ],
+     "n_sources": 19,
+     "sub": "timeout",
+     "recall": 0.4,
+     "hit": true,
+     "all": false,
+     "rank": 7,
+     "precision5": 0.0,
+     "missing": [
+      "pulseport-analytics:backend/Dockerfile",
+      "pulseport-analytics:backend/scripts/export_static.py",
+      "pulseport-analytics:frontend/Dockerfile"
+     ]
+    },
+    {
+     "cat": "debugging",
+     "lang": "en",
+     "typo": false,
+     "q": "Why can't a user log in to FitVision even with the right password?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: insufficient evidence to name one cause, 3 hypotheses",
+      "scan: 13 open findings"
+     ],
+     "n_sources": 20,
+     "sub": "login",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 9,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "en",
+     "typo": false,
+     "q": "Why does FitVision work locally but fail in production?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: most likely, 2 hypotheses",
+      "scan: 13 open findings"
+     ],
+     "n_sources": 17,
+     "sub": "env",
+     "recall": 0.3333333333333333,
+     "hit": true,
+     "all": false,
+     "rank": 15,
+     "precision5": 0.0,
+     "missing": [
+      "fitvision-ai:server/app/main.py",
+      "fitvision-ai:server/app/seed.py"
+     ]
+    },
+    {
+     "cat": "debugging",
+     "lang": "en",
+     "typo": false,
+     "q": "Why would the FitVision server crash on startup?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: insufficient evidence to name one cause, 5 hypotheses",
+      "scan: 13 open findings"
+     ],
+     "n_sources": 18,
+     "sub": "startup",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 6,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "en",
+     "typo": false,
+     "q": "Why would the GuardStream server crash on startup?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: insufficient evidence to name one cause, 4 hypotheses",
+      "scan: 1 open findings"
+     ],
+     "n_sources": 18,
+     "sub": "startup",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 5,
+     "precision5": 0.2,
+     "missing": []
+    },
+    {
+     "cat": "debugging",
+     "lang": "he",
+     "typo": false,
+     "q": "למה בקשה ב-GuardStream נתקעת או מגיעה ל-timeout?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: insufficient evidence to name one cause, 3 hypotheses",
+      "scan: 1 open findings"
+     ],
+     "n_sources": 20,
+     "sub": "timeout",
+     "recall": 0.5,
+     "hit": true,
+     "all": false,
+     "rank": 17,
+     "precision5": 0.0,
+     "missing": [
+      "guardstream:backend/Dockerfile"
+     ]
+    },
+    {
+     "cat": "debugging",
+     "lang": "en",
+     "typo": false,
+     "q": "Why would a request in WiFi-Doctor hang or time out?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: insufficient evidence to name one cause, 3 hypotheses",
+      "scan: 9 open findings"
+     ],
+     "n_sources": 19,
+     "sub": "timeout",
+     "recall": 0.6,
+     "hit": true,
+     "all": false,
+     "rank": 10,
+     "precision5": 0.0,
+     "missing": [
+      "wifi-doctor:backend/Dockerfile",
+      "wifi-doctor:frontend/Dockerfile"
+     ]
+    },
+    {
+     "cat": "debugging",
+     "lang": "en",
+     "typo": false,
+     "q": "Why would data not be saved in yakov.LLM?",
+     "level": "investigate",
+     "analyses": [
+      "root cause: insufficient evidence to name one cause, 3 hypotheses",
+      "scan: 43 open findings"
+     ],
+     "n_sources": 20,
+     "sub": "persist",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 7,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "architecture",
+     "lang": "he",
+     "typo": false,
+     "q": "איך עובד מנגנון האימות מקצה לקצה ב-DocMind?",
+     "level": "expanded",
+     "analyses": [
+      "architecture: auth"
+     ],
+     "n_sources": 16,
+     "sub": "auth",
+     "recall": 0.8,
+     "hit": true,
+     "all": false,
+     "rank": 11,
+     "precision5": 0.0,
+     "missing": [
+      "docmind:backend/docmind/security/vault.py"
+     ]
+    },
+    {
+     "cat": "architecture",
+     "lang": "en",
+     "typo": false,
+     "q": "Where does DocMind read its configuration from?",
+     "level": "expanded",
+     "analyses": [
+      "architecture: config"
+     ],
+     "n_sources": 12,
+     "sub": "config",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 4,
+     "precision5": 0.4,
+     "missing": []
+    },
+    {
+     "cat": "architecture",
+     "lang": "he",
+     "typo": false,
+     "q": "איך אפליקציית הווב של FitVision עולה בדפדפן?",
+     "level": "expanded",
+     "analyses": [
+      "architecture: bootstrap"
+     ],
+     "n_sources": 13,
+     "sub": "bootstrap",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 12,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "architecture",
+     "lang": "en",
+     "typo": false,
+     "q": "How does FitVision manage its database connection?",
+     "level": "expanded",
+     "analyses": [
+      "architecture: data_access"
+     ],
+     "n_sources": 15,
+     "sub": "data",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 5,
+     "precision5": 0.2,
+     "missing": []
+    },
+    {
+     "cat": "architecture",
+     "lang": "en",
+     "typo": false,
+     "q": "How are errors handled globally in FitVision?",
+     "level": "expanded",
+     "analyses": [
+      "architecture: error_handling"
+     ],
+     "n_sources": 15,
+     "sub": "errors",
+     "recall": 0.5,
+     "hit": true,
+     "all": false,
+     "rank": 13,
+     "precision5": 0.0,
+     "missing": [
+      "fitvision-ai:client/src/components/ErrorBoundary.tsx"
+     ]
+    },
+    {
+     "cat": "architecture",
+     "lang": "he",
+     "typo": true,
+     "q": "מיפה FitVision קורא את ההגדרות שלו?",
+     "level": "expanded",
+     "analyses": [
+      "architecture: config"
+     ],
+     "n_sources": 14,
+     "sub": "config",
+     "recall": 0.6666666666666666,
+     "hit": true,
+     "all": false,
+     "rank": 5,
+     "precision5": 0.2,
+     "missing": [
+      "fitvision-ai:server/app/main.py"
+     ]
+    },
+    {
+     "cat": "architecture",
+     "lang": "he",
+     "typo": false,
+     "q": "איפה מתחיל השרת של GuardStream ואיך הוא מורכב?",
+     "level": "expanded",
+     "analyses": [
+      "architecture: entry"
+     ],
+     "n_sources": 11,
+     "sub": "entry",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 5,
+     "precision5": 0.2,
+     "missing": []
+    },
+    {
+     "cat": "architecture",
+     "lang": "he",
+     "typo": false,
+     "q": "איך אפליקציית הווב של GuardStream עולה בדפדפן?",
+     "level": "expanded",
+     "analyses": [
+      "architecture: bootstrap"
+     ],
+     "n_sources": 14,
+     "sub": "bootstrap",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 13,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "architecture",
+     "lang": "he",
+     "typo": true,
+     "q": "איך GuardStream דוחף עכונים בזמן אמת?",
+     "level": "expanded",
+     "analyses": [
+      "architecture: realtime"
+     ],
+     "n_sources": 16,
+     "sub": "realtime",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 9,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "architecture",
+     "lang": "he",
+     "typo": false,
+     "q": "מה רץ ברקע ב-המפה משקרת ואיך?",
+     "level": "expanded",
+     "analyses": [
+      "architecture: async"
+     ],
+     "n_sources": 13,
+     "sub": "async",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 12,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "architecture",
+     "lang": "en",
+     "typo": false,
+     "q": "How does the WiFi-Doctor web app boot in the browser?",
+     "level": "expanded",
+     "analyses": [
+      "architecture: bootstrap"
+     ],
+     "n_sources": 15,
+     "sub": "bootstrap",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 14,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "architecture",
+     "lang": "he",
+     "typo": false,
+     "q": "איך yakov.LLM דוחף עדכונים בזמן אמת?",
+     "level": "expanded",
+     "analyses": [
+      "architecture: realtime"
+     ],
+     "n_sources": 13,
+     "sub": "realtime",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 12,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "flow",
+     "lang": "he",
+     "typo": true,
+     "q": "איך עורבים הנתונים ב-/me/2fa/disable ב-DocMind, מהמסך לשרת וחזרה?",
+     "level": "expanded",
+     "analyses": [
+      "route to tables: users",
+      "relations: 2"
+     ],
+     "n_sources": 14,
+     "sub": "endpoint_flow",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 5,
+     "precision5": 0.2,
+     "missing": []
+    },
+    {
+     "cat": "flow",
+     "lang": "en",
+     "typo": false,
+     "q": "How does GET /api/transactions/review-queue in GuardStream read or write the database?",
+     "level": "expanded",
+     "analyses": [
+      "route to tables: transactions",
+      "relations: 1"
+     ],
+     "n_sources": 15,
+     "sub": "route_to_db",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 5,
+     "precision5": 0.2,
+     "missing": []
+    },
+    {
+     "cat": "flow",
+     "lang": "he",
+     "typo": false,
+     "q": "איך הבקשה GET /me/audit ב-DocMind מגיעה עד מסד הנתונים?",
+     "level": "expanded",
+     "analyses": [
+      "route to tables: audit_log",
+      "relations: 3"
+     ],
+     "n_sources": 16,
+     "sub": "route_to_db",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 8,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "flow",
+     "lang": "he",
+     "typo": false,
+     "q": "איך הבקשה GET /trends ב-FitVision מגיעה עד מסד הנתונים?",
+     "level": "expanded",
+     "analyses": [
+      "route to tables: Users, AuditLog",
+      "relations: 2"
+     ],
+     "n_sources": 16,
+     "sub": "route_to_db",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 9,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "flow",
+     "lang": "he",
+     "typo": false,
+     "q": "איך הבקשה GET /trainees/{trainee_id}/trends ב-FitVision מגיעה עד מסד הנתונים?",
+     "level": "expanded",
+     "analyses": [
+      "route to tables: TrainerTraineeAssignments, Users, AuditLog",
+      "relations: 3"
+     ],
+     "n_sources": 16,
+     "sub": "route_to_db",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 5,
+     "precision5": 0.2,
+     "missing": []
+    },
+    {
+     "cat": "flow",
+     "lang": "en",
+     "typo": false,
+     "q": "Trace POST /consent in FitVision from the route to the table it touches.",
+     "level": "expanded",
+     "analyses": [
+      "route to tables: Users, AuditLog",
+      "relations: 7"
+     ],
+     "n_sources": 18,
+     "sub": "route_to_db",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 6,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "flow",
+     "lang": "he",
+     "typo": false,
+     "q": "איך הבקשה POST /webhooks/statsig ב-FeatureLedger מגיעה עד מסד הנתונים?",
+     "level": "expanded",
+     "analyses": [
+      "route to tables: features, flag_evaluations, SET",
+      "relations: 1"
+     ],
+     "n_sources": 16,
+     "sub": "route_to_db",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 5,
+     "precision5": 0.2,
+     "missing": []
+    },
+    {
+     "cat": "flow",
+     "lang": "en",
+     "typo": false,
+     "q": "Trace GET /integrations/{integration_id}/dead-letters in FeatureLedger from the route to the table it touches.",
+     "level": "expanded",
+     "analyses": [
+      "route to tables: ingest_inbox, integrations",
+      "relations: 3",
+      "architecture: integrations"
+     ],
+     "n_sources": 17,
+     "sub": "route_to_db",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 5,
+     "precision5": 0.2,
+     "missing": []
+    },
+    {
+     "cat": "impact",
+     "lang": "en",
+     "typo": false,
+     "q": "What depends on MarginBleedBadge?",
+     "level": "investigate",
+     "analyses": [
+      "impact map: 4 affected, 0 tests"
+     ],
+     "n_sources": 26,
+     "sub": "callers",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 16,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "impact",
+     "lang": "he",
+     "typo": false,
+     "q": "מה יושפע אם אשנה את scrub_pr ב-FeatureLedger?",
+     "level": "investigate",
+     "analyses": [
+      "impact map: 42 affected, 15 tests"
+     ],
+     "n_sources": 20,
+     "sub": "callers",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 7,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "impact",
+     "lang": "he",
+     "typo": false,
+     "q": "מה יושפע אם אשנה את impact_dossier ב-FeatureLedger?",
+     "level": "investigate",
+     "analyses": [
+      "impact map: 23 affected, 15 tests"
+     ],
+     "n_sources": 20,
+     "sub": "callers",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 6,
+     "precision5": 0.0,
+     "missing": []
+    },
+    {
+     "cat": "impact",
+     "lang": "he",
+     "typo": false,
+     "q": "מה יושפע אם אשנה את findLieAt ב-המפה משקרת?",
+     "level": "investigate",
+     "analyses": [
+      "impact map: 5 affected, 0 tests"
+     ],
+     "n_sources": 18,
+     "sub": "callers",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 5,
+     "precision5": 0.2,
+     "missing": []
+    },
+    {
+     "cat": "impact",
+     "lang": "en",
+     "typo": false,
+     "q": "What depends on enabled?",
+     "level": "investigate",
+     "analyses": [
+      "impact map: 4 affected, 11 tests"
+     ],
+     "n_sources": 29,
+     "sub": "callers",
+     "recall": 1.0,
+     "hit": true,
+     "all": true,
+     "rank": 21,
+     "precision5": 0.0,
+     "missing": []
+    }
+   ]
+  }
+ }
+}

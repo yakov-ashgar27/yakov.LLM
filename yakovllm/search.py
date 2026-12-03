@@ -249,6 +249,28 @@ class Index:
         pinned = [Hit(self.by_id[i], 0.0, []) for i in dict.fromkeys(wanted) if i in self.by_id and i not in have]
         return pinned + hits
 
+    def chunks_of(self, repo: str, path: str) -> list[int]:
+        """Indices of the chunks of one file (built once, lazily)."""
+        if not hasattr(self, "_by_path"):
+            bp: dict[tuple, list[int]] = defaultdict(list)
+            for i, c in enumerate(self.chunks):
+                bp[(c["repo"], c["path"])].append(i)
+            self._by_path = bp
+        return self._by_path.get((repo, path), [])
+
+    def chunk_at(self, repo: str, path: str, line: int) -> "Hit | None":
+        """The code chunk that contains a given line: evidence for an exact place, not a guess."""
+        best = None
+        for i in self.chunks_of(repo, path):
+            c = self.chunks[i]
+            if c.get("kind") in ("code", "doc", "config", "page") and (c.get("start") or 0) <= line <= (c.get("end") or 0):
+                if best is None or (c["end"] - c["start"]) < (self.chunks[best]["end"] - self.chunks[best]["start"]):
+                    best = i
+        if best is None:  # no code chunk (e.g. the file is ignored for answers): its symbol or file card
+            cands = [i for i in self.chunks_of(repo, path) if (self.chunks[i].get("start") or 0) <= line <= (self.chunks[i].get("end") or 10**9)]
+            best = cands[0] if cands else None
+        return Hit(self.chunks[best], 1.0, []) if best is not None else None
+
     def project_keys(self) -> list[str]:
         """Real projects, newest first: not the profile README, not one-file repos."""
         owner = (self.kb.get("owner") or "").lower()
