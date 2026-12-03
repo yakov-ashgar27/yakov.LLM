@@ -23,6 +23,10 @@ Beyond answering from the code, yakov.LLM now models it. Every number below is m
 - **Control center** ([`web/dashboard.html`](web/dashboard.html)): projects, findings, the knowledge graph, an impact explorer and live quality metrics, all from real data.
 - **Self-healing**: the knowledge base and the analysis store are written atomically with a backup; a corrupt file falls back to the last good one. CI fails on a measured regression ([`eval/regression_guard.py`](eval/regression_guard.py)).
 
+## Independent validation
+
+Audited like an external review, with ground truth the system never produced ([full report](docs/YAKOV_LLM_3_VALIDATION_REPORT.md)): 258 new questions with a hidden set never used for tuning (evidence hit **77% → 90%**, recall **67% → 81%** after the fixes), 40 live answers checked against their sources (100% valid citations, 93.5% supported, 0 leaks, 1 minor invention in 37), every proactive finding re-checked by hand and script (precision **67% → 95%** after fixing 9 scanner bugs), and a 62-minute isolated endurance run with ~2,300 injected model failures (13,176 requests, 0 uncontrolled failures, peak 235 MB). Open weaknesses are listed in the report, starting with debugging questions.
+
 ## Stability under load
 
 The whole server now idles at **~78 MB** (it was ~200 MB) and peaked at **107 MB with 40 concurrent users for 3 minutes** (1,010 requests, zero failures, no leak), far below Render's 512 MB. A memory guard ([`guard.py`](yakovllm/guard.py)) watches memory continuously and, well before the limit, defers heavy investigations (282 MB), switches to basic answers (348 MB), then queues new chats with a clean 503 the app retries by itself (410 MB). Connections, streaming answers and heavy analyses are bounded, and closed tabs stop their model stream. Details and measurements: [docs/STABILITY.md](docs/STABILITY.md).
