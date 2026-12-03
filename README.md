@@ -10,6 +10,19 @@ An AI assistant that knows every project in my GitHub account. Ask about the cod
 
 📐 **System design:** [DFD (levels 0–1) and data model](docs/DIAGRAMS.md), drawn from the code.
 
+## 3.0: engineering intelligence
+
+Beyond answering from the code, yakov.LLM now models it. Every number below is measured (`eval/benchmark.py`), not estimated.
+
+- **Knowledge graph** ([`graph.py`](yakovllm/graph.py)): ~5,500 components and ~16,000 typed relations (calls, imports, renders, handled_by, invokes, reads_from / writes_to, configured_by, tested_by, documents), each with the file and line that prove it and a confidence. Python by AST, JS/TS by imports resolved to real files, frontend `fetch` calls linked to the backend routes they hit. Checked against plain text search: **precision 100%, recall 88%** on 120 sampled functions.
+- **Impact analysis**: "what breaks if I change X?" returns a ranked map (relation, distance, evidence, risk, *proven* vs *possible*) and the tests to run. The real callers that reach the model's evidence went from **77% to 96%** (24 questions generated from the code, ground truth by text search).
+- **Proactive scan** ([`scan.py`](yakovllm/scan.py)): deterministic checks for security, reliability, testing, quality, architecture and docs drift. Stable ids, and every finding is tracked as new, changed or fixed across scans. Findings are leads to check; nothing changes code by itself.
+- **Reasoning orchestrator** ([`reasoning.py`](yakovllm/reasoning.py)): decides per question between a simple answer, a wider search and a multi-step investigation, then adds the right analysis (impact map, flow path, competing hypotheses for "why does it fail?", scan findings, a criteria table across projects). No extra model calls. Cross-project questions now see **56% → 100%** of the projects.
+- **Readiness by explicit criteria**: 10 fixed checks (tests, endpoint coverage, CI, Docker, docs, findings, complexity…), never an invented score.
+- **Memory 2.0**: notes typed as preference / decision / task / plan / correction / claim, deduplicated, newest-wins, linked to the code they mention, and "continue where we left off" resumes the last conversation. Still all unverified.
+- **Control center** ([`web/dashboard.html`](web/dashboard.html)): projects, findings, the knowledge graph, an impact explorer and live quality metrics, all from real data.
+- **Self-healing**: the knowledge base and the analysis store are written atomically with a backup; a corrupt file falls back to the last good one. CI fails on a measured regression ([`eval/regression_guard.py`](eval/regression_guard.py)).
+
 ## Where to look in the code
 
 - [`yakovllm/search.py`](yakovllm/search.py): BM25 written from scratch, with field weighting, repo focus and per-file diversity.
@@ -147,7 +160,11 @@ yakovllm/
   tokenizer.py    Hebrew + code tokenizer, glossary, repo aliases
   chunker.py      files -> chunks with line numbers
   facts.py        code facts: symbol, file and project cards
-  memory.py       visitors, their questions and unverified notes
+  memory.py       visitors, their questions and unverified notes (typed, deduplicated)
+  graph.py        knowledge graph: typed relations with evidence, impact analysis, paths
+  scan.py         proactive findings, lifecycle (new/changed/fixed), readiness criteria
+  intel.py        the analysis store (data/intel.json): incremental, atomic, backed up
+  reasoning.py    question understanding, routing, hypotheses, analysis sources
   dialog.py       reply language, "2" means option 2
   extract.py      text from Word, PowerPoint, Excel and PDF
   ingest.py       clone/read repos -> data/kb.json
@@ -155,8 +172,8 @@ yakovllm/
   search.py       BM25 index
   llm.py          streaming clients (Claude, Groq, Gemini, OpenAI-compatible), prompts, offline mode
   server.py       HTTP server: UI, /api/chat (SSE), /api/search, /api/sync, webhook
-web/              chat UI (vanilla JS): app.js, engine.js, files.js, markdown.js, style.css, admin.html
-eval/             questions.json, run_eval.py
+web/              chat UI (vanilla JS): app.js, engine.js, files.js, markdown.js, style.css, admin.html, dashboard.html
+eval/             question sets, run_eval.py, benchmark.py, regression_guard.py
 tests/            pytest suite
 scripts/          build_demo.py (single-file demo), build_offline_kb.py
 .github/workflows ci.yml, refresh.yml (sync + GitHub Pages)
@@ -174,6 +191,11 @@ scripts/          build_demo.py (single-file demo), build_offline_kb.py
 | POST | `/api/feedback` | `{visitor, chat, vote: up/down, question, answer}` |
 | POST | `/api/memory/me`, `/api/memory/forget` | What it remembers about this visitor, and deleting it |
 | GET | `/api/memory` | Visitors, questions and unverified notes (`Authorization: Bearer <ADMIN_TOKEN>`) |
+| GET | `/api/intel` | Graph stats, findings summary, per-project metrics and readiness, recent changes |
+| GET | `/api/findings?repo=&severity=&category=&status=` | Scan findings with evidence, why, impact, fix, confidence, lifecycle |
+| GET | `/api/impact?q=…&repo=&depth=` | Impact map for a function, class, file or route |
+| GET | `/api/graph?q=…` | Direct relations of a component, both directions |
+| GET | `/api/benchmark` | The last benchmark results |
 | POST | `/api/sync` | Check GitHub now (with `SYNC_TOKEN` set, needs `Authorization: Bearer <token>`) |
 | POST | `/api/webhook/github` | GitHub webhook (HMAC-SHA256 verified) |
 
