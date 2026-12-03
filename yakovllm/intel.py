@@ -97,8 +97,11 @@ def update(path: str | Path, analysed: dict[str, dict], removed: list[str], keep
         data["version"] = VERSION
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        if not _valid(json.loads(tmp.read_text(encoding="utf-8"))):
+        if not _valid(data):
+            raise ValueError("refusing to write an invalid intel store")
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+        if tmp.stat().st_size < 50:
             tmp.unlink(missing_ok=True)
             raise ValueError("refusing to write an invalid intel store")
         if path.exists():

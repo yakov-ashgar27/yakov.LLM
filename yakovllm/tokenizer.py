@@ -119,6 +119,27 @@ GLOSSARY = {
     "hashed": ["argon2", "hash"], "hashing": ["argon2", "hash"], "shortest": ["bfs"],
 }
 
+# Engineering concepts: the words people ask with vs the words the code is written in. General (any
+# project), English and the English targets of Hebrew words (glossary values are expanded once more).
+CONCEPTS = {
+    "deploy": ["dockerfile", "docker", "compose", "render", "workflow"], "deployed": ["dockerfile", "docker", "compose", "render"],
+    "deployment": ["dockerfile", "docker", "compose", "render"], "hosted": ["render", "docker", "pages"], "hosting": ["render", "docker"],
+    "entry": ["main", "app", "uvicorn", "server"], "entrypoint": ["main", "app", "uvicorn"],
+    "bootstrap": ["main", "createroot", "index"], "bootstrapped": ["main", "createroot", "index"], "startup": ["main", "lifespan", "startup"],
+    "configuration": ["config", "settings", "environ", "getenv", "basesettings"], "configured": ["config", "settings", "environ"],
+    "settings": ["config", "environ", "getenv", "basesettings"], "env": ["environ", "getenv", "config"],
+    "authenticate": ["auth", "login", "password", "token", "session"], "authentication": ["auth", "login", "token", "session"],
+    "passwords": ["password", "hash", "argon2", "bcrypt"], "secrets": ["secret", "key", "environ", "getenv"],
+    "permissions": ["role", "permission", "admin", "require"], "roles": ["role", "admin", "require", "permission"],
+    "xss": ["innerhtml", "escape", "esc", "sanitize"], "sanitize": ["escape", "esc", "sanitize"],
+    "validate": ["validator", "schema", "basemodel", "field"], "validation": ["validator", "schema", "basemodel", "field"],
+    "invalid": ["validation", "error", "400", "422"], "unavailable": ["retry", "timeout", "connection", "except"],
+    "outage": ["retry", "timeout", "fallback"], "upload": ["upload", "uploadfile", "size", "limit"], "uploaded": ["upload", "size", "limit"],
+    "traversal": ["resolve", "path", "parents", "relative"], "throttling": ["limiter", "limit", "rate"],
+}
+for _k, _v in CONCEPTS.items():
+    GLOSSARY[_k] = list(dict.fromkeys(GLOSSARY.get(_k, []) + _v))
+
 # general vocabulary first; the project-specific words above win where both have an entry
 from .hebrew_terms import entries as _general_terms  # noqa: E402
 
@@ -207,6 +228,9 @@ def expand_query(query: str) -> list[str]:
     for t in tokens:
         if t in GLOSSARY:
             extra.extend(GLOSSARY[t])
+    # a Hebrew word's English target may itself be a concept ("פריסה" -> "deploy" -> dockerfile...)
+    for e in [e for e in extra if e in CONCEPTS]:
+        extra.extend(CONCEPTS[e])
     return tokens + [e for e in extra if e not in tokens]
 
 

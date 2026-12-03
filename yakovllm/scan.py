@@ -83,9 +83,43 @@ SEC_RULES = [
     ("default-secret", (".py", ".js", ".ts"), r"""(SECRET|JWT|TOKEN|PASSWORD)[A-Z_]*\s*[=:]\s*(?:os\.(?:environ\.get|getenv)\([^,]+,\s*)?["'](change[-_ ]?me|secret|dev[-_]?secret|password|123456|supersecret)[^"']*["']""",
      "high", "Default secret in code", "A known default secret is used when the env var is missing.",
      "Anyone can forge tokens if the default reaches production.", "Fail at startup when the secret isn't set.", 0.65),
-    ("requests-no-timeout", (".py",), r"\brequests\.(get|post|put|patch|delete)\((?![^)]*timeout)[^)]*\)", "low",
+    ("requests-no-timeout", (".py",), r"\brequests\.(get|post|put|patch|delete)\(", "low",
      "HTTP request without a timeout", "requests waits forever by default.", "A slow server can hang this worker.", "Pass timeout=...", 0.7),
 ]
+
+
+def _in_string(text: str, pos: int) -> bool:
+    """True when pos sits inside a quoted string on its line (a rule definition, a message)."""
+    line_start = text.rfind("\n", 0, pos) + 1
+    before = text[line_start:pos]
+    return before.count('"') % 2 == 1 or before.count("'") % 2 == 1 or before.count("`") % 2 == 1
+
+
+def _statement(text: str, pos: int, max_lines: int = 14) -> str:
+    """The statement that starts at pos: up to the closing parenthesis / semicolon, a few lines at most."""
+    end = pos
+    depth = 0
+    for i in range(pos, min(len(text), pos + 2500)):
+        ch = text[i]
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+            if depth < 0:
+                end = i
+                break
+        elif ch == ";" and depth <= 0:
+            end = i
+            break
+        end = i
+    chunk = text[pos:end + 1]
+    return "\n".join(chunk.split("\n")[:max_lines])
+
+
+def _around(text: str, pos: int, n: int = 3) -> str:
+    lines = text.split("\n")
+    i = text.count("\n", 0, pos)
+    return "\n".join(lines[max(0, i - n):i + n + 1])
 
 
 def security(sc: Scan) -> None:
@@ -101,8 +135,15 @@ def security(sc: Scan) -> None:
                 ln = _snip(text, line)
                 if ln.startswith(("#", "//", "*")):
                     continue
-                if rule == "inner-html" and re.search(r"\besc(ape)?\w*\(|sanitiz|DOMPurify", ln):
+                if _in_string(text, m.start()) or "re.compile(" in ln:
+                    continue   # a pattern or a message that mentions the code, not the code itself
+                stmt = _statement(text, m.start())
+                if rule == "inner-html" and re.search(r"\besc(ape)?\w*\(|sanitiz|DOMPurify", stmt + _around(text, m.start(), 10)):
                     continue
+                if rule == "requests-no-timeout" and "timeout" in stmt:
+                    continue
+                if rule == "weak-hash" and not re.search(r"\b(?:passw\w*|token|secret|signature|hmac|auth\w*|credential\w*|session)\b", _around(text, m.start()), re.I):
+                    continue   # md5/sha1 for ids, cache keys or dedup is fine
                 if rule in ("sql-fstring", "sql-concat-js") and (re.search(r"\$\d|\?|:\w+|%s", ln) or re.search(r"[\"']\s*,\s*[\w*(]", ln)):
                     # values are bound parameters; only identifiers (table/column) are interpolated
                     sc.add(rule + "-ident", "security", "low", rel, line, f"{rule}:{ln[:60]}",
@@ -141,7 +182,9 @@ def python_quality(sc: Scan) -> dict:
                 swallow = len(n.body) == 1 and isinstance(n.body[0], (ast.Pass, ast.Continue)) or \
                     (len(n.body) == 1 and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant))
                 broad = n.type is None or (isinstance(n.type, ast.Name) and n.type.id in ("Exception", "BaseException"))
-                if swallow and broad:
+                line_txt = text.split("\n")[n.lineno - 1]
+                documented = "#" in line_txt or (n.body and "#" in text.split("\n")[n.body[0].lineno - 1])
+                if swallow and broad and not documented:
                     sc.add("swallowed-error", "reliability", "medium" if n.type is None else "low", rel, n.lineno,
                            f"{_snip(text, n.lineno)}:{n.lineno // 50}", "Error silently ignored",
                            "A broad except does nothing with the error.",
@@ -167,6 +210,14 @@ def python_quality(sc: Scan) -> dict:
     return stats
 
 
+def _strip_js(code: str) -> str:
+    """Remove comments, strings, template text and regex literals: their ? and | are not branches."""
+    code = re.sub(r"/\*[\s\S]*?\*/|//[^\n]*", " ", code)
+    code = re.sub(r"`(?:\\.|[^`\\])*`|'(?:\\.|[^'\\\n])*'|\"(?:\\.|[^\"\\\n])*\"", '""', code)
+    code = re.sub(r"([=(,:!&|?;{}\[>]|\breturn)\s*/(?![/*])(?:\\.|\[[^\]\n]*\]|[^/\n])+/[gimsuy]*", r"\1 RX", code)
+    return code
+
+
 def js_quality(sc: Scan) -> dict:
     stats = {"functions": 0, "complexity": []}
     for rel, text in sc.files.items():
@@ -186,10 +237,12 @@ def js_quality(sc: Scan) -> dict:
             if s["kind"] not in ("function", "component", "hook", "method"):
                 continue
             stats["functions"] += 1
-            body = "\n".join(lines[s["start"] - 1:s["end"]])
-            cx = 1 + len(re.findall(r"\b(if|for|while|case|catch)\b|\?\?|&&|\|\||\?(?!\.)", body))
+            first = lines[s["start"] - 1].rstrip()
+            end = s["start"] if first.endswith(";") and first.count("{") <= first.count("}") else s["end"]  # one-liner
+            body = _strip_js("\n".join(lines[s["start"] - 1:end]))
+            cx = 1 + len(re.findall(r"\b(if|for|while|case|catch)\b|\?\?|&&|\|\||\?(?![.:])", body))
             stats["complexity"].append(cx)
-            length = s["end"] - s["start"] + 1
+            length = end - s["start"] + 1
             if cx >= 30 and length >= 40:
                 sc.add("complex-function", "quality", "medium", rel, s["start"], s["name"],
                        f"Very complex {s['kind']} {s['name']} (~{cx} branches)",
@@ -216,7 +269,8 @@ def graph_checks(sc: Scan, g: dict) -> dict:
     # files and their size
     for i, n in enumerate(nodes):
         t = n["t"]
-        if t == "file" and n["e"] >= 900 and not n["p"].endswith((".json", ".md", ".sql")):
+        if t == "file" and n["e"] >= 900 and not n["p"].endswith((".json", ".md", ".sql")) \
+                and not re.search(r"GENERATED|auto-generated|do not edit", sc.files.get(n["p"], "")[:400], re.I):
             sc.add("large-file", "architecture", "low", n["p"], 1, n["p"], f"Large file {n['p']} ({n['e']} lines)",
                    "Many responsibilities usually end up in one big file.", "Merge conflicts, slow reviews, tangled changes.",
                    "Split it by responsibility into modules.", 0.8)
@@ -238,7 +292,7 @@ def graph_checks(sc: Scan, g: dict) -> dict:
             callers = [e for e in inc[i] if T[e[2]] in ("calls", "renders", "handled_by", "extends")]
             name = n["n"].split(".")[-1]
             fan_in = len({e[0] for e in callers})
-            if fan_in >= 6 and not any(T[e[2]] == "tested_by" for e in out[i]):
+            if fan_in >= 6 and t in ("function", "method", "hook") and not any(T[e[2]] == "tested_by" for e in out[i]):
                 hubs.append((fan_in, n))
             if not callers and t in ("function",) and not name.startswith(("_", "test", "main")) \
                     and n["p"].endswith(".py") and "__init__" not in n["p"] and "/migrations/" not in n["p"] \
@@ -294,7 +348,17 @@ def graph_checks(sc: Scan, g: dict) -> dict:
                 elif nb not in path:
                     stack.append((nb, path + [nb]))
     # documentation that names files that don't exist
+    all_paths = set(sc.files) | set(getattr(sc, "all_paths", []))
     for rel, line, ref in g.get("missing_doc_refs", [])[:15]:
+        r = ref.lstrip("/")
+        if any(p == r or p.endswith("/" + r) for p in all_paths):
+            continue
+        doc = sc.files.get(rel, "")
+        ctx = "\n".join(doc.split("\n")[max(0, line - 3):line + 2]).lower()
+        if re.search(r"creat|generat|writes?|saved?|you (?:can )?add|copy|rename|output|runtime|will be|local|download|credential|"
+                     r"service.account|key file|נוצר|יווצר|העתק|שמור|הורד", ctx) \
+                or r.endswith((".db", ".env", ".log", ".sqlite")) or r.startswith("data/"):
+            continue   # a file made at runtime or by the user, not a broken reference
         sc.add("doc-drift", "docs", "low", rel, line, ref, f"Docs mention {ref}, which isn't in the code",
                "A path in the documentation doesn't match any file in the repository.",
                "The docs may describe an older or planned structure.", "Update the docs or restore the file.", 0.6)
@@ -339,6 +403,7 @@ def project_checks(sc: Scan, meta: dict, stats: dict) -> None:
 
 def scan_repo(repo: str, files: dict[str, str], g: dict, meta: dict) -> tuple[list[dict], dict]:
     sc = Scan(repo, files)
+    sc.all_paths = list(meta.get("_all_paths", []))
     security(sc)
     py = python_quality(sc)
     js = js_quality(sc)

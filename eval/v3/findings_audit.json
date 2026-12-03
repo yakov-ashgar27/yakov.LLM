@@ -1,0 +1,1716 @@
+{
+ "total": 147,
+ "verdicts": {
+  "FIXED": 6,
+  "TP": 127,
+  "FP": 7,
+  "NEEDS": 7
+ },
+ "precision_decided": 0.948,
+ "by_category": {
+  "quality": {
+   "FIXED": 6,
+   "TP": 85,
+   "FP": 1,
+   "precision": 0.988
+  },
+  "architecture": {
+   "TP": 1,
+   "NEEDS": 1,
+   "precision": 1.0
+  },
+  "reliability": {
+   "TP": 7,
+   "precision": 1.0
+  },
+  "testing": {
+   "TP": 32,
+   "FP": 6,
+   "precision": 0.842
+  },
+  "docs": {
+   "TP": 2,
+   "precision": 1.0
+  },
+  "security": {
+   "NEEDS": 6,
+   "precision": null
+  }
+ },
+ "by_rule": {
+  "complex-function": {
+   "FIXED": 6,
+   "TP": 79,
+   "FP": 1,
+   "precision": 0.988
+  },
+  "large-file": {
+   "TP": 1,
+   "precision": 1.0
+  },
+  "swallowed-error": {
+   "TP": 6,
+   "precision": 1.0
+  },
+  "hub-untested": {
+   "TP": 26,
+   "FP": 6,
+   "precision": 0.812
+  },
+  "many-todos": {
+   "TP": 1,
+   "precision": 1.0
+  },
+  "unused-function": {
+   "TP": 5,
+   "precision": 1.0
+  },
+  "no-readme": {
+   "TP": 1,
+   "precision": 1.0
+  },
+  "untested-routes": {
+   "TP": 5,
+   "precision": 1.0
+  },
+  "import-cycle": {
+   "NEEDS": 1,
+   "precision": null
+  },
+  "sql-fstring-ident": {
+   "NEEDS": 6,
+   "precision": null
+  },
+  "doc-drift": {
+   "TP": 1,
+   "precision": 1.0
+  },
+  "no-tests": {
+   "TP": 1,
+   "precision": 1.0
+  },
+  "no-ci": {
+   "TP": 1,
+   "precision": 1.0
+  }
+ },
+ "rows": [
+  {
+   "id": "F-32e97104",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function verdict (complexity 65)",
+   "where": "eval/v3/audit_findings.py:51",
+   "verdict": "FIXED",
+   "why": "file no longer exists"
+  },
+  {
+   "id": "F-91c0587b",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function build (complexity 85)",
+   "where": "eval/v3/build.py:115",
+   "verdict": "FIXED",
+   "why": "file no longer exists"
+  },
+  {
+   "id": "F-dbd76aee",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function main (complexity 67)",
+   "where": "scripts/endurance.py:115",
+   "verdict": "TP",
+   "why": "75 decision points by independent count"
+  },
+  {
+   "id": "F-4b9cf405",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function makeTokenizer (~36 branches)",
+   "where": "web/engine.js:23",
+   "verdict": "TP",
+   "why": "24 decision points by independent count"
+  },
+  {
+   "id": "F-92734e46",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex method search (~43 branches)",
+   "where": "web/engine.js:145",
+   "verdict": "TP",
+   "why": "28 decision points by independent count"
+  },
+  {
+   "id": "F-90140197",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex method answerContext (~32 branches)",
+   "where": "web/engine.js:218",
+   "verdict": "TP",
+   "why": "18 decision points by independent count"
+  },
+  {
+   "id": "F-2da84e36",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function build (complexity 47)",
+   "where": "yakovllm/facts.py:467",
+   "verdict": "TP",
+   "why": "62 decision points by independent count"
+  },
+  {
+   "id": "F-d1c90098",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function _py_graph (complexity 105)",
+   "where": "yakovllm/graph.py:214",
+   "verdict": "TP",
+   "why": "111 decision points by independent count"
+  },
+  {
+   "id": "F-018f0e34",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function _js_graph (complexity 78)",
+   "where": "yakovllm/graph.py:396",
+   "verdict": "TP",
+   "why": "91 decision points by independent count"
+  },
+  {
+   "id": "F-da8d8f7b",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function build (complexity 57)",
+   "where": "yakovllm/graph.py:548",
+   "verdict": "TP",
+   "why": "63 decision points by independent count"
+  },
+  {
+   "id": "F-b6274cd8",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function impact (complexity 37)",
+   "where": "yakovllm/graph.py:748",
+   "verdict": "TP",
+   "why": "44 decision points by independent count"
+  },
+  {
+   "id": "F-dd6ce7e3",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function context (complexity 45)",
+   "where": "yakovllm/memory.py:269",
+   "verdict": "TP",
+   "why": "52 decision points by independent count"
+  },
+  {
+   "id": "F-fbb7e4ef",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function gather (complexity 57)",
+   "where": "yakovllm/reasoning.py:101",
+   "verdict": "TP",
+   "why": "65 decision points by independent count"
+  },
+  {
+   "id": "F-0e9e2ad5",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function graph_checks (complexity 64)",
+   "where": "yakovllm/scan.py:256",
+   "verdict": "FIXED",
+   "why": "evidence line changed"
+  },
+  {
+   "id": "F-de0c9a85",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function search (complexity 35)",
+   "where": "yakovllm/search.py:140",
+   "verdict": "TP",
+   "why": "35 decision points by independent count"
+  },
+  {
+   "id": "F-9d94b876",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function answer_context (complexity 37)",
+   "where": "yakovllm/search.py:203",
+   "verdict": "TP",
+   "why": "47 decision points by independent count"
+  },
+  {
+   "id": "F-c5231b71",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function _chat (complexity 109)",
+   "where": "yakovllm/server.py:455",
+   "verdict": "TP",
+   "why": "139 decision points by independent count"
+  },
+  {
+   "id": "F-7f06f876",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function check (complexity 49)",
+   "where": "yakovllm/sync.py:53",
+   "verdict": "TP",
+   "why": "61 decision points by independent count"
+  },
+  {
+   "id": "F-4f757288",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function check (complexity 37)",
+   "where": "yakovllm/verify.py:74",
+   "verdict": "TP",
+   "why": "43 decision points by independent count"
+  },
+  {
+   "id": "F-99bc71eb",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function main (complexity 21)",
+   "where": "eval/v3/audit_findings.py:134",
+   "verdict": "FIXED",
+   "why": "file no longer exists"
+  },
+  {
+   "id": "F-3822f236",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function summarize (complexity 25)",
+   "where": "eval/v3/evaluate.py:90",
+   "verdict": "FIXED",
+   "why": "file no longer exists"
+  },
+  {
+   "id": "F-dc3ecdd2",
+   "repo": "yakov.llm",
+   "rule": "large-file",
+   "category": "architecture",
+   "severity": "low",
+   "title": "Large file web/app.js (1727 lines)",
+   "where": "web/app.js:1",
+   "verdict": "TP",
+   "why": "1726 lines"
+  },
+  {
+   "id": "F-6b101441",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function _chunk_markdown (complexity 25)",
+   "where": "yakovllm/chunker.py:62",
+   "verdict": "TP",
+   "why": "25 decision points by independent count"
+  },
+  {
+   "id": "F-cd00fbc8",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function python_symbols (complexity 32)",
+   "where": "yakovllm/facts.py:66",
+   "verdict": "TP",
+   "why": "32 decision points by independent count"
+  },
+  {
+   "id": "F-b5fee315",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function js_symbols (complexity 20)",
+   "where": "yakovllm/facts.py:177",
+   "verdict": "TP",
+   "why": "28 decision points by independent count"
+  },
+  {
+   "id": "F-9997a916",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function dependencies (complexity 21)",
+   "where": "yakovllm/facts.py:270",
+   "verdict": "TP",
+   "why": "24 decision points by independent count"
+  },
+  {
+   "id": "F-97ff1fbc",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function visit (complexity 30)",
+   "where": "yakovllm/facts.py:75",
+   "verdict": "TP",
+   "why": "30 decision points by independent count"
+  },
+  {
+   "id": "F-afcf5a08",
+   "repo": "yakov.llm",
+   "rule": "swallowed-error",
+   "category": "reliability",
+   "severity": "low",
+   "title": "Error silently ignored",
+   "where": "yakovllm/facts.py:101",
+   "verdict": "TP",
+   "why": "except body only passes"
+  },
+  {
+   "id": "F-9ed87c31",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function _scan (complexity 28)",
+   "where": "yakovllm/graph.py:176",
+   "verdict": "TP",
+   "why": "28 decision points by independent count"
+  },
+  {
+   "id": "F-7a34c6f9",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function find (complexity 28)",
+   "where": "yakovllm/graph.py:705",
+   "verdict": "TP",
+   "why": "36 decision points by independent count"
+  },
+  {
+   "id": "F-e8573c26",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function ingest_repo (complexity 25)",
+   "where": "yakovllm/ingest.py:238",
+   "verdict": "TP",
+   "why": "27 decision points by independent count"
+  },
+  {
+   "id": "F-ae38f013",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function compare_text (complexity 22)",
+   "where": "yakovllm/intel.py:144",
+   "verdict": "TP",
+   "why": "25 decision points by independent count"
+  },
+  {
+   "id": "F-21f7f357",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function run (complexity 32)",
+   "where": "yakovllm/investigate.py:101",
+   "verdict": "TP",
+   "why": "40 decision points by independent count"
+  },
+  {
+   "id": "F-aef43236",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function stream_answer (complexity 21)",
+   "where": "yakovllm/llm.py:228",
+   "verdict": "TP",
+   "why": "24 decision points by independent count"
+  },
+  {
+   "id": "F-fab6a420",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function _stream_openai (complexity 20)",
+   "where": "yakovllm/llm.py:276",
+   "verdict": "TP",
+   "why": "20 decision points by independent count"
+  },
+  {
+   "id": "F-3e61612c",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function record (complexity 25)",
+   "where": "yakovllm/memory.py:225",
+   "verdict": "TP",
+   "why": "25 decision points by independent count"
+  },
+  {
+   "id": "F-f1d55380",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function understand (complexity 22)",
+   "where": "yakovllm/reasoning.py:66",
+   "verdict": "TP",
+   "why": "26 decision points by independent count"
+  },
+  {
+   "id": "F-4f9356d7",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function security (complexity 21)",
+   "where": "yakovllm/scan.py:125",
+   "verdict": "TP",
+   "why": "29 decision points by independent count"
+  },
+  {
+   "id": "F-0c148535",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function python_quality (complexity 24)",
+   "where": "yakovllm/scan.py:171",
+   "verdict": "TP",
+   "why": "28 decision points by independent count"
+  },
+  {
+   "id": "F-424b23c4",
+   "repo": "yakov.llm",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function project_checks (complexity 24)",
+   "where": "yakovllm/scan.py:364",
+   "verdict": "FIXED",
+   "why": "evidence line changed"
+  },
+  {
+   "id": "F-f9d09cbd",
+   "repo": "yakov.llm",
+   "rule": "swallowed-error",
+   "category": "reliability",
+   "severity": "low",
+   "title": "Error silently ignored",
+   "where": "yakovllm/server.py:691",
+   "verdict": "TP",
+   "why": "except body only passes"
+  },
+  {
+   "id": "F-9d7d025f",
+   "repo": "yakov.llm",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "low",
+   "title": "Handler._json is used in 8 places but has no test",
+   "where": "yakovllm/server.py:235",
+   "verdict": "TP",
+   "why": "36 call sites, no test mentions it"
+  },
+  {
+   "id": "F-6f636e4f",
+   "repo": "yakov.llm",
+   "rule": "many-todos",
+   "category": "quality",
+   "severity": "info",
+   "title": "13 TODO/FIXME notes",
+   "where": "(project):0",
+   "verdict": "TP",
+   "why": "counted"
+  },
+  {
+   "id": "F-ecdf781f",
+   "repo": "yakov.llm",
+   "rule": "unused-function",
+   "category": "quality",
+   "severity": "info",
+   "title": "list_user_repos seems unused",
+   "where": "yakovllm/ingest.py:76",
+   "verdict": "TP",
+   "why": "no other file names it"
+  },
+  {
+   "id": "F-5df2c53f",
+   "repo": "yakov.llm",
+   "rule": "unused-function",
+   "category": "quality",
+   "severity": "info",
+   "title": "fast_model_name seems unused",
+   "where": "yakovllm/llm.py:117",
+   "verdict": "TP",
+   "why": "no other file names it"
+  },
+  {
+   "id": "F-034ac87b",
+   "repo": "yakov-ashgar27.github.io",
+   "rule": "no-readme",
+   "category": "docs",
+   "severity": "medium",
+   "title": "No README",
+   "where": "(project):0",
+   "verdict": "TP",
+   "why": "no README"
+  },
+  {
+   "id": "F-82ef34d1",
+   "repo": "pulseport-analytics",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex component LiveConnect (~49 branches)",
+   "where": "frontend/src/components/ConnectPanel.tsx:95",
+   "verdict": "TP",
+   "why": "30 decision points by independent count"
+  },
+  {
+   "id": "F-025f976f",
+   "repo": "pulseport-analytics",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex component Workbench (~42 branches)",
+   "where": "frontend/src/components/DataStudio.tsx:292",
+   "verdict": "TP",
+   "why": "28 decision points by independent count"
+  },
+  {
+   "id": "F-004fbfaf",
+   "repo": "pulseport-analytics",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function analyzeEvents (~67 branches)",
+   "where": "frontend/src/lib/data/analyze.ts:109",
+   "verdict": "TP",
+   "why": "68 decision points by independent count"
+  },
+  {
+   "id": "F-dacff430",
+   "repo": "pulseport-analytics",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function analyzeFunnelSummary (~41 branches)",
+   "where": "frontend/src/lib/data/analyze.ts:401",
+   "verdict": "TP",
+   "why": "39 decision points by independent count"
+  },
+  {
+   "id": "F-be1850aa",
+   "repo": "pulseport-analytics",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function analyzeExperiment (~65 branches)",
+   "where": "frontend/src/lib/data/analyze.ts:573",
+   "verdict": "TP",
+   "why": "66 decision points by independent count"
+  },
+  {
+   "id": "F-3c63c738",
+   "repo": "pulseport-analytics",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function analyzeAiEval (~58 branches)",
+   "where": "frontend/src/lib/data/analyze.ts:759",
+   "verdict": "TP",
+   "why": "70 decision points by independent count"
+  },
+  {
+   "id": "F-6a8cb459",
+   "repo": "pulseport-analytics",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "fmtInt is used in 18 places but has no test",
+   "where": "frontend/src/lib/format.ts:3",
+   "verdict": "TP",
+   "why": "36 call sites, no test mentions it"
+  },
+  {
+   "id": "F-a1112a0b",
+   "repo": "pulseport-analytics",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "fmtPct is used in 12 places but has no test",
+   "where": "frontend/src/lib/format.ts:5",
+   "verdict": "TP",
+   "why": "54 call sites, no test mentions it"
+  },
+  {
+   "id": "F-741fd264",
+   "repo": "pulseport-analytics",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function main (complexity 26)",
+   "where": "backend/scripts/make_stats_fixtures.py:21",
+   "verdict": "TP",
+   "why": "24 decision points by independent count"
+  },
+  {
+   "id": "F-7fb7455b",
+   "repo": "pulseport-analytics",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "low",
+   "title": "useApi is used in 9 places but has no test",
+   "where": "frontend/src/hooks/useApi.ts:15",
+   "verdict": "TP",
+   "why": "14 call sites, no test mentions it"
+  },
+  {
+   "id": "F-5d4be377",
+   "repo": "pulseport-analytics",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "low",
+   "title": "col is used in 7 places but has no test",
+   "where": "frontend/src/lib/data/analyze.ts:36",
+   "verdict": "TP",
+   "why": "28 call sites, no test mentions it"
+  },
+  {
+   "id": "F-2a2a5f4a",
+   "repo": "pulseport-analytics",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "low",
+   "title": "normSf is used in 7 places but has no test",
+   "where": "frontend/src/lib/stats.ts:68",
+   "verdict": "FP",
+   "why": "only 4 call sites"
+  },
+  {
+   "id": "F-8cad9a55",
+   "repo": "pulseport-analytics",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "low",
+   "title": "mean is used in 7 places but has no test",
+   "where": "frontend/src/lib/stats.ts:261",
+   "verdict": "TP",
+   "why": "28 call sites, no test mentions it"
+  },
+  {
+   "id": "F-758eb3bb",
+   "repo": "wifi-doctor",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function diagnose (complexity 68)",
+   "where": "backend/app/engine/analyzer.py:362",
+   "verdict": "TP",
+   "why": "95 decision points by independent count"
+  },
+  {
+   "id": "F-15eb8bfa",
+   "repo": "wifi-doctor",
+   "rule": "untested-routes",
+   "category": "testing",
+   "severity": "medium",
+   "title": "4 of 8 endpoints have no test",
+   "where": "backend/app/main.py:67",
+   "verdict": "TP",
+   "why": "0/4 listed endpoints appear in tests by path"
+  },
+  {
+   "id": "F-978406ec",
+   "repo": "wifi-doctor",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex component StressTestPanel (~30 branches)",
+   "where": "frontend/src/components/StressTestPanel.tsx:33",
+   "verdict": "TP",
+   "why": "15 decision points by independent count"
+  },
+  {
+   "id": "F-e9f8df0a",
+   "repo": "wifi-doctor",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex component TopologyMap (~30 branches)",
+   "where": "frontend/src/components/TopologyMap.tsx:175",
+   "verdict": "TP",
+   "why": "40 decision points by independent count"
+  },
+  {
+   "id": "F-8d03c0ed",
+   "repo": "wifi-doctor",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex hook useTelemetry (~34 branches)",
+   "where": "frontend/src/hooks/useTelemetry.ts:50",
+   "verdict": "TP",
+   "why": "27 decision points by independent count"
+  },
+  {
+   "id": "F-d8891503",
+   "repo": "wifi-doctor",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "cx is used in 11 places but has no test",
+   "where": "frontend/src/lib/format.ts:91",
+   "verdict": "TP",
+   "why": "21 call sites, no test mentions it"
+  },
+  {
+   "id": "F-2771cfa8",
+   "repo": "wifi-doctor",
+   "rule": "swallowed-error",
+   "category": "reliability",
+   "severity": "low",
+   "title": "Error silently ignored",
+   "where": "backend/app/engine/prober.py:432",
+   "verdict": "TP",
+   "why": "except body only passes"
+  },
+  {
+   "id": "F-c1ae2a8a",
+   "repo": "wifi-doctor",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function _parse_netsh_block (complexity 34)",
+   "where": "backend/app/engine/wifi_stats.py:170",
+   "verdict": "TP",
+   "why": "34 decision points by independent count"
+  },
+  {
+   "id": "F-6c475de2",
+   "repo": "wifi-doctor",
+   "rule": "swallowed-error",
+   "category": "reliability",
+   "severity": "low",
+   "title": "Error silently ignored",
+   "where": "backend/app/service.py:75",
+   "verdict": "TP",
+   "why": "except body only passes"
+  },
+  {
+   "id": "F-b2ac70f9",
+   "repo": "guardstream",
+   "rule": "untested-routes",
+   "category": "testing",
+   "severity": "medium",
+   "title": "10 of 10 endpoints have no test",
+   "where": "backend/app/main.py:128",
+   "verdict": "TP",
+   "why": "0/10 listed endpoints appear in tests by path"
+  },
+  {
+   "id": "F-28797086",
+   "repo": "docmind",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "ctx is used in 68 places but has no test",
+   "where": "backend/docmind/api/__init__.py:19",
+   "verdict": "FP",
+   "why": "tests mention it: ['backend/tests/test_assistant.py', 'backend/tests/test_security.py']"
+  },
+  {
+   "id": "F-f8a0311a",
+   "repo": "docmind",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "t is used in 53 places but has no test",
+   "where": "frontend/js/i18n.js:149",
+   "verdict": "TP",
+   "why": "637 call sites, no test mentions it"
+  },
+  {
+   "id": "F-9988fbf6",
+   "repo": "docmind",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "h is used in 63 places but has no test",
+   "where": "frontend/js/ui.js:4",
+   "verdict": "FP",
+   "why": "tests mention it: ['backend/tests/test_security.py', 'backend/tests/test_vault_mfa.py']"
+  },
+  {
+   "id": "F-e43e02c4",
+   "repo": "docmind",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function findRequirement (~42 branches)",
+   "where": "mobile/js/core/engine.js:35",
+   "verdict": "TP",
+   "why": "19 decision points by independent count"
+  },
+  {
+   "id": "F-e6562f85",
+   "repo": "docmind",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "t is used in 60 places but has no test",
+   "where": "mobile/js/i18n.js:217",
+   "verdict": "TP",
+   "why": "637 call sites, no test mentions it"
+  },
+  {
+   "id": "F-bd9b5553",
+   "repo": "docmind",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "h is used in 69 places but has no test",
+   "where": "mobile/js/ui.js:4",
+   "verdict": "FP",
+   "why": "tests mention it: ['backend/tests/test_security.py', 'backend/tests/test_vault_mfa.py']"
+  },
+  {
+   "id": "F-3b6aa4aa",
+   "repo": "docmind",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "icon is used in 52 places but has no test",
+   "where": "mobile/js/ui.js:71",
+   "verdict": "TP",
+   "why": "226 call sites, no test mentions it"
+  },
+  {
+   "id": "F-1a9d05b3",
+   "repo": "docmind",
+   "rule": "untested-routes",
+   "category": "testing",
+   "severity": "low",
+   "title": "4 of 65 endpoints have no test",
+   "where": "backend/docmind/api/account.py:240",
+   "verdict": "TP",
+   "why": "0/4 listed endpoints appear in tests by path"
+  },
+  {
+   "id": "F-76597b58",
+   "repo": "docmind",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function _route (complexity 25)",
+   "where": "backend/docmind/assistant/engine.py:90",
+   "verdict": "TP",
+   "why": "26 decision points by independent count"
+  },
+  {
+   "id": "F-458f3b90",
+   "repo": "docmind",
+   "rule": "import-cycle",
+   "category": "architecture",
+   "severity": "low",
+   "title": "Circular import",
+   "where": "backend/docmind/connectors/base.py:1",
+   "verdict": "NEEDS",
+   "why": "a real cycle by import statements; harm depends on import order"
+  },
+  {
+   "id": "F-a47fb3b2",
+   "repo": "docmind",
+   "rule": "sql-fstring-ident",
+   "category": "security",
+   "severity": "low",
+   "title": "SQL identifiers built with an f-string (values are bound)",
+   "where": "backend/docmind/db.py:52",
+   "verdict": "NEEDS",
+   "why": "is every interpolated identifier from a fixed list?"
+  },
+  {
+   "id": "F-4d04e67e",
+   "repo": "docmind",
+   "rule": "sql-fstring-ident",
+   "category": "security",
+   "severity": "low",
+   "title": "SQL identifiers built with an f-string (values are bound)",
+   "where": "backend/docmind/db.py:56",
+   "verdict": "NEEDS",
+   "why": "is every interpolated identifier from a fixed list?"
+  },
+  {
+   "id": "F-efcb00b4",
+   "repo": "docmind",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function update_metadata (complexity 20)",
+   "where": "backend/docmind/services/documents.py:164",
+   "verdict": "TP",
+   "why": "23 decision points by independent count"
+  },
+  {
+   "id": "F-2f0f63de",
+   "repo": "docmind",
+   "rule": "unused-function",
+   "category": "quality",
+   "severity": "info",
+   "title": "now_date seems unused",
+   "where": "backend/docmind/services/classifier.py:208",
+   "verdict": "TP",
+   "why": "no other file names it"
+  },
+  {
+   "id": "F-87566262",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "row is used in 25 places but has no test",
+   "where": "backend/app/api/deps.py:54",
+   "verdict": "FP",
+   "why": "tests mention it: ['backend/tests/test_pnl.py', 'backend/tests/test_margin.py']"
+  },
+  {
+   "id": "F-d275229e",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "require is used in 15 places but has no test",
+   "where": "backend/app/auth/session.py:138",
+   "verdict": "TP",
+   "why": "17 call sites, no test mentions it"
+  },
+  {
+   "id": "F-12895aa8",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "add_months is used in 11 places but has no test",
+   "where": "backend/app/connectors/base.py:97",
+   "verdict": "TP",
+   "why": "15 call sites, no test mentions it"
+  },
+  {
+   "id": "F-f931e6dd",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function manifest_from_dict (complexity 65)",
+   "where": "backend/app/core/manifest.py:192",
+   "verdict": "TP",
+   "why": "71 decision points by independent count"
+  },
+  {
+   "id": "F-f570a4c9",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function parse_csv (complexity 39)",
+   "where": "backend/app/importers/csv_import.py:77",
+   "verdict": "TP",
+   "why": "48 decision points by independent count"
+  },
+  {
+   "id": "F-c0112acb",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function assess (complexity 43)",
+   "where": "backend/app/reports/confidence.py:39",
+   "verdict": "TP",
+   "why": "47 decision points by independent count"
+  },
+  {
+   "id": "F-310efd76",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function build_digest (complexity 40)",
+   "where": "backend/app/reports/digest.py:40",
+   "verdict": "TP",
+   "why": "46 decision points by independent count"
+  },
+  {
+   "id": "F-67fe20e7",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function build (complexity 83)",
+   "where": "backend/app/seed/generate.py:151",
+   "verdict": "TP",
+   "why": "88 decision points by independent count"
+  },
+  {
+   "id": "F-2263e575",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function draft (complexity 50)",
+   "where": "backend/app/tools/draft_manifest.py:159",
+   "verdict": "TP",
+   "why": "62 decision points by independent count"
+  },
+  {
+   "id": "F-adda5ea8",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex component MappingsPage (~36 branches)",
+   "where": "web/app/mappings/page.tsx:27",
+   "verdict": "TP",
+   "why": "34 decision points by independent count"
+  },
+  {
+   "id": "F-f83250f8",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex component PlanDetail (~55 branches)",
+   "where": "web/app/sunset/page.tsx:63",
+   "verdict": "TP",
+   "why": "50 decision points by independent count"
+  },
+  {
+   "id": "F-8f002d84",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "usdShort is used in 11 places but has no test",
+   "where": "web/lib/format.ts:6",
+   "verdict": "TP",
+   "why": "39 call sites, no test mentions it"
+  },
+  {
+   "id": "F-bb31ad45",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "pct is used in 10 places but has no test",
+   "where": "web/lib/format.ts:15",
+   "verdict": "TP",
+   "why": "24 call sites, no test mentions it"
+  },
+  {
+   "id": "F-3834a528",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "sql-fstring-ident",
+   "category": "security",
+   "severity": "low",
+   "title": "SQL identifiers built with an f-string (values are bound)",
+   "where": "backend/app/api/admin.py:120",
+   "verdict": "NEEDS",
+   "why": "is every interpolated identifier from a fixed list?"
+  },
+  {
+   "id": "F-870f5178",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "untested-routes",
+   "category": "testing",
+   "severity": "low",
+   "title": "22 of 62 endpoints have no test",
+   "where": "backend/app/api/admin.py:21",
+   "verdict": "TP",
+   "why": "0/12 listed endpoints appear in tests by path"
+  },
+  {
+   "id": "F-3de02652",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "low",
+   "title": "org_for is used in 9 places but has no test",
+   "where": "backend/app/api/deps.py:19",
+   "verdict": "TP",
+   "why": "10 call sites, no test mentions it"
+  },
+  {
+   "id": "F-3d590095",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function import_csv (complexity 25)",
+   "where": "backend/app/api/imports.py:47",
+   "verdict": "TP",
+   "why": "28 decision points by independent count"
+  },
+  {
+   "id": "F-cf55ab33",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function ledger (complexity 25)",
+   "where": "backend/app/api/pnl.py:47",
+   "verdict": "TP",
+   "why": "32 decision points by independent count"
+  },
+  {
+   "id": "F-3f94c9ad",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "sql-fstring-ident",
+   "category": "security",
+   "severity": "low",
+   "title": "SQL identifiers built with an f-string (values are bound)",
+   "where": "backend/app/api/sunset.py:155",
+   "verdict": "NEEDS",
+   "why": "is every interpolated identifier from a fixed list?"
+  },
+  {
+   "id": "F-fb9adb96",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "sql-fstring-ident",
+   "category": "security",
+   "severity": "low",
+   "title": "SQL identifiers built with an f-string (values are bound)",
+   "where": "backend/app/api/sunset.py:186",
+   "verdict": "NEEDS",
+   "why": "is every interpolated identifier from a fixed list?"
+  },
+  {
+   "id": "F-48cf613e",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function render_body (complexity 22)",
+   "where": "backend/app/cleanup/change.py:125",
+   "verdict": "TP",
+   "why": "30 decision points by independent count"
+  },
+  {
+   "id": "F-759f046b",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function process_inbox (complexity 31)",
+   "where": "backend/app/connectors/processors.py:261",
+   "verdict": "TP",
+   "why": "39 decision points by independent count"
+  },
+  {
+   "id": "F-f954a1d3",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function attribute_month (complexity 25)",
+   "where": "backend/app/core/attribution.py:89",
+   "verdict": "TP",
+   "why": "27 decision points by independent count"
+  },
+  {
+   "id": "F-935960e8",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function match_feature (complexity 21)",
+   "where": "backend/app/core/damage.py:79",
+   "verdict": "TP",
+   "why": "22 decision points by independent count"
+  },
+  {
+   "id": "F-7403827e",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function allocate_effort (complexity 20)",
+   "where": "backend/app/core/effort.py:97",
+   "verdict": "TP",
+   "why": "23 decision points by independent count"
+  },
+  {
+   "id": "F-2540d9c0",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function compute_pnl (complexity 22)",
+   "where": "backend/app/core/pnl.py:103",
+   "verdict": "TP",
+   "why": "22 decision points by independent count"
+  },
+  {
+   "id": "F-e71b39d8",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function classify (complexity 25)",
+   "where": "backend/app/core/pnl.py:200",
+   "verdict": "TP",
+   "why": "29 decision points by independent count"
+  },
+  {
+   "id": "F-79551c2c",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function advance (complexity 33)",
+   "where": "backend/app/core/sunset.py:72",
+   "verdict": "TP",
+   "why": "40 decision points by independent count"
+  },
+  {
+   "id": "F-23731b29",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function execute (complexity 23)",
+   "where": "backend/app/execution/orchestrator.py:329",
+   "verdict": "TP",
+   "why": "23 decision points by independent count"
+  },
+  {
+   "id": "F-103719e7",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function plan_push (complexity 20)",
+   "where": "backend/app/graph/manifest_sync.py:35",
+   "verdict": "TP",
+   "why": "20 decision points by independent count"
+  },
+  {
+   "id": "F-24aeecea",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function infer (complexity 31)",
+   "where": "backend/app/graph/structural_inference.py:68",
+   "verdict": "TP",
+   "why": "33 decision points by independent count"
+  },
+  {
+   "id": "F-b00ab9cb",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function sync_repository (complexity 34)",
+   "where": "backend/app/ingest/github.py:231",
+   "verdict": "TP",
+   "why": "35 decision points by independent count"
+  },
+  {
+   "id": "F-41cf70b2",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "sql-fstring-ident",
+   "category": "security",
+   "severity": "low",
+   "title": "SQL identifiers built with an f-string (values are bound)",
+   "where": "backend/app/jobs/compute_pnl.py:92",
+   "verdict": "NEEDS",
+   "why": "is every interpolated identifier from a fixed list?"
+  },
+  {
+   "id": "F-4fd3cc6d",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "doc-drift",
+   "category": "docs",
+   "severity": "low",
+   "title": "Docs mention features.draft.yaml, which isn't in the code",
+   "where": "docs/GETTING_STARTED.he.md:145",
+   "verdict": "TP",
+   "why": "path in docs matches no file"
+  },
+  {
+   "id": "F-675ff8dd",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function main (complexity 31)",
+   "where": "scripts/e2e_phase4.py:61",
+   "verdict": "TP",
+   "why": "39 decision points by independent count"
+  },
+  {
+   "id": "F-1c775249",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "unused-function",
+   "category": "quality",
+   "severity": "info",
+   "title": "set_flag_provider seems unused",
+   "where": "backend/app/flags/registry.py:12",
+   "verdict": "TP",
+   "why": "no other file names it"
+  },
+  {
+   "id": "F-71c9f288",
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "rule": "unused-function",
+   "category": "quality",
+   "severity": "info",
+   "title": "set_comment_provider seems unused",
+   "where": "backend/app/guard/providers.py:115",
+   "verdict": "TP",
+   "why": "no other file names it"
+  },
+  {
+   "id": "F-242ccb0f",
+   "repo": "fitvision-ai",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "api is used in 19 places but has no test",
+   "where": "client/src/api/client.ts:44",
+   "verdict": "FP",
+   "why": "tests mention it: ['client/e2e/trainer.spec.ts', 'client/src/engine/engine.test.ts']"
+  },
+  {
+   "id": "F-c1b5ccd8",
+   "repo": "fitvision-ai",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "useAuth is used in 10 places but has no test",
+   "where": "client/src/auth/AuthContext.tsx:88",
+   "verdict": "TP",
+   "why": "11 call sites, no test mentions it"
+  },
+  {
+   "id": "F-a1ad68b5",
+   "repo": "fitvision-ai",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex component Settings (~35 branches)",
+   "where": "client/src/pages/Settings.tsx:7",
+   "verdict": "TP",
+   "why": "30 decision points by independent count"
+  },
+  {
+   "id": "F-d76f261a",
+   "repo": "fitvision-ai",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex component Live (~67 branches)",
+   "where": "client/src/pages/trainee/Live.tsx:13",
+   "verdict": "TP",
+   "why": "55 decision points by independent count"
+  },
+  {
+   "id": "F-4862355d",
+   "repo": "fitvision-ai",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex component Setup (~34 branches)",
+   "where": "client/src/pages/trainee/Setup.tsx:45",
+   "verdict": "TP",
+   "why": "31 decision points by independent count"
+  },
+  {
+   "id": "F-9ab2fdf5",
+   "repo": "fitvision-ai",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "invalidate is used in 10 places but has no test",
+   "where": "server/app/cache.py:83",
+   "verdict": "TP",
+   "why": "11 call sites, no test mentions it"
+  },
+  {
+   "id": "F-f43ebfe3",
+   "repo": "fitvision-ai",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "require_role is used in 28 places but has no test",
+   "where": "server/app/security.py:84",
+   "verdict": "TP",
+   "why": "29 call sites, no test mentions it"
+  },
+  {
+   "id": "F-d11f3296",
+   "repo": "fitvision-ai",
+   "rule": "swallowed-error",
+   "category": "reliability",
+   "severity": "low",
+   "title": "Error silently ignored",
+   "where": "server/app/cache.py:79",
+   "verdict": "TP",
+   "why": "except body only passes"
+  },
+  {
+   "id": "F-7b0c67c3",
+   "repo": "fitvision-ai",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "low",
+   "title": "k_dashboard is used in 7 places but has no test",
+   "where": "server/app/cache.py:102",
+   "verdict": "TP",
+   "why": "9 call sites, no test mentions it"
+  },
+  {
+   "id": "F-63b277d3",
+   "repo": "fitvision-ai",
+   "rule": "untested-routes",
+   "category": "testing",
+   "severity": "low",
+   "title": "8 of 41 endpoints have no test",
+   "where": "server/app/routers/assignments.py:19",
+   "verdict": "TP",
+   "why": "0/8 listed endpoints appear in tests by path"
+  },
+  {
+   "id": "F-4d2b96e3",
+   "repo": "fitvision-ai",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "low",
+   "title": "utcnow is used in 7 places but has no test",
+   "where": "server/app/security.py:49",
+   "verdict": "TP",
+   "why": "11 call sites, no test mentions it"
+  },
+  {
+   "id": "F-468012ef",
+   "repo": "fitvision-ai",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function build_summary (complexity 21)",
+   "where": "server/app/services/reports.py:107",
+   "verdict": "TP",
+   "why": "22 decision points by independent count"
+  },
+  {
+   "id": "F-e3cfa341",
+   "repo": "fitvision-ai",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function page_html (complexity 25)",
+   "where": "tools/render_wireframes.py:17",
+   "verdict": "TP",
+   "why": "25 decision points by independent count"
+  },
+  {
+   "id": "F-290e3884",
+   "repo": "the-map-lies",
+   "rule": "no-tests",
+   "category": "testing",
+   "severity": "high",
+   "title": "No automated tests",
+   "where": "(project):0",
+   "verdict": "TP",
+   "why": "no test files"
+  },
+  {
+   "id": "F-84a1b9e1",
+   "repo": "the-map-lies",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex component App (~52 branches)",
+   "where": "src/App.tsx:45",
+   "verdict": "TP",
+   "why": "45 decision points by independent count"
+  },
+  {
+   "id": "F-aca6fea5",
+   "repo": "the-map-lies",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function validateLevel (~55 branches)",
+   "where": "src/utils/levelGenerator.ts:64",
+   "verdict": "TP",
+   "why": "37 decision points by independent count"
+  },
+  {
+   "id": "F-3ab9231e",
+   "repo": "the-map-lies",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "medium",
+   "title": "Very complex function mapLooksWalkable (~56 branches)",
+   "where": "src/utils/levelGenerator.ts:44",
+   "verdict": "FP",
+   "why": "only 1 decision points"
+  },
+  {
+   "id": "F-f468016f",
+   "repo": "the-map-lies",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "low",
+   "title": "findTiles is used in 7 places but has no test",
+   "where": "src/utils/grid.ts:67",
+   "verdict": "TP",
+   "why": "11 call sites, no test mentions it"
+  },
+  {
+   "id": "F-deaaa4c4",
+   "repo": "the-map-lies",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "low",
+   "title": "bfs is used in 6 places but has no test",
+   "where": "src/utils/grid.ts:39",
+   "verdict": "TP",
+   "why": "5 call sites, no test mentions it"
+  },
+  {
+   "id": "F-8fbb413d",
+   "repo": "the-map-lies",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "low",
+   "title": "inBounds is used in 6 places but has no test",
+   "where": "src/utils/grid.ts:20",
+   "verdict": "TP",
+   "why": "6 call sites, no test mentions it"
+  },
+  {
+   "id": "F-4adb5fa6",
+   "repo": "bomberman",
+   "rule": "no-ci",
+   "category": "reliability",
+   "severity": "medium",
+   "title": "No CI pipeline",
+   "where": "(project):0",
+   "verdict": "TP",
+   "why": "no workflow"
+  },
+  {
+   "id": "F-d5d735b6",
+   "repo": "bomberman",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "medium",
+   "title": "R is used in 14 places but has no test",
+   "where": "docs/presentation/source/generate_slides.py:14",
+   "verdict": "TP",
+   "why": "55 call sites, no test mentions it"
+  },
+  {
+   "id": "F-291adab9",
+   "repo": "bomberman",
+   "rule": "swallowed-error",
+   "category": "reliability",
+   "severity": "low",
+   "title": "Error silently ignored",
+   "where": "bomberman/app.py:60",
+   "verdict": "TP",
+   "why": "except body only passes"
+  },
+  {
+   "id": "F-2d4fedf2",
+   "repo": "bomberman",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function parse_level (complexity 26)",
+   "where": "bomberman/level.py:41",
+   "verdict": "TP",
+   "why": "27 decision points by independent count"
+  },
+  {
+   "id": "F-2c5ae39d",
+   "repo": "bomberman",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "low",
+   "title": "tile_rect is used in 7 places but has no test",
+   "where": "bomberman/renderer.py:43",
+   "verdict": "TP",
+   "why": "8 call sites, no test mentions it"
+  },
+  {
+   "id": "F-9475a22d",
+   "repo": "bomberman",
+   "rule": "hub-untested",
+   "category": "testing",
+   "severity": "low",
+   "title": "Renderer._text is used in 6 places but has no test",
+   "where": "bomberman/renderer.py:134",
+   "verdict": "TP",
+   "why": "34 call sites, no test mentions it"
+  },
+  {
+   "id": "F-2ed0778d",
+   "repo": "bomberman",
+   "rule": "complex-function",
+   "category": "quality",
+   "severity": "low",
+   "title": "Very complex function build (complexity 21)",
+   "where": "tools/generate_levels.py:25",
+   "verdict": "TP",
+   "why": "25 decision points by independent count"
+  }
+ ]
+}

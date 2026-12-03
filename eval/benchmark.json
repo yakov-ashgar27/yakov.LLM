@@ -1,14 +1,14 @@
 {
- "measured_at": "2026-12-03T16:10:25Z",
+ "measured_at": "2026-12-03T17:39:01Z",
  "sets": [
   {
    "name": "dev",
    "hidden": false,
    "n": 38,
    "hit5": 0.9473684210526315,
-   "precision5": 0.41052631578947374,
-   "recall5": 0.6622807017543858,
-   "mrr": 0.6781328320802004,
+   "precision5": 0.42105263157894735,
+   "recall5": 0.6798245614035087,
+   "mrr": 0.6956766917293232,
    "hebrew_hit5": 0.95
   },
   {
@@ -18,7 +18,7 @@
    "hit5": 0.6666666666666666,
    "precision5": 0.26666666666666666,
    "recall5": 0.6333333333333333,
-   "mrr": 0.5266666666666666,
+   "mrr": 0.52,
    "hebrew_hit5": 0.6666666666666666
   },
   {
@@ -42,41 +42,14 @@
    "hebrew_hit5": 0.6666666666666666
   }
  ],
- "commit": "b542b7a",
+ "commit": "8f93504",
  "impact": {
   "questions": 24,
-  "caller_recall_before": 0.7716269841269842,
+  "caller_recall_before": 0.8180555555555555,
   "caller_recall_after": 0.9583333333333334,
   "examples": [
    {
-    "q": "What breaks if I change add_months?",
-    "repo": "featureledger-feature-p-l-safe-deprecation-radar",
-    "truth": [
-     "backend/app/connectors/aws_ce.py",
-     "backend/app/connectors/posthog.py",
-     "backend/app/connectors/sandbox.py",
-     "backend/app/connectors/stripe_billing.py",
-     "backend/app/connectors/zendesk.py"
-    ]
-   },
-   {
-    "q": "מה יושפע אם אשנה את new_invite_code?",
-    "repo": "fitvision-ai",
-    "truth": [
-     "server/app/routers/admin.py",
-     "server/app/routers/auth.py"
-    ]
-   },
-   {
-    "q": "If we change handle_pr_merged, which parts are affected?",
-    "repo": "featureledger-feature-p-l-safe-deprecation-radar",
-    "truth": [
-     "backend/app/api/integrations.py",
-     "backend/app/api/sunset.py"
-    ]
-   },
-   {
-    "q": "מי קורא ל-set_json ומה יישבר אם נשנה אותה?",
+    "q": "What breaks if I change get_json?",
     "repo": "fitvision-ai",
     "truth": [
      "server/app/routers/exercises.py",
@@ -85,24 +58,49 @@
     ]
    },
    {
-    "q": "What breaks if I change resolve_choice?",
-    "repo": "yakov.llm",
+    "q": "מה יושפע אם אשנה את assert_can_view_trainee?",
+    "repo": "fitvision-ai",
     "truth": [
-     "yakovllm/llm.py",
-     "yakovllm/server.py"
+     "server/app/routers/plans.py",
+     "server/app/routers/sessions.py",
+     "server/app/routers/trainer.py"
+    ]
+   },
+   {
+    "q": "If we change integration_org, which parts are affected?",
+    "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+    "truth": [
+     "backend/app/api/integrations.py",
+     "backend/app/migrate.py"
+    ]
+   },
+   {
+    "q": "מי קורא ל-achieved_power ומה יישבר אם נשנה אותה?",
+    "repo": "pulseport-analytics",
+    "truth": [
+     "backend/app/services/experiments.py",
+     "backend/scripts/make_stats_fixtures.py"
+    ]
+   },
+   {
+    "q": "What breaks if I change content_hash?",
+    "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+    "truth": [
+     "backend/app/connectors/posthog.py",
+     "backend/app/connectors/stripe_billing.py"
     ]
    }
   ]
  },
  "cross_project": {
   "questions": 6,
-  "project_coverage_before": 0.5606060606060606,
+  "project_coverage_before": 0.5303030303030303,
   "project_coverage_after": 1.0
  },
  "graph": {
   "sampled": 120,
   "precision": 1.0,
-  "recall": 0.9833333333333333
+  "recall": 0.9047619047619048
  },
- "seconds": 10.2
+ "seconds": 10.5
 }

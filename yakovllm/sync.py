@@ -21,14 +21,19 @@ from typing import Callable
 
 from . import history, ingest, intel
 
+HISTORY_BACKFILL = 4   # projects per sync run that get missing commit history
+
 
 class GitHubSync:
     def __init__(self, user: str, kb_path: Path, interval_min: float = 30,
-                 on_update: Callable[[dict], None] | None = None):
+                 on_update: Callable[[dict], None] | None = None, current: Callable[[], dict] | None = None):
         self.user = user
         self.kb_path = Path(kb_path)
         self.interval = max(1.0, float(interval_min)) * 60
         self.on_update = on_update
+        # the knowledge base the server already holds: re-reading kb.json would build a second
+        # full copy in memory (~100 MB at the peak) just to compare push dates
+        self.current = current
         self._lock = threading.Lock()
         self._wake = threading.Event()
         self.status: dict = {"user": user, "enabled": True, "interval_min": self.interval / 60,
@@ -37,6 +42,10 @@ class GitHubSync:
 
     # ------------------------------------------------------------------ core
     def _load(self) -> dict:
+        if self.current is not None:
+            kb = self.current()
+            if kb and kb.get("repos") is not None and kb.get("version"):
+                return kb
         if self.kb_path.exists():
             return json.loads(self.kb_path.read_text(encoding="utf-8"))
         return {"repos": [], "chunks": []}
@@ -94,13 +103,25 @@ class GitHubSync:
                 chunks_by_repo[key] = cs + hist
                 result["updated" if old else "added"].append(key)
 
+            # projects that never got their commit history (indexed without a token, or before history
+            # existed): fill it in, a few per run so the GitHub API limit is never at risk
+            if history.enabled():
+                missing = [k for k in repos if k in seen and k not in result["updated"] and k not in result["added"]
+                           and not any(c.get("path") == history.PATH for c in chunks_by_repo.get(k, []))]
+                for key in missing[:HISTORY_BACKFILL]:
+                    full = next((m["full_name"] for m in listed if m["full_name"].split("/")[-1].lower() == key), None)
+                    hist = history.fetch(full, key, repos[key].get("title") or key) if full else None
+                    if hist:
+                        chunks_by_repo[key] = chunks_by_repo.get(key, []) + hist
+                        result.setdefault("history_added", []).append(key)
+
             for key, r in list(repos.items()):
                 if key not in seen and (r.get("owner", "").lower() == self.user.lower() or not r.get("owner")):
                     del repos[key]
                     chunks_by_repo.pop(key, None)
                     result["removed"].append(key)
 
-            changed = any(v for k, v in result.items() if k != "failed")
+            changed = any(v for k, v in result.items() if k not in ("failed",))
             if analysed or result["removed"]:
                 try:
                     intel.update(ingest.intel_path(self.kb_path), analysed, result["removed"], keep=set(repos))
@@ -112,7 +133,9 @@ class GitHubSync:
                 chunks = [c for r in ordered for c in chunks_by_repo.get(r["key"], [])]
                 tmp = self.kb_path.with_suffix(".tmp")
                 new_kb = ingest.write_kb(ordered, chunks, tmp, owner=self.user)
-                json.loads(tmp.read_text(encoding="utf-8"))["chunks"]  # never replace a good KB with a broken file
+                # never replace a good KB with a broken or truncated file (cheap check, no second parse)
+                if tmp.stat().st_size < 1000 or not tmp.read_bytes()[-2:].endswith(b"}"):
+                    raise ValueError("refusing to replace the knowledge base with a broken file")
                 if self.kb_path.exists():
                     import shutil
                     shutil.copyfile(self.kb_path, self.kb_path.with_suffix(".bak.json"))

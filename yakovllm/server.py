@@ -137,7 +137,8 @@ class Metrics:
         self.lock = threading.Lock()
         self.c = {"chats": 0, "errors": 0, "cancelled": 0, "fallbacks": 0, "investigations": 0, "rewrites": 0,
                   "verify_warnings": 0}
-        self.t: dict[str, list[float]] = {"search_ms": [], "first_token_ms": [], "total_ms": []}
+        self.t: dict[str, list[float]] = {k: [] for k in ("search_ms", "first_token_ms", "total_ms", "understand_ms", "retrieve_ms",
+                                                            "investigate_ms", "analysis_ms", "model_wait_ms", "stream_ms", "verify_ms")}
 
     def add(self, **kw) -> None:
         with self.lock:
@@ -498,10 +499,14 @@ class Handler(BaseHTTPRequestHandler):
             degraded = GUARD.at_least("shed")       # low on memory: basic answers only
             if degraded:
                 GUARD.counts["degraded"] += 1
+            stage = {}
+            ts = time.perf_counter()
             if llm.has_key() and not choice and not degraded and llm.needs_rewrite(question):
                 send("status", {"stage": "understand"})
                 keywords = llm.rewrite_query(messages, question)
                 METRICS.add(rewrites=1 if keywords else 0)
+            stage["understand_ms"] = round((time.perf_counter() - ts) * 1000, 1)
+            ts = time.perf_counter()
             send("status", {"stage": "search"})
             # Projects the conversation was already about: "what was hardest there?" stays on topic.
             earlier = " ".join(str(m.get("content", ""))[:600] for m in messages[:-1][-4:])
@@ -518,6 +523,8 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 hits = ix.answer_context(search_text, k=(8 if not attachments else 6) if not degraded else 5, repo=repo,
                                          extra_terms=keywords, context_repos=context)
+            stage["retrieve_ms"] = round((time.perf_counter() - ts) * 1000, 1)
+            ts = time.perf_counter()
             inv = None
             kind = None if folder or choice else investigate.classify(question)
             # heavy work (multi-step investigation, graph analysis) needs a slot and spare memory;
@@ -531,6 +538,8 @@ class Handler(BaseHTTPRequestHandler):
                 hits, inv = investigate.run(ix, search_text, hits, targets, keywords, kind=kind)
                 METRICS.add(investigations=1)
             # the reasoning layer: decide how deep to go and add the deterministic analyses
+            stage["investigate_ms"] = round((time.perf_counter() - ts) * 1000, 1)
+            ts = time.perf_counter()
             analysis, reason_info = [], None
             if heavy is None and not (folder or choice):
                 reason_info = {"level": "basic", "analyses": [], "load": GUARD.level}
@@ -557,6 +566,7 @@ class Handler(BaseHTTPRequestHandler):
                     reason_info = {"error": f"{type(e).__name__}: {e}"[:200]}
             if heavy is not None:
                 heavy.release()
+            stage["analysis_ms"] = round((time.perf_counter() - ts) * 1000, 1)
             # fewer tokens in = the answer starts sooner; a question about every project gets 2 per project
             cap = (11 if len(hits) <= 11 else 30) if not degraded else 8
             sources = (attachments + analysis + source_payload(ix, hits))[:cap + len(analysis)]
@@ -648,6 +658,7 @@ class Handler(BaseHTTPRequestHandler):
                         except Exception:  # noqa: BLE001
                             pass
 
+            t_model = time.perf_counter()
             threading.Thread(target=pump, daemon=True).start()
             while True:
                 try:
@@ -659,6 +670,7 @@ class Handler(BaseHTTPRequestHandler):
                 if kind == "delta":
                     if first_ms is None:
                         first_ms = round((time.perf_counter() - t0) * 1000)
+                        stage["model_wait_ms"] = round((time.perf_counter() - t_model) * 1000, 1)
                         send("status", {"stage": "write"})
                     answer_parts.append(val)
                     send("delta", {"text": val})
@@ -667,8 +679,12 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     break
             total = round((time.perf_counter() - t0) * 1000)
+            if "model_wait_ms" in stage:
+                stage["stream_ms"] = round((time.perf_counter() - t_model) * 1000 - stage["model_wait_ms"], 1)
             METRICS.add(total_ms=total, fallbacks=model_info.get("fallbacks", 0),
-                        **({"first_token_ms": first_ms} if first_ms is not None else {}))
+                        **({"first_token_ms": first_ms} if first_ms is not None else {}),
+                        **{k: v for k, v in stage.items()})
+            tv = time.perf_counter()
             if llm.has_key() and answer_parts:
                 try:  # deterministic check of the finished answer: invented files, functions, citations
                     report = verify.check("".join(answer_parts), sources, ix, STATE.intel.graph)
@@ -676,8 +692,12 @@ class Handler(BaseHTTPRequestHandler):
                     send("verify", report)
                 except Exception:  # noqa: BLE001 - a check must never break an answer
                     pass
+            stage["verify_ms"] = round((time.perf_counter() - tv) * 1000, 1)
+            METRICS.add(verify_ms=stage["verify_ms"])
+            # system time vs waiting for the model, per stage (performance audit)
+            stage["system_ms"] = round(sum(v for k, v in stage.items() if k in ("retrieve_ms", "investigate_ms", "analysis_ms", "verify_ms")), 1)
             send("done", {"ms": total, "first_token_ms": first_ms, "model": model_info.get("model"),
-                          "fallbacks": model_info.get("fallbacks", 0)})
+                          "fallbacks": model_info.get("fallbacks", 0), "timings": stage})
         except (BrokenPipeError, ConnectionResetError):
             METRICS.add(cancelled=1)
             if "stop" in locals():
@@ -697,7 +717,7 @@ def start_sync() -> None:
     interval = float(os.environ.get("SYNC_INTERVAL_MIN", "30"))
     if not user or interval <= 0:
         return
-    STATE.sync = GitHubSync(user, KB_PATH, interval, on_update=STATE.swap)
+    STATE.sync = GitHubSync(user, KB_PATH, interval, on_update=STATE.swap, current=lambda: STATE.index.kb)
     STATE.sync.start()
 
 

@@ -356,6 +356,7 @@ def write_kb(repos: list[dict], chunks: list[dict], out: Path, owner: str = "") 
         "tokenizer": {  # shared with web/engine.js
             "stopwords": sorted(tokenizer.STOPWORDS),
             "glossary": tokenizer.GLOSSARY,
+            "concepts": tokenizer.CONCEPTS,
             "aliases": tokenizer.repo_aliases(repos),
             "prefix1": "".join(sorted(tokenizer.HE_PREFIX_1)),
             "prefix2": sorted(tokenizer.HE_PREFIX_2),
@@ -363,7 +364,8 @@ def write_kb(repos: list[dict], chunks: list[dict], out: Path, owner: str = "") 
         "chunks": chunks,
     }
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(kb, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    with open(out, "w", encoding="utf-8") as f:  # streamed: no 10 MB string of the whole KB in memory
+        json.dump(kb, f, ensure_ascii=False, separators=(",", ":"))
     log(f"wrote {out} · {len(repos)} repos · {len(chunks)} chunks · {out.stat().st_size / 1e6:.1f} MB")
     return kb
 

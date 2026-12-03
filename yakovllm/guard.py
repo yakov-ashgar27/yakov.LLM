@@ -87,6 +87,7 @@ class Guard:
         self.counts = {"trims": 0, "deferred": 0, "degraded": 0, "rejected": 0, "level_changes": 0, "busy": 0}
         self.history: list[tuple[int, int]] = []        # (unix time, MB) every ~30 s, last 2 hours
         self._last_trim_at = self.current
+        self._last_trim_t = time.time()
         self.chats = threading.BoundedSemaphore(int(os.environ.get("MAX_CHATS") or 10))
         self.heavy = threading.BoundedSemaphore(int(os.environ.get("MAX_HEAVY") or 2))
         self.active_chats = 0
@@ -110,11 +111,12 @@ class Guard:
             now = int(time.time())
             if not self.history or now - self.history[-1][0] >= 30:
                 self.history = (self.history + [(now, int(mb))])[-240:]
-        # memory went up noticeably, or we're above normal: give the heap back
-        if self.override is None and (mb - self._last_trim_at > 25 or (new != "normal")):
+        # memory went up noticeably, we're above normal, or a minute passed: give the heap back
+        if self.override is None and (mb - self._last_trim_at > 25 or new != "normal" or time.time() - self._last_trim_t > 60):
             trim()
             self.counts["trims"] += 1
             self._last_trim_at = rss_mb()
+            self._last_trim_t = time.time()
         return self.level
 
     def start(self) -> None:

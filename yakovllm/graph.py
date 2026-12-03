@@ -578,6 +578,19 @@ def build(repo: str, title: str, files: dict[str, str], deps: dict | None = None
         if t in ("calls", "renders") and b.nodes[s]["t"] in ("test", "function", "method") \
                 and TEST_FILE.search(b.nodes[s]["p"]) and not TEST_FILE.search(b.nodes[d]["p"]):
             b.edge(d, s, "tested_by", b.nodes[s]["p"], e[4], e[5], HOW[e[6]])
+    # endpoints a test file names by path (helpers, f-strings, other HTTP clients): weaker evidence
+    for key, r in out["routes"].items():
+        if any(e[0] == r and e[2] == EDGE_TYPES.index("tested_by") for e in b.edges.values()):
+            continue
+        stem = re.sub(r"/\{\}.*$", "", key.split(" ", 1)[1]).rstrip("/")
+        if len(stem) < 4 or stem.count("/") < 1:
+            continue
+        rx = re.compile(re.escape(stem) + r"(?![\w-])")
+        for rel, txt in files.items():
+            if TEST_FILE.search(rel) and rel in file_ix and rx.search(txt):
+                b.edge(r, file_ix[rel], "tested_by", rel, txt.count("\n", 0, rx.search(txt).start()) + 1, 0.6, "name")
+                break
+
     # by name, for symbols no resolved test reaches (e.g. tests that import through a package)
     tested = {s for (s, d, t) in b.edges if t == "tested_by"}
     test_text = {rel: txt for rel, txt in files.items() if TEST_FILE.search(rel) and rel in file_ix}

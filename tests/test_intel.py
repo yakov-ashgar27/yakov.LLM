@@ -264,3 +264,25 @@ def test_server_survives_a_corrupt_knowledge_base(tmp_path, monkeypatch):
     finally:
         monkeypatch.delenv("KB_PATH")
         importlib.reload(server)
+
+
+def test_sync_backfills_missing_commit_history(tmp_path, monkeypatch):
+    from test_system import _git_repo
+    from yakovllm import history, ingest
+    from yakovllm.sync import GitHubSync
+    src = tmp_path / "src"
+    _git_repo(src / "alpha", {"README.md": "# Alpha\n\nAlpha counts penguins on ice floes all day long, every day.\n"})
+    listing = [{"full_name": "u/alpha", "pushed_at": "2026-01-01T00:00:00Z", "description": "", "homepage": "", "stars": 0}]
+    monkeypatch.setattr(ingest, "list_user_repos_meta", lambda user: list(listing))
+    monkeypatch.setattr(ingest, "clone", lambda full: src / full.split("/")[1])
+    monkeypatch.setattr(history, "enabled", lambda: False)
+    s = GitHubSync("u", tmp_path / "kb.json")
+    s.check()                                                         # indexed without history
+    monkeypatch.setattr(history, "enabled", lambda: True)
+    monkeypatch.setattr(history, "fetch", lambda full, key, title: [{"id": f"{key}:(history):1-1", "repo": key, "path": history.PATH,
+                                                                     "start": 1, "end": 1, "title": "history", "kind": "history", "text": "c1"}])
+    r = s.check()                                                     # nothing pushed, but history is filled in
+    assert r.get("history_added") == ["alpha"]
+    kb = json.loads((tmp_path / "kb.json").read_text())
+    assert any(c["path"] == history.PATH for c in kb["chunks"])
+    assert s.check().get("history_added") is None                    # and only once

@@ -1,0 +1,141 @@
+{
+ "minutes": 4.0,
+ "requests": 875,
+ "uncontrolled_failures": {},
+ "memory_mb": {
+  "start": 91.1,
+  "mean": 189.9,
+  "peak": 270.9,
+  "end_idle": 0.0,
+  "trend_mb_per_hour_under_load": 3269.8,
+  "warn": 282,
+  "limit": 512
+ },
+ "cpu_mean_pct": 24.8,
+ "phases": [
+  {
+   "phase": "10 users",
+   "requests": 239,
+   "outcomes": {
+    "hung_up": 34,
+    "ok": 205
+   },
+   "latency_p50": 2.11,
+   "latency_p95": 4.58,
+   "rss_mean": 172.2,
+   "rss_peak": 244.2,
+   "cpu_mean": 18.9
+  },
+  {
+   "phase": "25 users",
+   "requests": 271,
+   "outcomes": {
+    "hung_up": 24,
+    "ok": 247
+   },
+   "latency_p50": 4.38,
+   "latency_p95": 6.74,
+   "rss_mean": 165.5,
+   "rss_peak": 188.9,
+   "cpu_mean": 33.4
+  },
+  {
+   "phase": "40 users + deep",
+   "requests": 365,
+   "outcomes": {
+    "hung_up": 44,
+    "ok": 321
+   },
+   "latency_p50": 7.69,
+   "latency_p95": 10.63,
+   "rss_mean": 195.6,
+   "rss_peak": 270.9,
+   "cpu_mean": 39.3
+  },
+  {
+   "phase": "10 users",
+   "requests": 239,
+   "outcomes": {
+    "hung_up": 34,
+    "ok": 205
+   },
+   "latency_p50": 2.11,
+   "latency_p95": 4.58,
+   "rss_mean": 172.2,
+   "rss_peak": 244.2,
+   "cpu_mean": 18.9
+  },
+  {
+   "phase": "idle / recovery",
+   "requests": 0,
+   "outcomes": {},
+   "latency_p50": null,
+   "latency_p95": null,
+   "rss_mean": 239.0,
+   "rss_peak": 244.0,
+   "cpu_mean": 0.9
+  }
+ ],
+ "faults_injected": {
+  "429": 51,
+  "503": 23,
+  "hang": 12,
+  "cut": 20,
+  "rewrite_500": 42,
+  "streams": 875
+ },
+ "syncs_under_load": [
+  {
+   "t": 110,
+   "result": {
+    "added": [],
+    "updated": [
+     "docmind"
+    ],
+    "removed": []
+   },
+   "error": null,
+   "chunks": 7595
+  },
+  {
+   "t": 220,
+   "result": {
+    "added": [],
+    "updated": [
+     "featureledger-feature-p-l-safe-deprecation-radar"
+    ],
+    "removed": []
+   },
+   "error": null,
+   "chunks": 7595
+  },
+  {
+   "t": 270.08578991889954,
+   "error": "<urlopen error [Errno 111] Connection refused>"
+  }
+ ],
+ "guard": {
+  "level": "normal",
+  "peak_mb": 346.7,
+  "trims": 6,
+  "deferred": 9,
+  "degraded": 0,
+  "rejected": 0,
+  "busy": 9,
+  "level_changes": 2
+ },
+ "server_metrics": {
+  "chats": 875,
+  "errors": 0,
+  "cancelled": 102,
+  "fallbacks": 20,
+  "investigations": 572,
+  "analyses": 672
+ },
+ "alive_at_end": true,
+ "measured_at": "2026-12-03T17:21:02Z",
+ "pass": false,
+ "failures": [
+  "memory grows 3269.8 MB/h"
+ ]
+}

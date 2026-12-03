@@ -25,6 +25,7 @@
     const P1 = new Set(cfg.prefix1.split(''));
     const P2 = new Set(cfg.prefix2);
     const GLOSSARY = cfg.glossary;
+    const CONCEPTS = cfg.concepts || {};
     const ALIASES = cfg.aliases;
 
     const normalize = (t) => t.normalize('NFKC').replace(/[֑-ׇ]/g, '');
@@ -81,6 +82,8 @@
       const extra = [];
       for (const he of Object.keys(GLOSSARY)) if (he.includes(' ') && norm.includes(he)) extra.push(...GLOSSARY[he]);
       for (const t of tokens) if (Object.prototype.hasOwnProperty.call(GLOSSARY, t)) extra.push(...GLOSSARY[t]);
+      // a Hebrew word's English target may itself be an engineering concept (same rule as tokenizer.py)
+      for (const e of extra.slice()) if (Object.prototype.hasOwnProperty.call(CONCEPTS, e)) extra.push(...CONCEPTS[e]);
       const have = new Set(tokens);
       return tokens.concat(extra.filter((e) => !have.has(e)));
     }

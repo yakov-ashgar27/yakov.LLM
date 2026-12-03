@@ -1,0 +1,18 @@
+name: Validate answers on the live server
+# Manual only. Asks a fixed question set (temporary chats, paced for the free model tier) and
+# prints every answer with its evidence, for grading (eval/v3/grade_answers.py).
+on:
+  workflow_dispatch:
+    inputs:
+      questions:
+        description: question file in the repo
+        default: eval/v3/live_sample.json
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/live_answers.py "${{ inputs.questions }}"
