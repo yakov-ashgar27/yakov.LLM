@@ -35,8 +35,10 @@ for i, q in enumerate(qs):
                     d = json.loads(line[5:])
                     if ev == "meta":
                         out["sources"] = [{"n": s.get("n"), "repo": s["repo"], "path": s["path"], "start": s.get("start"),
-                                           "end": s.get("end"), "kind": s.get("kind"), "text": s.get("text", "")[:1500]} for s in d["sources"]]
+                                           "end": s.get("end"), "kind": s.get("kind"), "text": s.get("text", "")[:1500],
+                                           "evidence": s.get("evidence")} for s in d["sources"]]
                         out["reasoning"] = d.get("reasoning")
+                        out["freshness"] = d.get("freshness")
                     elif ev == "delta":
                         out["answer"] += d["text"]
                     elif ev == "verify":
