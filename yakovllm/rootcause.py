@@ -23,6 +23,7 @@ from __future__ import annotations
 import re
 import time
 
+from . import envmap
 from .freshness import TRUSTED
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -74,7 +75,10 @@ CHECKS = {  # a concrete way to tell a hypothesis apart from the others
 }
 CAT_HE = {"auth": "אימות", "permission": "הרשאות", "validation": "ולידציה", "not_found": "לא נמצא", "conflict": "התנגשות",
           "timeout": "timeout", "network": "רשת/שירות חיצוני", "database": "מסד נתונים", "config": "הגדרות/סביבה",
-          "startup": "עליית השרת", "slow": "ביצועים", "server": "שגיאת שרת", "error": "שגיאה", "rate_limit": "הגבלת קצב"}
+          "startup": "עליית השרת", "slow": "ביצועים", "server": "שגיאת שרת", "error": "שגיאה", "rate_limit": "הגבלת קצב",
+          "config_local_default": "ערך ברירת מחדל שמצביע על localhost", "config_required": "משתנה סביבה חובה שלא הוגדר",
+          "config_secret": "סוד או מפתח שלא הוגדר בסביבה", "config_frontend_build": "כתובת ה-API שנקבעת בזמן build של ה-frontend",
+          "config_database": "חיבור למסד הנתונים", "config_deploy": "הגדרות הפריסה (Docker / שרת / proxy)"}
 
 
 @dataclass
@@ -175,7 +179,7 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
                 s += 3
             elif p.get("cat") in related:
                 s += 1.5
-                if p["kind"] == "except" and p.get("swallow"):
+                if p["kind"] in ("except", "promise_catch") and p.get("swallow"):
                     s += 1.5   # a swallowed error is a classic hidden cause
             if p.get("code") and p["code"] in sym["status"]:
                 s += 4
@@ -184,7 +188,7 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
             if sym["quoted"] and p.get("msg"):
                 s += 6 * max(_msg_match(q, p["msg"]) for q in sym["quoted"])
             s += 0.4 * len(qwords & _words(f'{p.get("msg", "")} {p.get("cond", "")} {func} {p["path"]}'))
-            if p["kind"] == "except" and p.get("swallow"):
+            if p["kind"] in ("except", "promise_catch") and p.get("swallow"):
                 s += 1 if ("database" in sym["cats"] or "server" in sym["cats"]) else 0
             if p["kind"] in ("env", "env_required") and "config" in sym["cats"]:
                 s += 1.5
@@ -226,8 +230,26 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
         if cat not in by_cat and cat != "server":
             hyps.append({"cat": cat, "score": 0.0, "for": [], "against": ["no matching failure point found in the indexed code"],
                          "check": CHECKS.get(cat, CHECKS["error"])})
+    # configuration failures: the generic "config" category becomes concrete hypotheses from the
+    # project's environment map (localhost defaults, required values, build-time URLs, secrets, ...)
+    env_files = []
+    if {"config", "startup"} & set(sym["cats"]):
+        envh = []
+        for r in repos[:2]:
+            for h in envmap.hypotheses(getattr(intel, "env", {}).get(r) or {}, sym["cats"]):
+                envh.append({**h, "for": [f"{r}:{x}" if ":" in x.split(" ")[0] else x for x in h["for"]], "repo": r})
+        if envh:
+            gen = next((h for h in hyps if h["cat"] == "config"), None)
+            base = gen["score"] if gen else max([h["score"] for h in hyps] + [10])
+            top = max(h["score"] for h in envh)
+            hyps = [h for h in hyps if h["cat"] != "config"]
+            for h in envh:
+                hyps.append({"cat": h["cat"], "score": round(base * h["score"] / top, 1), "for": h["for"], "against": h["against"],
+                             "check": h["check"]})
+                env_files += [(h["repo"], f) for f in h["files"][:2]]
+            steps.append(f"environment map: {len(envh)} configuration hypotheses")
     hyps.sort(key=lambda h: -h["score"])
-    hyps = hyps[:5]
+    hyps = hyps[:6]
 
     # ---- 6. evidence integrity: an origin proves something only if it is still the current code
     exact = [o for o in origin if o[0] >= 0.99]
@@ -257,8 +279,8 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
         verdict = (f"PROVEN ORIGIN: the message is raised in {r}:{p['path']} ({p['func']}) in {len(exact)} places - "
                    + "; ".join(f"line {q['line']} when `{q.get('cond') or '?'}`" for _, _, q in exact)
                    + ". Which of these conditions is true needs the runtime inputs; the checks below tell them apart.")
-    elif stale and any(ev["status"] == "unverified" for _, _, ev in stale):
-        r, p, ev = next(x for x in stale if x[2]["status"] == "unverified")
+    elif stale and any(ev["status"] == "unverified" or ev.get("current_line") for _, _, ev in stale):
+        r, p, ev = next(x for x in stale if x[2]["status"] == "unverified" or x[2].get("current_line"))
         verdict = (f"MOST LIKELY: the message is raised at {r}:{p['path']}:{p['line']} in the indexed code (commit "
                    f"{ev['indexed_commit'][:7] or '?'}), but that couldn't be confirmed against the current code ({ev['note']}). "
                    "Not proven until it is.")
@@ -281,7 +303,7 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
             missing.insert(0, "the environment variables in each environment: " + ", ".join(envs))
 
     # error handling on the path: swallowed errors hide the real cause
-    swallowed = [f'{r}:{p["path"]}:{p["line"]} except {p.get("exc", "")}' for s, r, p, d in points if p["kind"] == "except" and p.get("swallow")][:3]
+    swallowed = [f'{r}:{p["path"]}:{p["line"]} except {p.get("exc", "")}' for s, r, p, d in points if p["kind"] in ("except", "promise_catch") and p.get("swallow")][:3]
     tests = []
     for n in entry_nodes + [i for i in list(seen)[:20]]:
         for e in g.out[n] if n < len(g.out) else []:
@@ -308,8 +330,17 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
         if h and h.chunk["id"] not in seen_c:
             seen_c.add(h.chunk["id"])
             hits.append(h)
+    for r, path in dict.fromkeys(env_files):   # the settings / deployment files behind the config hypotheses
+        if len(hits) >= 4:
+            break
+        for i in ix.chunks_of(r, path)[:1]:
+            c = ix.chunks[i]
+            if c["id"] not in seen_c:
+                seen_c.add(c["id"])
+                from .search import Hit
+                hits.append(Hit(c, 1.0, []))
     for s, r, p, d in points[:8]:
-        if len(hits) >= 6:
+        if len(hits) >= 7:
             break
         h = ix.chunk_at(r, p["path"], p["line"])
         if h and h.chunk["id"] not in seen_c:

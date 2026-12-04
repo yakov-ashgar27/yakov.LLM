@@ -106,7 +106,13 @@ def lead(rc: dict | None, he: bool) -> str:
         parts.append(s)
     elif v == "MOST LIKELY":
         stale = ev and ev.get("status") not in (None, "current", "verified", "moved")
-        if stale:
+        if stale and ev.get("current_line"):
+            parts.append(("**🟡 השערה מובילה — לא הוכחה** · ההודעה עדיין מופיעה בקוד הנוכחי ב-" f"`{ev['path']}:{ev['current_line']}`, "
+                          "אבל הקוד סביבה השתנה מאז האינדוקס, ולכן התנאי שמוביל אליה עדיין לא מאומת.")
+                         if he else
+                         ("**🟡 Leading hypothesis — not proven** · The message is still in the current code at " f"`{ev['path']}:{ev['current_line']}`, "
+                          "but the code around it changed since indexing, so the condition that leads to it isn't verified yet."))
+        elif stale:
             parts.append(("**🟡 השערה מובילה — לא הוכחה** · ההודעה נמצאה ב-" f"`{ev['path']}:{ev['indexed_line']}` בגרסה שאונדקסה "
                           f"(commit {ev.get('indexed_commit', '')[:7] or '?'}), אך לא ניתן היה לאמת שהיא עדיין שם בקוד הנוכחי, ולכן זו עדיין השערה ולא הוכחה.")
                          if he else

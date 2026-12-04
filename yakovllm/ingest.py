@@ -39,10 +39,11 @@ TEXT_EXT = {
 }
 SKIP_DIRS = {".git", "node_modules", "dist", "build", ".venv", "venv", "__pycache__", ".cache", "coverage", ".next"}
 SKIP_FILES = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock"}
-JSON_KEEP = {"package.json", "manifest.webmanifest", "tsconfig.json"}
+JSON_KEEP = {"package.json", "manifest.webmanifest", "tsconfig.json", "vercel.json"}
+CONFIG_KEEP = {".env.example", ".env.sample", ".env.template", "nginx.conf", "procfile"}   # never .env itself
 MAX_BYTES = 200_000
 CODE_FOR_INTEL = {".py", ".pyw", ".js", ".mjs", ".jsx", ".ts", ".tsx", ".java", ".kt", ".sql"}
-KB_VERSION = 6          # bump when chunks or metadata change shape: forces a full re-index
+KB_VERSION = 7          # bump when chunks or metadata change shape: forces a full re-index
 IGNORE_FILE = ".yakovllm-ignore"  # optional, in a repo's root: glob patterns of files to skip
 CODE_EXT = {".py", ".pyw", ".ts", ".tsx", ".js", ".mjs", ".jsx", ".html", ".htm", ".css", ".sql", ".sh", ".bat",
             ".java", ".kt", ".c", ".h", ".cpp", ".hpp", ".cs", ".go", ".rs", ".swift", ".php", ".rb",
@@ -100,8 +101,8 @@ def wanted(rel: str) -> bool:
     if name in SKIP_FILES or name.endswith(".min.js"):
         return False
     low = name.lower()
-    if low == "dockerfile" or low.startswith("dockerfile."):
-        return True
+    if low == "dockerfile" or low.startswith("dockerfile.") or low in CONFIG_KEEP:
+        return True   # deployment configuration: what differs between a laptop and production
     ext = os.path.splitext(low)[1]
     if ext == ".json":
         return name in JSON_KEEP

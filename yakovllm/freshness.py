@@ -210,6 +210,12 @@ class Freshness:
         new = locate(text, anchor, line)
         if new is None:
             ev["status"], ev["note"] = CHANGED, "the quoted line is no longer in the current version of the file"
+            if expect:   # the line changed; is the message itself still raised somewhere in the file?
+                rows = [i + 1 for i, row in enumerate(text.split("\n")) if expect in row]
+                if rows:
+                    ev["current_line"] = min(rows, key=lambda n: abs(n - line))
+                    ev["note"] = (f"the code around it changed since indexing; the message is still in the current file "
+                                  f"at line {ev['current_line']}")
         elif new == line:
             ev["status"] = VERIFIED
         else:

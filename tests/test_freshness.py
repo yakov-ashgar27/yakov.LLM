@@ -100,3 +100,16 @@ def test_rca_never_proves_from_stale_evidence():
     f = fresh(fail=True)
     rep = rootcause.investigate(q, ix(), intel, ["demo"], [], fresh=f)
     assert rep.info["verdict"] == "MOST LIKELY" and "couldn't be confirmed" in rep.info["verdict_text"]
+
+
+def test_changed_line_with_the_message_still_present_is_not_proof_but_points_to_it():
+    from types import SimpleNamespace
+    from yakovllm import rootcause
+    from yakovllm.graph import Graph
+    point = {"path": "app.py", "line": 3, "func": "save", "kind": "raise", "cond": "not x", "exc": "ValueError",
+             "msg": "nothing to save", "code": None, "cat": "validation"}
+    intel = SimpleNamespace(faults={"demo": [point]}, arch={"demo": {"layers": {}, "tables": {}}}, commits={}, graph=Graph({"repos": {}}))
+    f = fresh(current_text="def save(x, strict):\n    if strict and not x:\n        raise TypeError('nothing to save')\n")
+    f.note_heads({"demo": SHA_NEW})
+    rep = rootcause.investigate('Why "nothing to save" in demo?', ix(), intel, ["demo"], [], fresh=f)
+    assert rep.info["verdict"] == "MOST LIKELY" and rep.info["evidence"][0]["current_line"] == 3

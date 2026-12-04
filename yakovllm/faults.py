@@ -20,7 +20,8 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-MAX_POINTS = 600
+MAX_POINTS = 900
+MAX_PER_FILE = 120
 TEST = re.compile(r"(^|/)(tests?|__tests__|e2e|spec)/|(^|/)test_[^/]+\.py$|_test\.py$|\.(test|spec)\.[jt]sx?$")
 TOOLING = re.compile(r"(^|/)(scripts|tools|docs|eval|migrations|alembic/versions)/")
 CODE = (".py", ".pyw", ".js", ".mjs", ".jsx", ".ts", ".tsx")
@@ -259,14 +260,32 @@ def architecture(files: dict[str, str]) -> dict:
     return {"layers": out, "tables": dict(list(tables.items())[:80])}
 
 
+# what a root-cause investigation needs most, first: when a project has more points than the cap,
+# the least telling ones (awaits, status checks) are the ones left out
+PRIORITY = {"raise": 0, "error_response": 0, "env_required": 1, "env": 1, "except": 2, "promise_catch": 2, "reject": 2,
+            "db_write": 3, "timeout": 3, "external": 3, "http_check": 4, "await": 5}
+
+
 def extract(files: dict[str, str]) -> dict:
     points: list[dict] = []
     for rel, text in files.items():
-        if TEST.search(rel) or not rel.endswith(CODE) or len(points) >= MAX_POINTS:
+        if TEST.search(rel) or not rel.endswith(CODE):
             continue
         try:
-            pts = python_points(rel, text) if rel.endswith((".py", ".pyw")) else js_points(rel, text)
+            if rel.endswith((".py", ".pyw")):
+                pts = python_points(rel, text)
+            else:   # only what can fail: routes are in the graph, awaits inside a try are handled
+                pts = [p for p in js_points_v2(rel, text) if p["kind"] != "route" and not (p["kind"] == "await" and p.get("in_try"))]
         except RecursionError:
             pts = []
-        points.extend(pts[: MAX_POINTS - len(points)])
+        points.extend(pts[:MAX_PER_FILE])
+    if len(points) > MAX_POINTS:
+        points.sort(key=lambda p: PRIORITY.get(p["kind"], 4))
+        points = points[:MAX_POINTS]
     return {"faults": points, "arch": architecture(files)}
+
+
+def js_points_v2(rel: str, text: str) -> list[dict]:
+    """Lexer + block-structure scanner (yakovllm/jsscan.py), measured against the TypeScript AST."""
+    from . import jsscan
+    return jsscan.points(rel, text)

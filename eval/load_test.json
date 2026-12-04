@@ -1,26 +1,26 @@
 {
  "users": 10,
  "seconds": 25,
- "requests": 98,
+ "requests": 99,
  "outcomes": {
   "hung_up": 12,
-  "ok": 86
+  "ok": 87
  },
  "memory_mb": {
   "start": 83,
   "peak": 103,
-  "mean_middle_third": 102,
+  "mean_middle_third": 101,
   "mean_last_third": 103,
   "warn_threshold": 282,
   "limit": 512
  },
  "latency_s": {
-  "p50": 2.07,
-  "p95": 2.42
+  "p50": 2.08,
+  "p95": 2.43
  },
  "guard": {
   "level": "normal",
-  "peak_mb": 103.1,
+  "peak_mb": 103.2,
   "trims": 2,
   "deferred": 0,
   "degraded": 0,
@@ -30,5 +30,5 @@
  "alive_at_end": true,
  "pass": true,
  "failures": [],
- "measured_at": "2026-12-04T08:13:21Z"
+ "measured_at": "2026-12-04T08:25:13Z"
 }
