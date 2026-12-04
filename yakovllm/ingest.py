@@ -39,10 +39,11 @@ TEXT_EXT = {
 }
 SKIP_DIRS = {".git", "node_modules", "dist", "build", ".venv", "venv", "__pycache__", ".cache", "coverage", ".next"}
 SKIP_FILES = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock"}
-JSON_KEEP = {"package.json", "manifest.webmanifest", "tsconfig.json"}
+JSON_KEEP = {"package.json", "manifest.webmanifest", "tsconfig.json", "vercel.json"}
+CONFIG_KEEP = {".env.example", ".env.sample", ".env.template", "nginx.conf", "procfile"}   # never .env itself
 MAX_BYTES = 200_000
 CODE_FOR_INTEL = {".py", ".pyw", ".js", ".mjs", ".jsx", ".ts", ".tsx", ".java", ".kt", ".sql"}
-KB_VERSION = 6          # bump when chunks or metadata change shape: forces a full re-index
+KB_VERSION = 7          # bump when chunks or metadata change shape: forces a full re-index
 IGNORE_FILE = ".yakovllm-ignore"  # optional, in a repo's root: glob patterns of files to skip
 CODE_EXT = {".py", ".pyw", ".ts", ".tsx", ".js", ".mjs", ".jsx", ".html", ".htm", ".css", ".sql", ".sh", ".bat",
             ".java", ".kt", ".c", ".h", ".cpp", ".hpp", ".cs", ".go", ".rs", ".swift", ".php", ".rb",
@@ -69,7 +70,8 @@ def list_user_repos_meta(user: str) -> list[dict]:
     """Public, non-fork, non-archived repos of a GitHub user, with their last push time."""
     data = github_api(f"https://api.github.com/users/{user}/repos?per_page=100&type=owner&sort=pushed")
     return [{"full_name": d["full_name"], "pushed_at": d.get("pushed_at", ""), "description": d.get("description") or "",
-             "homepage": d.get("homepage") or "", "stars": d.get("stargazers_count", 0)}
+             "homepage": d.get("homepage") or "", "stars": d.get("stargazers_count", 0),
+             "default_branch": d.get("default_branch") or "main"}
             for d in data if not d.get("fork") and not d.get("archived")]
 
 
@@ -99,8 +101,8 @@ def wanted(rel: str) -> bool:
     if name in SKIP_FILES or name.endswith(".min.js"):
         return False
     low = name.lower()
-    if low == "dockerfile" or low.startswith("dockerfile."):
-        return True
+    if low == "dockerfile" or low.startswith("dockerfile.") or low in CONFIG_KEEP:
+        return True   # deployment configuration: what differs between a laptop and production
     ext = os.path.splitext(low)[1]
     if ext == ".json":
         return name in JSON_KEEP
@@ -115,11 +117,12 @@ def repo_info(path: Path, fallback_name: str) -> dict:
         m = re.search(r"github\.com[/:]([^/]+)/([^/]+?)(?:\.git)?$", remote)
         owner, name = (m.group(1), m.group(2)) if m else ("", fallback_name)
         branch = git("rev-parse", "--abbrev-ref", "HEAD", cwd=path)
-        commit = git("rev-parse", "--short", "HEAD", cwd=path)
+        full = git("rev-parse", "HEAD", cwd=path)
+        commit = full[:7]
         committed = git("log", "-1", "--format=%cI", cwd=path)
     except Exception:
-        owner, name, branch, commit, committed = "", fallback_name, "main", "", ""
-    return {"owner": owner, "name": name, "branch": branch, "commit": commit, "committed_at": committed,
+        owner, name, branch, commit, committed, full = "", fallback_name, "main", "", "", ""
+    return {"owner": owner, "name": name, "branch": branch, "commit": commit, "commit_full": full, "committed_at": committed,
             "url": f"https://github.com/{owner}/{name}" if owner else ""}
 
 

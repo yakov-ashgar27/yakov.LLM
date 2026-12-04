@@ -26,7 +26,8 @@ HISTORY_BACKFILL = 4   # projects per sync run that get missing commit history
 
 class GitHubSync:
     def __init__(self, user: str, kb_path: Path, interval_min: float = 30,
-                 on_update: Callable[[dict], None] | None = None, current: Callable[[], dict] | None = None):
+                 on_update: Callable[[dict], None] | None = None, current: Callable[[], dict] | None = None,
+                 freshness=None):
         self.user = user
         self.kb_path = Path(kb_path)
         self.interval = max(1.0, float(interval_min)) * 60
@@ -34,6 +35,7 @@ class GitHubSync:
         # the knowledge base the server already holds: re-reading kb.json would build a second
         # full copy in memory (~100 MB at the peak) just to compare push dates
         self.current = current
+        self.freshness = freshness   # evidence integrity: GitHub's current commit per project
         self._lock = threading.Lock()
         self._wake = threading.Event()
         self.status: dict = {"user": user, "enabled": True, "interval_min": self.interval / 60,
@@ -62,6 +64,10 @@ class GitHubSync:
         self.status["running"] = True
         try:
             listed = ingest.list_user_repos_meta(self.user)
+            if self.freshness is not None:   # GitHub's head per project (git ls-remote: no API quota)
+                from .freshness import ls_remote
+                self.freshness.note_heads({m["full_name"].split("/")[-1].lower(): ls_remote(*m["full_name"].split("/", 1), m.get("default_branch") or "main")
+                                           for m in listed})
             kb = self._load()
             if kb.get("version") != ingest.KB_VERSION:
                 force = True  # the knowledge base format changed: rebuild every repo once
@@ -144,6 +150,8 @@ class GitHubSync:
                 if self.on_update:
                     self.on_update(new_kb)
             self.status.update(last_check=time.time(), last_error=None, last_result=result)
+            if self.freshness is not None:
+                self.freshness.note_sync(result.get("failed"))
             ingest.log(f"sync {self.user}: {result}")
             return result
         except Exception as e:  # network down, rate limit, git error: keep serving the old index

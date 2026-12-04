@@ -22,6 +22,9 @@ from __future__ import annotations
 
 import re
 import time
+
+from . import envmap
+from .freshness import TRUSTED
 from collections import defaultdict
 from dataclasses import dataclass, field
 
@@ -43,6 +46,7 @@ SYMPTOM = [  # (category, words in the question)
                  r"(?:get )?(?:saved|stored|persisted|save|store|persist)|לא נשמר|לא נשמרים|לא נשמרות|לא נכתב|נמחק|נעלם|persist|database|"
                  r"מסד|db\b|\\btables?\\b|טבלה|lost (?:data|changes)|נתונים נעלמים|commit|transaction|rollback"),
     ("config", r"locally|מקומית|אצלי|production|פרודקשן|ייצור|environment|סביבה|env\b|config|הגדר|deploy|פריס|works on my|staging|"
+               r"\bvariable\b|משתנה|api (?:url|address|base)|כתובת (?:ה-?)?api|\bbuild\b|still uses|עדיין משתמש|"
                r"on the server|בשרת|after deploy|אחרי (?:ה)?פריסה|render|docker|heroku|vercel"),
     ("startup", r"start ?up|on start|boot|עולה|בעלייה|crash on|קורס בעלייה|won'?t start|לא עולה|import error"),
     ("slow", r"slow|איטי|latency|performance|ביצועים|takes (?:long|forever)|לוקח הרבה זמן"),
@@ -72,7 +76,10 @@ CHECKS = {  # a concrete way to tell a hypothesis apart from the others
 }
 CAT_HE = {"auth": "אימות", "permission": "הרשאות", "validation": "ולידציה", "not_found": "לא נמצא", "conflict": "התנגשות",
           "timeout": "timeout", "network": "רשת/שירות חיצוני", "database": "מסד נתונים", "config": "הגדרות/סביבה",
-          "startup": "עליית השרת", "slow": "ביצועים", "server": "שגיאת שרת", "error": "שגיאה", "rate_limit": "הגבלת קצב"}
+          "startup": "עליית השרת", "slow": "ביצועים", "server": "שגיאת שרת", "error": "שגיאה", "rate_limit": "הגבלת קצב",
+          "config_local_default": "ערך ברירת מחדל שמצביע על localhost", "config_required": "משתנה סביבה חובה שלא הוגדר",
+          "config_secret": "סוד או מפתח שלא הוגדר בסביבה", "config_frontend_build": "כתובת ה-API שנקבעת בזמן build של ה-frontend",
+          "config_database": "חיבור למסד הנתונים", "config_deploy": "הגדרות הפריסה (Docker / שרת / proxy)"}
 
 
 @dataclass
@@ -102,11 +109,44 @@ def _msg_match(quoted: str, msg: str) -> float:
     q, m = quoted.lower().rstrip(". "), msg.lower()
     if q in m or (len(m) >= 12 and m in q):
         return 1.0
+    # a typo inside the quote ("chos" for "chaos"): every quoted word matches a message word in order,
+    # exactly or one edit away -> it is the same message
+    qw, mw = re.findall(r"\w+", q), re.findall(r"\w+", m)
+    if len(qw) >= 3:
+        j, ok = 0, True
+        for w in qw:
+            while j < len(mw) and not (mw[j] == w or (len(w) >= 4 and _one_edit(w, mw[j]))):
+                j += 1
+            if j == len(mw):
+                ok = False
+                break
+            j += 1
+        if ok and sum(w in mw for w in qw) >= len(qw) - 1:
+            return 0.995
     a, b = _words(q), _words(m)
     return len(a & b) / len(a) if a else 0.0
 
 
-def investigate(question: str, ix, intel, scope: list[str], symbols: list[int]) -> Report | None:
+def _one_edit(a: str, b: str) -> bool:
+    if abs(len(a) - len(b)) > 1 or a == b:
+        return a == b
+    if len(a) == len(b):
+        d = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(d) == 1 or (len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]])
+    s, t = (a, b) if len(a) < len(b) else (b, a)
+    return any(s == t[:i] + t[i + 1:] for i in range(len(t)))
+
+
+def _literal_part(msg: str) -> str:
+    """The longest stretch of a message that is literal text in the source (f-string holes, %s, ... cut)."""
+    parts = [x.strip() for x in re.split(r"\{[^}]*\}|%[sdrf]|…|\.\.\.|\$\{\}", msg)]
+    best = max(parts, key=len) if parts else ""
+    return best[:60] if len(best) >= 8 else ""
+
+
+def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], fresh=None) -> Report | None:
+    """`fresh` (freshness.Freshness): checks that the origin's evidence is still the current code.
+    Without it (offline tools, old callers) the evidence is taken as of the indexed commit."""
     t0 = time.perf_counter()
     sym = symptom(question)
     repos = [r for r in (scope or list(intel.faults)) if r in intel.faults]
@@ -171,7 +211,7 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int]) 
                 s += 3
             elif p.get("cat") in related:
                 s += 1.5
-                if p["kind"] == "except" and p.get("swallow"):
+                if p["kind"] in ("except", "promise_catch") and p.get("swallow"):
                     s += 1.5   # a swallowed error is a classic hidden cause
             if p.get("code") and p["code"] in sym["status"]:
                 s += 4
@@ -180,7 +220,7 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int]) 
             if sym["quoted"] and p.get("msg"):
                 s += 6 * max(_msg_match(q, p["msg"]) for q in sym["quoted"])
             s += 0.4 * len(qwords & _words(f'{p.get("msg", "")} {p.get("cond", "")} {func} {p["path"]}'))
-            if p["kind"] == "except" and p.get("swallow"):
+            if p["kind"] in ("except", "promise_catch") and p.get("swallow"):
                 s += 1 if ("database" in sym["cats"] or "server" in sym["cats"]) else 0
             if p["kind"] in ("env", "env_required") and "config" in sym["cats"]:
                 s += 1.5
@@ -222,13 +262,57 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int]) 
         if cat not in by_cat and cat != "server":
             hyps.append({"cat": cat, "score": 0.0, "for": [], "against": ["no matching failure point found in the indexed code"],
                          "check": CHECKS.get(cat, CHECKS["error"])})
+    # configuration failures: the generic "config" category becomes concrete hypotheses from the
+    # project's environment map (localhost defaults, required values, build-time URLs, secrets, ...)
+    env_files = []
+    if {"config", "startup"} & set(sym["cats"]):
+        envh = []
+        for r in repos[:2]:
+            for h in envmap.hypotheses(getattr(intel, "env", {}).get(r) or {}, sym["cats"]):
+                envh.append({**h, "for": [f"{r}:{x}" if ":" in x.split(" ")[0] else x for x in h["for"]], "repo": r})
+        if envh:
+            gen = next((h for h in hyps if h["cat"] == "config"), None)
+            base = gen["score"] if gen else max([h["score"] for h in hyps] + [10])
+            top = max(h["score"] for h in envh)
+            hyps = [h for h in hyps if h["cat"] != "config"]
+            for h in envh:
+                hyps.append({"cat": h["cat"], "score": round(base * h["score"] / top, 1), "for": h["for"], "against": h["against"],
+                             "check": h["check"]})
+                env_files += [(h["repo"], f) for f in h["files"][:2]]
+            steps.append(f"environment map: {len(envh)} configuration hypotheses")
     hyps.sort(key=lambda h: -h["score"])
-    hyps = hyps[:5]
+    hyps = hyps[:6]
 
-    # ---- 6. verdict
-    exact = [o for o in origin if o[0] >= 0.99]
+    # ---- 6. evidence integrity: an origin proves something only if it is still the current code
+    exact = [o for o in origin if o[0] >= 0.99]   # exact, or the same message with one typo
+    if any(o[0] >= 1.0 for o in exact):            # an exact quote beats near-identical messages elsewhere
+        exact = [o for o in exact if o[0] >= 1.0]
+    evidence, stale = [], []
+    if fresh is not None and exact:
+        kept = []
+        for s, r, p in exact:
+            ev = fresh.verify(ix, r, p["path"], p["line"], expect=_literal_part(p.get("msg") or ""),
+                              intel_commit=getattr(intel, "commits", {}).get(r))
+            evidence.append(ev)
+            if ev["status"] in TRUSTED:
+                kept.append((s, r, {**p, "line": ev["line"]}))
+            else:
+                stale.append((r, p, ev))
+        exact = kept
+        if stale:
+            steps.append(f"evidence check: {len(stale)} origin(s) not confirmed in the current code")
+
     same_func = len({(r, p["path"], p["func"]) for _, r, p in exact}) == 1
-    if len(exact) == 1:
+    # a stale origin whose message is still in the current file (or couldn't be checked) is still a
+    # possible place: the origin can't be called unique, so no proof
+    pending = [x for x in stale if x[2]["status"] == "unverified" or x[2].get("current_line")]
+    if pending:
+        r, p, ev = pending[0]
+        verdict = (f"MOST LIKELY: the message is raised at {r}:{p['path']}:{p['line']} in the indexed code (commit "
+                   f"{ev['indexed_commit'][:7] or '?'}), but that couldn't be confirmed against the current code ({ev['note']})."
+                   + (f" It is also raised at {exact[0][1]}:{exact[0][2]['path']}:{exact[0][2]['line']}." if exact else "")
+                   + " Not proven until it is.")
+    elif len(exact) == 1:
         s, r, p = exact[0]
         verdict = (f"PROVEN ORIGIN: the message is raised only at {r}:{p['path']}:{p['line']} (in {p['func']})"
                    + (f", when `{p['cond']}`" if p.get("cond") else ", (no guarding condition: read the lines above it)")
@@ -238,6 +322,11 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int]) 
         verdict = (f"PROVEN ORIGIN: the message is raised in {r}:{p['path']} ({p['func']}) in {len(exact)} places - "
                    + "; ".join(f"line {q['line']} when `{q.get('cond') or '?'}`" for _, _, q in exact)
                    + ". Which of these conditions is true needs the runtime inputs; the checks below tell them apart.")
+    elif stale:
+        r, p, ev = stale[0]
+        verdict = (f"INSUFFICIENT EVIDENCE: the indexed code (commit {ev['indexed_commit'][:7] or '?'}) raised this message at "
+                   f"{r}:{p['path']}:{p['line']}, but {ev['note']}. The index is out of date for this file; the cause can't be "
+                   "named from it.")
     elif len(hyps) >= 2 and hyps[0]["score"] >= 1.5 * max(hyps[1]["score"], 1) and hyps[0]["for"]:
         verdict = f"MOST LIKELY: {hyps[0]['cat']} (score {hyps[0]['score']} vs {hyps[1]['score']}) - a hypothesis, not proven."
     elif hyps and hyps[0]["for"] and len(hyps) == 1:
@@ -252,7 +341,7 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int]) 
             missing.insert(0, "the environment variables in each environment: " + ", ".join(envs))
 
     # error handling on the path: swallowed errors hide the real cause
-    swallowed = [f'{r}:{p["path"]}:{p["line"]} except {p.get("exc", "")}' for s, r, p, d in points if p["kind"] == "except" and p.get("swallow")][:3]
+    swallowed = [f'{r}:{p["path"]}:{p["line"]} except {p.get("exc", "")}' for s, r, p, d in points if p["kind"] in ("except", "promise_catch") and p.get("swallow")][:3]
     tests = []
     for n in entry_nodes + [i for i in list(seen)[:20]]:
         for e in g.out[n] if n < len(g.out) else []:
@@ -279,21 +368,57 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int]) 
         if h and h.chunk["id"] not in seen_c:
             seen_c.add(h.chunk["id"])
             hits.append(h)
+    for r, path in dict.fromkeys(env_files):   # the settings / deployment files behind the config hypotheses
+        if len(hits) >= 4:
+            break
+        for i in ix.chunks_of(r, path)[:1]:
+            c = ix.chunks[i]
+            if c["id"] not in seen_c:
+                seen_c.add(c["id"])
+                from .search import Hit
+                hits.append(Hit(c, 1.0, []))
     for s, r, p, d in points[:8]:
-        if len(hits) >= 6:
+        if len(hits) >= 7:
             break
         h = ix.chunk_at(r, p["path"], p["line"])
         if h and h.chunk["id"] not in seen_c:
             seen_c.add(h.chunk["id"])
             hits.append(h)
-    info = {"verdict": verdict.split(":")[0], "top": hyps[0]["cat"] if hyps else None, "hypotheses": [(h["cat"], h["score"]) for h in hyps],
+    # contradictions the answer must not hide
+    conflicts = []
+    if len({(r, p["path"], p.get("func")) for sc, r, p in origin if sc >= 0.99}) > 1 and not (len(exact) == 1 or (exact and same_func)):
+        conflicts.append({"type": "multi_origin", "detail": ", ".join(f'{r}:{p["path"]}:{p["line"]}' for _, r, p in origin[:3])})
+    if hyps and hyps[0]["for"] and hyps[0]["against"]:
+        conflicts.append({"type": "against", "detail": "; ".join(hyps[0]["against"])})
+    if len(hyps) >= 2 and hyps[1]["for"] and hyps[0]["score"] and hyps[1]["score"] >= 0.8 * hyps[0]["score"]:
+        conflicts.append({"type": "close", "detail": f"{hyps[0]['cat']} {hyps[0]['score']} / {hyps[1]['cat']} {hyps[1]['score']}"})
+    for r, p, ev in stale:
+        conflicts.append({"type": "stale", "detail": f"{p['path']}:{p['line']}: {ev['note']}"})
+    if evidence:
+        lines.append("Evidence vs the current code: " + "; ".join(
+            f'{e["path"]}:{e["indexed_line"]} {e["status"]}' + (f' (now line {e["line"]})' if e["line"] != e["indexed_line"] else "")
+            + f' [indexed {e["indexed_commit"][:7] or "?"}, GitHub {(e["current_commit"] or "unknown")[:7]}]' for e in evidence))
+    if conflicts:
+        lines.append("Conflicting evidence: " + " | ".join(f'{c["type"]}: {c["detail"]}' for c in conflicts))
+    od = None
+    if verdict.startswith("PROVEN") and exact:
+        _, r, p = exact[0]
+        od = {"repo": r, "path": p["path"], "line": p["line"], "func": p.get("func"), "cond": p.get("cond"),
+              "places": [{"line": q["line"], "cond": q.get("cond")} for _, _, q in exact]}
+    info = {"verdict": verdict.split(":")[0], "verdict_text": verdict, "origin_detail": od,
+            "top_detail": ({"cat": hyps[0]["cat"], "cat_he": CAT_HE.get(hyps[0]["cat"], hyps[0]["cat"]), "for": hyps[0]["for"][:2],
+                            "check": hyps[0]["check"]} if hyps and hyps[0]["for"] else None),
+            "ranked": [{"cat": h["cat"], "cat_he": CAT_HE.get(h["cat"], h["cat"]), "score": h["score"], "has_evidence": bool(h["for"]),
+                        "check": h["check"]} for h in hyps],
+            "conflicts": conflicts, "evidence": evidence,
+            "top": hyps[0]["cat"] if hyps else None, "hypotheses": [(h["cat"], h["score"]) for h in hyps],
             "points": len(points), "path_functions": len(on_path), "origin": [f'{r}:{p["path"]}:{p["line"]}' for s, r, p in origin[:3]],
             "ms": round((time.perf_counter() - t0) * 1000, 1)}
     return Report("\n".join(lines)[:4500], hits, info)
 
 
 ARCH_Q = re.compile(r"ארכיטקט|שכבות|שכבה|בנוי|מבנה|\b(?:layers?|architecture|structure|organi[sz]ed)\b|\bhow\b.*\b(?:built|assembled|wired)\b|"
-                    r"\bboot(?:s|ed|strap(?:ped)?)?\b|עולה בדפדפן|מאותחל|\bentry ?points?\b|נקודת (?:ה)?כניסה|\bwhere does\b.*\bstart\b|מתחיל|"
+                    r"\bboot(?:s|ed|strap(?:ped)?)?\b|עולה בדפדפן|(?:נטענ|נפתח|מתחיל)\w* בדפדפן|in the browser|מאותחל|\bentry ?points?\b|נקודת (?:ה)?כניסה|\bwhere does\b.*\bstart\b|מתחיל|"
                     r"\bend to end\b|מקצה לקצה|\bbackground\b|ברקע|\breal.?time\b|זמן אמת|\blive updates\b|\bexternal services\b|שירותים חיצוניים|"
                     r"\bintegrat\w*|אינטגרצי|\bhandled globally\b|גלובלי|\bconfiguration\b|הגדרות|\bdata model\b|מודל הנתונים|\bdatabase connection\b|"
                     r"חיבור למסד|\bnavigation\b|ניווט|\brouting\b|איך עובד|איך .* עובדת|\bhow does (?:the )?(?:\w+ ){0,3}(?:auth\w*|login|sign.?in)\b.*\bwork", re.I)
@@ -352,3 +477,30 @@ def table_files(intel, repo: str, tables: list[str]) -> list[tuple[str, int]]:
             path, line = loc.rsplit(":", 1)
             out.append((path, int(line)))
     return out
+
+
+ASYNC_Q = re.compile(r"try.?catch|unhandled|\basync\b|\bawait\b|promise|swallow|בולע|בלי טיפול|ללא טיפול|נבלע|silently|בשקט", re.I)
+
+
+def async_risks(question: str, ix, intel, scope: list[str]) -> Report | None:
+    """Where async work can fail unhandled, and where errors are swallowed (JS/TS and Python)."""
+    repos = [r for r in scope if r in intel.faults] if scope else []
+    if not repos:
+        return None
+    lines = ["# Error-handling map (static: awaits outside any try, swallowed catch blocks / .catch handlers, rejections)"]
+    hits, seen = [], set()
+    for r in repos[:2]:
+        pts = intel.faults[r]
+        un = [p for p in pts if p["kind"] == "await" and not p.get("in_try")]
+        sw = [p for p in pts if p["kind"] in ("except", "promise_catch") and p.get("swallow")]
+        rj = [p for p in pts if p["kind"] == "reject"]
+        lines.append(f"## {r}: {len(un)} awaits outside a try, {len(sw)} swallowed errors, {len(rj)} rejections")
+        for label, xs in (("await outside try", un), ("swallowed", sw), ("rejection", rj)):
+            for p in xs[:8]:
+                lines.append(f"- {label}: {p['path']}:{p['line']} in {p.get('func') or '(module)'}" + (f" ({p['msg']})" if p.get("msg") else ""))
+        for p in (sw[:4] + un[:4]):
+            h = ix.chunk_at(r, p["path"], p["line"])
+            if h and h.chunk["id"] not in seen:
+                seen.add(h.chunk["id"])
+                hits.append(h)
+    return Report("\n".join(lines)[:3500], hits[:6], {"repos": repos[:2]})

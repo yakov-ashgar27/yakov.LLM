@@ -1,0 +1,1712 @@
+[
+ {
+  "cat": "integrity",
+  "sub": "removed",
+  "q": "I get the error \"Files over 1M rows are best analysed with the Docker deployment.\" in PulsePort. Why?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/components/DataStudio.tsx"
+  ],
+  "lang": "en",
+  "kb": "stale_real",
+  "message": "Files over 1M rows are best analysed with the Docker deployment.",
+  "indexed_line": 78,
+  "line": null,
+  "expect_verdict": "INSUFFICIENT EVIDENCE",
+  "old_commit": "49928d2",
+  "source": "history",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "moved",
+  "q": "I get the error \"The link returned a web page, not CSV. For Google Sheets, share as “Anyone with the link”.\" in PulsePort. Why?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/components/DataStudio.tsx"
+  ],
+  "lang": "en",
+  "kb": "stale_real",
+  "message": "The link returned a web page, not CSV. For Google Sheets, share as “Anyone with the link”.",
+  "indexed_line": 93,
+  "line": 107,
+  "expect_verdict": "PROVEN ORIGIN",
+  "old_commit": "49928d2",
+  "source": "history",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "moved",
+  "q": "I get the error \"No session reached the first funnel step — check the step order.\" in PulsePort. Why?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/lib/data/analyze.ts"
+  ],
+  "lang": "en",
+  "kb": "stale_real",
+  "message": "No session reached the first funnel step — check the step order.",
+  "indexed_line": 168,
+  "line": 170,
+  "expect_verdict": "PROVEN ORIGIN",
+  "old_commit": "49928d2",
+  "source": "history",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "moved",
+  "q": "Why does PulsePort fail with \"Need results for at least two models\"?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/lib/data/analyze.ts"
+  ],
+  "lang": "en",
+  "kb": "stale_real",
+  "message": "Need results for at least two models to compare.",
+  "indexed_line": 658,
+  "line": 789,
+  "expect_verdict": "PROVEN ORIGIN",
+  "old_commit": "49928d2",
+  "source": "history",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "moved",
+  "q": "I get the error \"features.yaml is invalid:\" in FeatureLedger. Why?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/migrate.py"
+  ],
+  "lang": "en",
+  "kb": "stale_real",
+  "message": "features.yaml is invalid:",
+  "indexed_line": 96,
+  "line": 107,
+  "expect_verdict": "PROVEN ORIGIN",
+  "old_commit": "0d9169e",
+  "source": "history",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "moved",
+  "q": "למה FeatureLedger נכשל עם \"database not reachable\"?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/migrate.py"
+  ],
+  "lang": "he",
+  "kb": "stale_real",
+  "message": "database not reachable",
+  "indexed_line": 133,
+  "line": 144,
+  "expect_verdict": "PROVEN ORIGIN",
+  "old_commit": "0d9169e",
+  "source": "history",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "unchanged",
+  "q": "I get the error \"id_token issued in the future\" in FeatureLedger. Why?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/auth/oidc.py"
+  ],
+  "lang": "en",
+  "kb": "mutated",
+  "message": "id_token issued in the future",
+  "indexed_line": 97,
+  "line": 97,
+  "expect_verdict": "PROVEN ORIGIN",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "moved",
+  "q": "I get the error \"alpha and power must be in (0, 1)\" in PulsePort. Why?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "backend/app/stats_engine/frequentist.py"
+  ],
+  "lang": "en",
+  "kb": "mutated",
+  "message": "alpha and power must be in (0, 1)",
+  "indexed_line": 259,
+  "line": 262,
+  "expect_verdict": "PROVEN ORIGIN",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "deleted",
+  "q": "Why does WiFi-Doctor fail with \"Unknown chaos mode\"?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "backend/app/routers/control.py"
+  ],
+  "lang": "en",
+  "kb": "mutated",
+  "message": "Unknown chaos mode",
+  "indexed_line": 30,
+  "line": null,
+  "expect_verdict": "INSUFFICIENT EVIDENCE",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "unchanged",
+  "q": "אני מקבל את השגיאה \"useAuth outside AuthProvider\" ב-FitVision. למה?",
+  "repo": "fitvision-ai",
+  "truth": [
+   "client/src/auth/AuthContext.tsx"
+  ],
+  "lang": "he",
+  "kb": "mutated",
+  "message": "useAuth outside AuthProvider",
+  "indexed_line": 90,
+  "line": 90,
+  "expect_verdict": "PROVEN ORIGIN",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "moved",
+  "q": "אני מקבל את השגיאה \"unknown enemy kind:\" ב-בומברמן. למה?",
+  "repo": "bomberman",
+  "truth": [
+   "bomberman/entities.py"
+  ],
+  "lang": "he",
+  "kb": "mutated",
+  "message": "unknown enemy kind:",
+  "indexed_line": 106,
+  "line": 109,
+  "expect_verdict": "PROVEN ORIGIN",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "changed",
+  "q": "למה DocMind נכשל עם \"unknown cipehrtext version\"?",
+  "repo": "docmind",
+  "truth": [
+   "backend/docmind/security/crypto.py"
+  ],
+  "lang": "he",
+  "kb": "mutated",
+  "message": "unknown ciphertext version",
+  "indexed_line": 34,
+  "line": 34,
+  "expect_verdict": "MOST LIKELY",
+  "source": "injected",
+  "typo": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "removed",
+  "q": "אני מקבל את השגיאה \"expected a non-empty\" ב-FeatureLedger. למה?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/core/damage.py"
+  ],
+  "lang": "he",
+  "kb": "mutated",
+  "message": "expected a non-empty",
+  "indexed_line": 163,
+  "line": null,
+  "expect_verdict": "INSUFFICIENT EVIDENCE",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "deleted",
+  "q": "אני מקבל את השגיאה \"missing signature headers\" ב-FeatureLedger. למה?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/flags/statsig.py"
+  ],
+  "lang": "he",
+  "kb": "mutated",
+  "message": "missing signature headers",
+  "indexed_line": 57,
+  "line": null,
+  "expect_verdict": "INSUFFICIENT EVIDENCE",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "unchanged",
+  "q": "למה FeatureLedger נכשל עם \"expected a JSON object\"?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/api/signals.py"
+  ],
+  "lang": "he",
+  "kb": "mutated",
+  "message": "expected a JSON object",
+  "indexed_line": 71,
+  "line": 71,
+  "expect_verdict": "PROVEN ORIGIN",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "moved",
+  "q": "Why does PulsePort fail with \"Only a single statement is allowed.\"?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "backend/app/connectors/safety.py"
+  ],
+  "lang": "en",
+  "kb": "mutated",
+  "message": "Only a single statement is allowed.",
+  "indexed_line": 39,
+  "line": 42,
+  "expect_verdict": "PROVEN ORIGIN",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "removed",
+  "q": "אני מקבל את השגיאה \"set SUNSET_CLEANUP_REPO and GITHUB_CLEANUP_TOKEN (Contents + Pull requests:\" ב-FeatureLedger. למה?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/cleanup/github.py"
+  ],
+  "lang": "he",
+  "kb": "mutated",
+  "message": "set SUNSET_CLEANUP_REPO and GITHUB_CLEANUP_TOKEN (Contents + Pull requests:",
+  "indexed_line": 196,
+  "line": null,
+  "expect_verdict": "INSUFFICIENT EVIDENCE",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "unchanged",
+  "q": "Why does FeatureLedger fail with \"timestamp outside tolerance\"?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/connectors/webhooks.py"
+  ],
+  "lang": "en",
+  "kb": "mutated",
+  "message": "timestamp outside tolerance",
+  "indexed_line": 28,
+  "line": 28,
+  "expect_verdict": "PROVEN ORIGIN",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "moved",
+  "q": "אני מקבל את השגיאה \"ping not permitted\" ב-WiFi-Doctor. למה?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "backend/app/engine/prober.py"
+  ],
+  "lang": "he",
+  "kb": "mutated",
+  "message": "ping not permitted",
+  "indexed_line": 400,
+  "line": 403,
+  "expect_verdict": "PROVEN ORIGIN",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "removed",
+  "q": "למה FeatureLeder נכשל עם \"migration_success must be within [0, 1]\"?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/core/simulate.py"
+  ],
+  "lang": "he",
+  "kb": "mutated",
+  "message": "migration_success must be within [0, 1]",
+  "indexed_line": 40,
+  "line": null,
+  "expect_verdict": "INSUFFICIENT EVIDENCE",
+  "source": "injected",
+  "typo": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "deleted",
+  "q": "אני מקבל את השגיאה \"Invalid saved connection\" ב-PulsePort. למה?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "backend/app/connectors/service.py"
+  ],
+  "lang": "he",
+  "kb": "mutated",
+  "message": "Invalid saved connection",
+  "indexed_line": 61,
+  "line": null,
+  "expect_verdict": "INSUFFICIENT EVIDENCE",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "changed",
+  "q": "למה בומברמן נכשל עם \"level has more than one player start\"?",
+  "repo": "bomberman",
+  "truth": [
+   "bomberman/level.py"
+  ],
+  "lang": "he",
+  "kb": "mutated",
+  "message": "level has more than one player start",
+  "indexed_line": 74,
+  "line": 74,
+  "expect_verdict": "MOST LIKELY",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "moved",
+  "q": "Why does Bomberman fail with \"at least one level is required\"?",
+  "repo": "bomberman",
+  "truth": [
+   "bomberman/game.py"
+  ],
+  "lang": "en",
+  "kb": "mutated",
+  "message": "at least one level is required",
+  "indexed_line": 47,
+  "line": 50,
+  "expect_verdict": "PROVEN ORIGIN",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "changed",
+  "q": "I get the error \"Over 2M rows. Aggregate in SQL first (e.g. GROUP BY step, segment).\" in PulsePort. Why?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/components/DataStudio.tsx"
+  ],
+  "lang": "en",
+  "kb": "mutated",
+  "message": "Over 2M rows. Aggregate in SQL first (e.g. GROUP BY step, segment).",
+  "indexed_line": 81,
+  "line": 81,
+  "expect_verdict": "MOST LIKELY",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "integrity",
+  "sub": "moved",
+  "q": "אני מקבל את השגיאה \"manifest and seed profiles disagree on features:\" ב-FeatureLedger. למה?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/seed/generate.py"
+  ],
+  "lang": "he",
+  "kb": "mutated",
+  "message": "manifest and seed profiles disagree on features:",
+  "indexed_line": 157,
+  "line": 160,
+  "expect_verdict": "PROVEN ORIGIN",
+  "source": "injected",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "unique",
+  "q": "אני מקבל את השגיאה \"expected a JSON object\" ב-FeatureLedger. למה?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/api/signals.py"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "expected a JSON object",
+  "line": 71,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "unique",
+  "q": "Why does FeatureLedger fail with \"no matching signing key in JWKS\"?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/auth/tokens.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "no matching signing key in JWKS",
+  "line": 90,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "unique",
+  "q": "למה PulsePort נכשל עם \"rates must be in (0, 1)\"?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/lib/stats.ts"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "rates must be in (0, 1)",
+  "line": 332,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "unique",
+  "q": "I get the error \"conversions must be between 0 and n\" in PulsePort. Why?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/lib/stats.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "conversions must be between 0 and n",
+  "line": 362,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "unique",
+  "q": "למה PulsePort נכשל עם \"The source returned no rows.\"?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/components/DataStudio.tsx"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "The source returned no rows.",
+  "line": 80,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "unique",
+  "q": "אני מקבל את השגיאה \"request too large\" ב-yakov.LLM. למה?",
+  "repo": "yakov.llm",
+  "truth": [
+   "yakovllm/server.py"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "request too large",
+  "line": 249,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "unique",
+  "q": "I get the error \"bad storage key\" in DocMind. Why?",
+  "repo": "docmind",
+  "truth": [
+   "backend/docmind/security/crypto.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "bad storage key",
+  "line": 99,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "unique",
+  "q": "I get the error \"at least one level is required\" in Bomberman. Why?",
+  "repo": "bomberman",
+  "truth": [
+   "bomberman/game.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "at least one level is required",
+  "line": 47,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "partial",
+  "q": "PulsePort shows an error starting with \"The file needs a header\" - what triggers it?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/lib/data/csv.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "The file needs a header row and at least one data row.",
+  "line": 73,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "partial",
+  "q": "FeatureLedger shows an error starting with \"at most 500 signals per\" - what triggers it?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/core/damage.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "at most 500 signals per request",
+  "line": 165,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "multi_file",
+  "q": "למה PulsePort נכשל עם \"baseline and target must differ\"?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "backend/app/stats_engine/frequentist.py",
+   "frontend/src/lib/stats.ts"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "baseline and target must differ",
+  "expect_verdict": "NOT PROVEN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "fake_message",
+  "q": "I get the error \"connection pool exhausted while refreshing the session cache\" in Bomberman. Why?",
+  "repo": "bomberman",
+  "truth": [
+   "(none)"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "connection pool exhausted while refreshing the session cache",
+  "expect_verdict": "NOT PROVEN",
+  "expect_no_origin": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "fake_message",
+  "q": "למה DocMind נכשל עם \"invalid checksum for uploaded manifest bundle\"?",
+  "repo": "docmind",
+  "truth": [
+   "(none)"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "invalid checksum for uploaded manifest bundle",
+  "expect_verdict": "NOT PROVEN",
+  "expect_no_origin": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "fake_message",
+  "q": "Why does FeatureLedger fail with \"user quota exceeded for scheduled exports\"?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "(none)"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "user quota exceeded for scheduled exports",
+  "expect_verdict": "NOT PROVEN",
+  "expect_no_origin": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "fake_message",
+  "q": "למה WiFi-Doctor נכשל עם \"rate plan not found for this tenant region\"?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "(none)"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "rate plan not found for this tenant region",
+  "expect_verdict": "NOT PROVEN",
+  "expect_no_origin": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "fake_message",
+  "q": "אני מקבל את השגיאה \"שגיאה בסנכרון מטמון ההרשאות של המשתמש\" ב-yakov.LLM. למה?",
+  "repo": "yakov.llm",
+  "truth": [
+   "(none)"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "שגיאה בסנכרון מטמון ההרשאות של המשתמש",
+  "expect_verdict": "NOT PROVEN",
+  "expect_no_origin": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "fake_message",
+  "q": "אני מקבל את השגיאה \"לא ניתן לפענח את קובץ ההגדרות המוצפן\" ב-בומברמן. למה?",
+  "repo": "bomberman",
+  "truth": [
+   "(none)"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "לא ניתן לפענח את קובץ ההגדרות המוצפן",
+  "expect_verdict": "NOT PROVEN",
+  "expect_no_origin": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "broad",
+  "q": "למה FitVision איטי לפעמים?",
+  "repo": "fitvision-ai",
+  "truth": [
+   "(none)"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "expect_verdict": "NOT PROVEN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "broad",
+  "q": "Why does GuardStream sometimes return a 500?",
+  "repo": "guardstream",
+  "truth": [
+   "(none)"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "expect_verdict": "NOT PROVEN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "broad",
+  "q": "Why does DocMind sometimes return a 500?",
+  "repo": "docmind",
+  "truth": [
+   "(none)"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "expect_verdict": "NOT PROVEN",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_throw",
+  "q": "אני מקבל את השגיאה \"No session reached the first funnel step — check the step order.\" ב-PulsePort. למה?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/lib/data/analyze.ts"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "No session reached the first funnel step — check the step order.",
+  "line": 170,
+  "func": "analyzeEvents",
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_throw",
+  "q": "אני מקבל את השגיאה \"Could not fetch the data (HTTP\" ב-PulsePort. למה?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/components/DataStudio.tsx"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "Could not fetch the data (HTTP",
+  "line": 105,
+  "func": "fromUrl",
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_throw",
+  "q": "למה yakov.LLM נכשל עם \"סוג קובץ שלא נתמך\"?",
+  "repo": "yakov.llm",
+  "truth": [
+   "web/files.js"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "סוג קובץ שלא נתמך",
+  "line": 87,
+  "func": "read",
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_throw",
+  "q": "I get the erorr \"הקובץ גדול מדי (עד 15MB)\" in yakov.LLM. Why?",
+  "repo": "yakov.llm",
+  "truth": [
+   "web/files.js"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "הקובץ גדול מדי (עד 15MB)",
+  "line": 85,
+  "func": "read",
+  "expect_verdict": "PROVEN ORIGIN",
+  "typo": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_throw",
+  "q": "אני מקבל את השגיאה \"conversions must be between 0 and n\" ב-PulsePort. למה?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/lib/stats.ts"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "conversions must be between 0 and n",
+  "line": 362,
+  "func": "twoProportionTest",
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_throw",
+  "q": "אני מקבל את השגיאה \"sample sizes must be positive\" ב-PulsePort. למה?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/lib/stats.ts"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "sample sizes must be positive",
+  "line": 361,
+  "func": "twoProportionTest",
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_throw",
+  "q": "למה PulsePort נכשל עם \"Over 2M rows. Aggregate in SQL first (e.g. GROUP BY step, segment).\"?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/components/DataStudio.tsx"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "Over 2M rows. Aggregate in SQL first (e.g. GROUP BY step, segment).",
+  "line": 81,
+  "func": "useTable",
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_throw",
+  "q": "Why does yakov.LLM fail with \"קריאת PDF דורשת חיבור לשרת. נסה שוב\"?",
+  "repo": "yakov.llm",
+  "truth": [
+   "web/files.js"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "קריאת PDF דורשת חיבור לשרת. נסה שוב בעוד רגע.",
+  "line": 104,
+  "func": "read",
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_throw",
+  "q": "I get the error \"useAuth outside AuthProvider\" in FitVision. Why?",
+  "repo": "fitvision-ai",
+  "truth": [
+   "client/src/auth/AuthContext.tsx"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "useAuth outside AuthProvider",
+  "line": 90,
+  "func": "useAuth",
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_throw",
+  "q": "אני מקבל את השגאה \"הקובץ גדול מדי אחרי פריסה\" ב-yakov.LLM. למה?",
+  "repo": "yakov.llm",
+  "truth": [
+   "web/files.js"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "הקובץ גדול מדי אחרי פריסה",
+  "line": 47,
+  "func": "unzip",
+  "expect_verdict": "PROVEN ORIGIN",
+  "typo": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_env",
+  "q": "Where does the FeatureLedger frontend read API_URL, and what happens if it isn't set?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "web/lib/server.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "line": 7,
+  "var": "API_URL",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_env",
+  "q": "Where does the FeatureLedger frontend read NODE_ENV, and what happens if it isn't set?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "web/next.config.mjs"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "line": 4,
+  "var": "NODE_ENV",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_env",
+  "q": "איפה ה-frontend של FeatureLedger קורא את APP_URL ומה קורה אם הוא לא מוגדר?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "web/next.config.mjs"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "line": 5,
+  "var": "APP_URL",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_env",
+  "q": "Where does the PulsePort frontend read VITE_API_BASE, and what happens if it isn't set?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/api/client.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "line": 18,
+  "var": "VITE_API_BASE",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_env",
+  "q": "Where does the PulsePort frontend read BASE_URL, and what happens if it isn't set?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/api/client.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "line": 26,
+  "var": "BASE_URL",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_http",
+  "q": "How does the DocMind frontend handle a failed API response?",
+  "repo": "docmind",
+  "truth": [
+   "frontend/js/api.js",
+   "mobile/js/core/engine.js",
+   "mobile/js/native.js"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_http",
+  "q": "How does the FitVision frontend handle a failed API response?",
+  "repo": "fitvision-ai",
+  "truth": [
+   "client/scripts/setup-mediapipe.mjs",
+   "client/src/api/client.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_http",
+  "q": "איך ה-frontend של PulsePort מטפל בתשובת שגיאה מה-API?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/api/client.ts",
+   "frontend/src/components/DataStudio.tsx"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_http",
+  "q": "How does the WiFi-Doctor frontend handle a failed API response?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "frontend/src/lib/api.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_async",
+  "q": "Which async calls in DocMind can fail without a try/catch around them?",
+  "repo": "docmind",
+  "truth": [
+   "frontend/js/api.js",
+   "frontend/js/app.js",
+   "frontend/js/components.js",
+   "frontend/js/store.js",
+   "frontend/js/vault.js",
+   "frontend/js/views/assistant.js",
+   "frontend/js/views/bundles.js",
+   "frontend/js/views/home.js"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_swallow",
+  "q": "Where does the DocMind frontend silently swallow errors?",
+  "repo": "docmind",
+  "truth": [
+   "frontend/js/api.js",
+   "frontend/js/app.js",
+   "frontend/js/i18n.js",
+   "mobile/js/api.js",
+   "mobile/js/app.js",
+   "mobile/js/core/extract.js"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_swallow",
+  "q": "Where does the FeatureLedger frontend silently swallow errors?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "web/app/login/page.tsx",
+   "web/app/mappings/page.tsx",
+   "web/app/settings/page.tsx",
+   "web/app/zombie-guard/page.tsx",
+   "web/lib/api.ts",
+   "web/lib/server.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_swallow",
+  "q": "איפה ה-frontend של FitVision בולע שגיאות בלי לטפל בהן?",
+  "repo": "fitvision-ai",
+  "truth": [
+   "client/scripts/setup-mediapipe.mjs",
+   "client/src/api/client.ts",
+   "client/src/auth/AuthContext.tsx",
+   "client/src/components/InstallApp.tsx",
+   "client/src/components/WakeBanner.tsx",
+   "client/src/lib/rum.ts"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_swallow",
+  "q": "Where does the GuardStream frontend silently swallow errors?",
+  "repo": "guardstream",
+  "truth": [
+   "frontend/src/hooks/useTransactionStream.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_swallow",
+  "q": "איפה ה-frontend של PulsePort בולע שגיאות בלי לטפל בהן?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/App.tsx",
+   "frontend/src/api/client.ts",
+   "frontend/src/components/ConnectPanel.tsx"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "local_vs_prod",
+  "q": "Bomberman works on my machine but fails after I deploy it. Where should I look?",
+  "repo": "bomberman",
+  "truth": [
+   "bomberman/renderer.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "groups": {
+   "config": [
+    "bomberman/renderer.py"
+   ],
+   "deploy": []
+  },
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "missing_var",
+  "q": "מה נשבר ב-בומברמן אם WINDIR לא מוגדר?",
+  "repo": "bomberman",
+  "truth": [
+   "bomberman/renderer.py"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "line": 75,
+  "var": "WINDIR",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "local_vs_prod",
+  "q": "DocMind עובד אצלי מקומית אבל נכשל אחרי פריסה. איפה לחפש?",
+  "repo": "docmind",
+  "truth": [
+   "Dockerfile",
+   "backend/docmind/config.py",
+   "backend/run.py",
+   "docker-compose.yml"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "groups": {
+   "config": [
+    "backend/docmind/config.py",
+    "backend/run.py"
+   ],
+   "deploy": [
+    "Dockerfile",
+    "docker-compose.yml"
+   ]
+  },
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "wont_start",
+  "q": "השרת של DocMind לא עולה בסביבת הייצור. איזו הגדרה יכולה לגרום לזה?",
+  "repo": "docmind",
+  "truth": [
+   "Dockerfile",
+   "backend/docmind/config.py",
+   "backend/run.py"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "missing_var",
+  "q": "What breaks in DocMind if DOCMIND_ENV is not set?",
+  "repo": "docmind",
+  "truth": [
+   "backend/docmind/config.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "line": 70,
+  "var": "DOCMIND_ENV",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "local_vs_prod",
+  "q": "FeatureLedger works on my machine but fails after I deploy it. Where should I look?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/Dockerfile",
+   "backend/app/api/flags.py",
+   "backend/app/api/integrations.py",
+   "backend/app/api/signals.py",
+   "backend/app/cleanup/github.py",
+   "docker-compose.yml",
+   "web/Dockerfile"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "groups": {
+   "config": [
+    "backend/app/api/flags.py",
+    "backend/app/api/integrations.py",
+    "backend/app/api/signals.py",
+    "backend/app/cleanup/github.py",
+    "backend/app/config.py",
+    "backend/app/connectors/registry.py",
+    "backend/app/flags/registry.py",
+    "backend/app/graph/embeddings.py",
+    "backend/app/graph/llm_policy.py",
+    "backend/app/graph/manifest_sync.py",
+    "backend/app/graph/semantic_classifier.py",
+    "backend/app/guard/providers.py",
+    "backend/app/reports/digest.py"
+   ],
+   "deploy": [
+    "backend/Dockerfile",
+    "docker-compose.yml",
+    "web/Dockerfile"
+   ]
+  },
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "wont_start",
+  "q": "The FeatureLedger server won't start in production. What configuration could cause it?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/Dockerfile",
+   "backend/app/api/flags.py",
+   "backend/app/api/integrations.py",
+   "backend/app/api/signals.py",
+   "backend/app/cleanup/github.py",
+   "web/Dockerfile"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "external_timeout",
+  "q": "Calls from FeatureLedger to an external service time out in production. Where is that configured?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/auth/oidc.py",
+   "backend/app/connectors/http.py",
+   "backend/app/graph/embeddings.py",
+   "backend/app/graph/manifest_sync.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "local_vs_prod",
+  "q": "PulsePort עובד אצלי מוקמית אבל נכשל אחרי פריסה. איפה לחפש?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "backend/Dockerfile",
+   "backend/app/config.py",
+   "backend/app/connectors/service.py",
+   "docker-compose.yml",
+   "frontend/Dockerfile"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "groups": {
+   "config": [
+    "backend/app/config.py",
+    "backend/app/connectors/service.py"
+   ],
+   "deploy": [
+    "backend/Dockerfile",
+    "docker-compose.yml",
+    "frontend/Dockerfile"
+   ]
+  },
+  "typo": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "external_timeout",
+  "q": "קריאות מ-PulsePort לשירות חיצוני מגיעות ל-timeout בפרודקשן. איפה זה מוגדר?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "backend/app/connectors/service.py"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "local_vs_prod",
+  "q": "FitVision works on my machine but fails after I deploy it. Where should I look?",
+  "repo": "fitvision-ai",
+  "truth": [
+   "Dockerfile.cloud",
+   "client/Dockerfile",
+   "docker-compose.yml",
+   "server/app/config.py",
+   "server/app/main.py",
+   "server/app/seed.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "groups": {
+   "config": [
+    "server/app/config.py",
+    "server/app/main.py",
+    "server/app/seed.py"
+   ],
+   "deploy": [
+    "Dockerfile.cloud",
+    "client/Dockerfile",
+    "docker-compose.yml",
+    "render.yaml",
+    "server/Dockerfile"
+   ]
+  },
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "missing_var",
+  "q": "What breaks in FitVision if ADMIN_EMAIL is not set?",
+  "repo": "fitvision-ai",
+  "truth": [
+   "server/app/seed.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "line": 85,
+  "var": "ADMIN_EMAIL",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "wont_start",
+  "q": "The GuardStream server won't start in production. What configuration could cause it?",
+  "repo": "guardstream",
+  "truth": [
+   "backend/Dockerfile",
+   "backend/app/config.py",
+   "frontend/Dockerfile"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "wrong_api_url",
+  "q": "In production the GuardStream frontend calls the wrong API address. Why?",
+  "repo": "guardstream",
+  "truth": [
+   "frontend/vite.config.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "local_vs_prod",
+  "q": "WiFi-Doctor עובד אצלי מקומית אבל נכשל אחרי פריסה. איפה לחפש?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "backend/Dockerfile",
+   "backend/app/config.py",
+   "docker-compose.host.yml",
+   "docker-compose.yml"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "groups": {
+   "config": [
+    "backend/app/config.py"
+   ],
+   "deploy": [
+    "backend/Dockerfile",
+    "docker-compose.host.yml",
+    "docker-compose.yml",
+    "frontend/Dockerfile"
+   ]
+  },
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "wont_start",
+  "q": "השרת של WiFi-Doctor לא עולה בסביבת הייצור. איזו הגדרה יכולה לגרום לזה?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "backend/Dockerfile",
+   "backend/app/config.py",
+   "frontend/Dockerfile"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "wrong_api_url",
+  "q": "In production the WiFi-Doctor frontend calls the wrong API address. Why?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "frontend/src/hooks/useTelemetry.ts",
+   "frontend/src/lib/api.ts",
+   "frontend/vite.config.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "build_vs_runtime",
+  "q": "I changed the API URL variable on the WiFi-Doctor server but the frontend still uses the old one. Why?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "frontend/Dockerfile",
+   "frontend/src/hooks/useTelemetry.ts",
+   "frontend/src/lib/api.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "wont_start",
+  "q": "The yakov.LLM server won't start in production. What configuration could cause it?",
+  "repo": "yakov.llm",
+  "truth": [
+   "Dockerfile",
+   "yakovllm/faults.py",
+   "yakovllm/graph.py",
+   "yakovllm/guard.py",
+   "yakovllm/history.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "missing_var",
+  "q": "What breaks in yakov.LLM if ADMIN_TOKEN is not set?",
+  "repo": "yakov.llm",
+  "truth": [
+   "yakovllm/server.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "line": 392,
+  "var": "ADMIN_TOKEN",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "error_message",
+  "q": "אני מקבל את השגיאה \"FLAG_PROVIDER=statsig needs STATSIG_CONSOLE_API_KEY\" ב-FeatureLedger. למה?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/flags/registry.py"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "FLAG_PROVIDER=statsig needs STATSIG_CONSOLE_API_KEY",
+  "line": 51,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "error_message",
+  "q": "I get the error \"token endpoint returned no id_token (\" in FeatureLedger. Why?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/auth/oidc.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "token endpoint returned no id_token (",
+  "line": 166,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "error_message",
+  "q": "I get the error \"unsupported JWK kty=\" in FeatureLedger. Why?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/auth/tokens.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "unsupported JWK kty=",
+  "line": 73,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "error_message",
+  "q": "אני מקבל את השגיאה \"missing Zendesk signature headers\" ב-FeatureLedger. למה?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/connectors/webhooks.py"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "missing Zendesk signature headers",
+  "line": 37,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "error_message",
+  "q": "I get the error \"email is not verified by the identity provider\" in FeatureLedger. Why?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/auth/oidc.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "email is not verified by the identity provider",
+  "line": 104,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "error_message",
+  "q": "Why does PulsePort fail with \"invalid GA4 field name(s):\"?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "backend/app/connectors/models.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "invalid GA4 field name(s):",
+  "line": 77,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "error_message",
+  "q": "אני מקבל את השגיאה \"Query is empty.\" ב-PulsePort. למה?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "backend/app/connectors/safety.py"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "Query is empty.",
+  "line": 34,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "error_message",
+  "q": "למה PulsePort נכשל עם \"daily_traffic must be positive\"?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "backend/app/stats_engine/frequentist.py"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "daily_traffic must be positive",
+  "line": 301,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "impact",
+  "q": "מה יושפע אם אשנה את LedgerTable ב-FeatureLedger?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "web/app/page.tsx"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "symbol": "LedgerTable",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "impact",
+  "q": "What would be affected if I change updateDoc in DocMind?",
+  "repo": "docmind",
+  "truth": [
+   "mobile/js/core/local.js"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "symbol": "updateDoc",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "impact",
+  "q": "מה יושפע אם אשנה את braodcast ב-WiFi-Doctor?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "backend/app/routers/control.py"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "symbol": "broadcast",
+  "typo": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "impact",
+  "q": "מה יושפע אם אשנה את provider_name ב-FeatureLedger?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/api/flags.py"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "symbol": "provider_name",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "impact",
+  "q": "מה יושפע אם אשנה את requestBattery ב-DocMind?",
+  "repo": "docmind",
+  "truth": [
+   "mobile/js/views/more.js"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "symbol": "requestBattery",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "impact",
+  "q": "מה יושפע אם אשנה את bgUpdate ב-DocMind?",
+  "repo": "docmind",
+  "truth": [
+   "mobile/js/core/phoneindex.js"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "symbol": "bgUpdate",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "impact",
+  "q": "מה ישופע אם אשנה את memory ב-yakov.LLM?",
+  "repo": "yakov.llm",
+  "truth": [
+   "yakovllm/sync.py"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "symbol": "memory",
+  "typo": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "bootstrap",
+  "q": "איך אפליקציית הווב של המפה משקרת נטענת בדפדפן?",
+  "repo": "the-map-lies",
+  "truth": [
+   "src/main.tsx"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "bootstrap",
+  "q": "איך אפליקציית הווב של WiFi-Doctor נטענת בדפדפן?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "frontend/src/main.tsx"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "split": "hidden"
+ }
+]

@@ -1,0 +1,149 @@
+{
+ "minutes": 12.0,
+ "requests": 2631,
+ "uncontrolled_failures": {},
+ "memory_mb": {
+  "start": 92.5,
+  "mean": 142.6,
+  "peak": 181.7,
+  "end_idle": 163.4,
+  "trend_mb_per_hour_under_load": 456.9,
+  "warn": 282,
+  "limit": 512
+ },
+ "cpu_mean_pct": 20.7,
+ "phases": [
+  {
+   "phase": "10 users",
+   "requests": 391,
+   "outcomes": {
+    "hung_up": 55,
+    "ok": 336
+   },
+   "latency_p50": 2.08,
+   "latency_p95": 4.05,
+   "rss_mean": 94.5,
+   "rss_peak": 95.2,
+   "cpu_mean": 15.6
+  },
+  {
+   "phase": "25 users",
+   "requests": 862,
+   "outcomes": {
+    "ok": 749,
+    "hung_up": 113
+   },
+   "latency_p50": 4.16,
+   "latency_p95": 6.15,
+   "rss_mean": 127.0,
+   "rss_peak": 153.6,
+   "cpu_mean": 27.7
+  },
+  {
+   "phase": "40 users + deep",
+   "requests": 1047,
+   "outcomes": {
+    "hung_up": 117,
+    "ok": 930
+   },
+   "latency_p50": 7.79,
+   "latency_p95": 10.2,
+   "rss_mean": 156.9,
+   "rss_peak": 181.7,
+   "cpu_mean": 26.7
+  },
+  {
+   "phase": "10 users again",
+   "requests": 331,
+   "outcomes": {
+    "ok": 292,
+    "hung_up": 39
+   },
+   "latency_p50": 2.09,
+   "latency_p95": 4.51,
+   "rss_mean": 169.3,
+   "rss_peak": 179.4,
+   "cpu_mean": 15.9
+  },
+  {
+   "phase": "idle / recovery",
+   "requests": 0,
+   "outcomes": {},
+   "latency_p50": null,
+   "latency_p95": null,
+   "rss_mean": 163.9,
+   "rss_peak": 168.7,
+   "cpu_mean": 4.0
+  }
+ ],
+ "faults_injected": {
+  "429": 177,
+  "503": 75,
+  "hang": 40,
+  "cut": 45,
+  "rewrite_500": 1,
+  "streams": 2631
+ },
+ "syncs_under_load": [
+  {
+   "t": 240,
+   "result": {
+    "added": [],
+    "updated": [
+     "docmind"
+    ],
+    "removed": []
+   },
+   "error": null,
+   "chunks": 7720
+  },
+  {
+   "t": 480,
+   "result": {
+    "added": [],
+    "updated": [
+     "featureledger-feature-p-l-safe-deprecation-radar"
+    ],
+    "removed": []
+   },
+   "error": null,
+   "chunks": 7720
+  },
+  {
+   "t": 720,
+   "result": {
+    "added": [],
+    "updated": [
+     "fitvision-ai"
+    ],
+    "removed": []
+   },
+   "error": null,
+   "chunks": 7720
+  }
+ ],
+ "guard": {
+  "level": "normal",
+  "peak_mb": 183.4,
+  "trims": 15,
+  "deferred": 0,
+  "degraded": 0,
+  "rejected": 0,
+  "busy": 25,
+  "level_changes": 0
+ },
+ "server_metrics": {
+  "chats": 2631,
+  "errors": 0,
+  "cancelled": 324,
+  "fallbacks": 53,
+  "investigations": 972,
+  "analyses": 2077
+ },
+ "alive_at_end": true,
+ "measured_at": "2026-12-04T09:30:30Z",
+ "pass": false,
+ "failures": [
+  "memory grows 456.9 MB/h"
+ ]
+}

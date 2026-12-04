@@ -65,4 +65,26 @@ sync.GitHubSync.check = check
 
 from yakovllm import server  # noqa: E402
 
+# evidence integrity under load: "GitHub" = EVIDENCE_SRC checkouts (e.g. with injected edits), so every
+# root-cause answer verifies its evidence against a newer commit (git show), like a stale index in production
+ev_src = os.environ.get("EVIDENCE_SRC")
+if ev_src and getattr(server.STATE, "freshness", None) is not None:
+    import subprocess
+    evd = {p.name.lower(): p for p in Path(ev_src).iterdir() if p.is_dir()}
+
+    def _head(d):
+        try:
+            return subprocess.run(["git", "-C", str(d), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+        except (subprocess.SubprocessError, OSError):
+            return None
+    server.STATE.freshness.note_heads({k: _head(d) for k, d in evd.items()})
+
+    def _fetch(owner, name, ref, path):
+        d = evd.get(name.lower())
+        if d is None:
+            raise OSError("no checkout")
+        r = subprocess.run(["git", "-C", str(d), "show", f"HEAD:{path}"], capture_output=True, text=True)
+        return r.stdout if r.returncode == 0 else None
+    server.STATE.freshness.fetch = _fetch
+
 server.main()

@@ -39,7 +39,13 @@ from load_test import QUESTIONS, chat, free_port, rss  # noqa: E402
 DEEP = ["מה יושפע אם אשנה את resolve_choice?", "Where are the security risks in DocMind?",
         "נתח את כל הפרויקטים שלי ותמצא את שלוש הבעיות ההנדסיות החשובות ביותר",
         "למה העלאת מסמך ב-DocMind נכשלת?", "What breaks if I change Index.search?",
-        "Which of my projects is closest to production, and why?", "who calls build_messages and what depends on it?"]
+        "Which of my projects is closest to production, and why?", "who calls build_messages and what depends on it?",
+        # 3.2: evidence checked against newer code, environment debugging, JS/TS error handling
+        'I get the error "no Phase 2 connector for" in FeatureLedger. Why?', 'Why does PulsePort fail with "rates must be in (0, 1)"?',
+        "FitVision works on my machine but fails after I deploy it. Where should I look?",
+        "בפרודקשן ה-frontend של GuardStream פונה לכתובת API לא נכונה. למה?",
+        "Which async calls in DocMind can fail without a try/catch around them?",
+        'למה WiFi-Doctor נכשל עם "Unknown chos mode"?']
 FAULTS = {"429": 0.06, "503": 0.03, "hang": 0.015, "cut": 0.02, "rewrite_500": 0.05}
 STATS = {k: 0 for k in FAULTS} | {"streams": 0}
 
@@ -116,6 +122,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--minutes", type=float, default=60)
     ap.add_argument("--src", default="/tmp/fresh2")
+    ap.add_argument("--evidence-src", default="", help="checkouts that play GitHub's newer code for evidence checks")
     args = ap.parse_args()
     total = args.minutes * 60
     phases = [(0.0, 10, "10 users"), (0.17, 25, "25 users"), (0.42, 40, "40 users + deep"), (0.75, 10, "10 users again"), (0.92, 0, "idle / recovery")]
@@ -130,7 +137,8 @@ def main() -> int:
     env = {**os.environ, "PORT": str(port), "HOST": "127.0.0.1", "KB_PATH": str(tmp / "kb.json"),
            "MEMORY_PATH": str(tmp / "memory.json"), "GITHUB_USER": "yakov-ashgar27", "SYNC_INTERVAL_MIN": "100000",
            "RATE_LIMIT": "1000000", "GEMINI_API_KEY": "fake", "ANTHROPIC_API_KEY": "", "GROQ_API_KEY": "",
-           "FAKE_MODEL_URL": f"http://127.0.0.1:{model.server_address[1]}", "SRC_DIR": args.src}
+           "FAKE_MODEL_URL": f"http://127.0.0.1:{model.server_address[1]}", "SRC_DIR": args.src,
+           **({"EVIDENCE_SRC": args.evidence_src} if args.evidence_src else {})}
     log = open(tmp / "server.log", "w")
     srv = subprocess.Popen([sys.executable, str(ROOT / "scripts" / "_isolated_server.py")], cwd=ROOT, env=env, stdout=log, stderr=log)
     url = f"http://127.0.0.1:{port}"
