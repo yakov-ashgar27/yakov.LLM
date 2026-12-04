@@ -46,6 +46,7 @@ SYMPTOM = [  # (category, words in the question)
                  r"(?:get )?(?:saved|stored|persisted|save|store|persist)|לא נשמר|לא נשמרים|לא נשמרות|לא נכתב|נמחק|נעלם|persist|database|"
                  r"מסד|db\b|\\btables?\\b|טבלה|lost (?:data|changes)|נתונים נעלמים|commit|transaction|rollback"),
     ("config", r"locally|מקומית|אצלי|production|פרודקשן|ייצור|environment|סביבה|env\b|config|הגדר|deploy|פריס|works on my|staging|"
+               r"\bvariable\b|משתנה|api (?:url|address|base)|כתובת (?:ה-?)?api|\bbuild\b|still uses|עדיין משתמש|"
                r"on the server|בשרת|after deploy|אחרי (?:ה)?פריסה|render|docker|heroku|vercel"),
     ("startup", r"start ?up|on start|boot|עולה|בעלייה|crash on|קורס בעלייה|won'?t start|לא עולה|import error"),
     ("slow", r"slow|איטי|latency|performance|ביצועים|takes (?:long|forever)|לוקח הרבה זמן"),
@@ -108,8 +109,39 @@ def _msg_match(quoted: str, msg: str) -> float:
     q, m = quoted.lower().rstrip(". "), msg.lower()
     if q in m or (len(m) >= 12 and m in q):
         return 1.0
+    # a typo inside the quote ("chos" for "chaos"): every quoted word matches a message word in order,
+    # exactly or one edit away -> it is the same message
+    qw, mw = re.findall(r"\w+", q), re.findall(r"\w+", m)
+    if len(qw) >= 3:
+        j, ok = 0, True
+        for w in qw:
+            while j < len(mw) and not (mw[j] == w or (len(w) >= 4 and _one_edit(w, mw[j]))):
+                j += 1
+            if j == len(mw):
+                ok = False
+                break
+            j += 1
+        if ok and sum(w in mw for w in qw) >= len(qw) - 1:
+            return 0.995
     a, b = _words(q), _words(m)
     return len(a & b) / len(a) if a else 0.0
+
+
+def _one_edit(a: str, b: str) -> bool:
+    if abs(len(a) - len(b)) > 1 or a == b:
+        return a == b
+    if len(a) == len(b):
+        d = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(d) == 1 or (len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]])
+    s, t = (a, b) if len(a) < len(b) else (b, a)
+    return any(s == t[:i] + t[i + 1:] for i in range(len(t)))
+
+
+def _literal_part(msg: str) -> str:
+    """The longest stretch of a message that is literal text in the source (f-string holes, %s, ... cut)."""
+    parts = [x.strip() for x in re.split(r"\{[^}]*\}|%[sdrf]|…|\.\.\.|\$\{\}", msg)]
+    best = max(parts, key=len) if parts else ""
+    return best[:60] if len(best) >= 8 else ""
 
 
 def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], fresh=None) -> Report | None:
@@ -252,12 +284,14 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
     hyps = hyps[:6]
 
     # ---- 6. evidence integrity: an origin proves something only if it is still the current code
-    exact = [o for o in origin if o[0] >= 0.99]
+    exact = [o for o in origin if o[0] >= 0.99]   # exact, or the same message with one typo
+    if any(o[0] >= 1.0 for o in exact):            # an exact quote beats near-identical messages elsewhere
+        exact = [o for o in exact if o[0] >= 1.0]
     evidence, stale = [], []
     if fresh is not None and exact:
         kept = []
         for s, r, p in exact:
-            ev = fresh.verify(ix, r, p["path"], p["line"], expect=(p.get("msg") or "")[:60],
+            ev = fresh.verify(ix, r, p["path"], p["line"], expect=_literal_part(p.get("msg") or ""),
                               intel_commit=getattr(intel, "commits", {}).get(r))
             evidence.append(ev)
             if ev["status"] in TRUSTED:
@@ -269,7 +303,16 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
             steps.append(f"evidence check: {len(stale)} origin(s) not confirmed in the current code")
 
     same_func = len({(r, p["path"], p["func"]) for _, r, p in exact}) == 1
-    if len(exact) == 1:
+    # a stale origin whose message is still in the current file (or couldn't be checked) is still a
+    # possible place: the origin can't be called unique, so no proof
+    pending = [x for x in stale if x[2]["status"] == "unverified" or x[2].get("current_line")]
+    if pending:
+        r, p, ev = pending[0]
+        verdict = (f"MOST LIKELY: the message is raised at {r}:{p['path']}:{p['line']} in the indexed code (commit "
+                   f"{ev['indexed_commit'][:7] or '?'}), but that couldn't be confirmed against the current code ({ev['note']})."
+                   + (f" It is also raised at {exact[0][1]}:{exact[0][2]['path']}:{exact[0][2]['line']}." if exact else "")
+                   + " Not proven until it is.")
+    elif len(exact) == 1:
         s, r, p = exact[0]
         verdict = (f"PROVEN ORIGIN: the message is raised only at {r}:{p['path']}:{p['line']} (in {p['func']})"
                    + (f", when `{p['cond']}`" if p.get("cond") else ", (no guarding condition: read the lines above it)")
@@ -279,11 +322,6 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
         verdict = (f"PROVEN ORIGIN: the message is raised in {r}:{p['path']} ({p['func']}) in {len(exact)} places - "
                    + "; ".join(f"line {q['line']} when `{q.get('cond') or '?'}`" for _, _, q in exact)
                    + ". Which of these conditions is true needs the runtime inputs; the checks below tell them apart.")
-    elif stale and any(ev["status"] == "unverified" or ev.get("current_line") for _, _, ev in stale):
-        r, p, ev = next(x for x in stale if x[2]["status"] == "unverified" or x[2].get("current_line"))
-        verdict = (f"MOST LIKELY: the message is raised at {r}:{p['path']}:{p['line']} in the indexed code (commit "
-                   f"{ev['indexed_commit'][:7] or '?'}), but that couldn't be confirmed against the current code ({ev['note']}). "
-                   "Not proven until it is.")
     elif stale:
         r, p, ev = stale[0]
         verdict = (f"INSUFFICIENT EVIDENCE: the indexed code (commit {ev['indexed_commit'][:7] or '?'}) raised this message at "
@@ -380,7 +418,7 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
 
 
 ARCH_Q = re.compile(r"ארכיטקט|שכבות|שכבה|בנוי|מבנה|\b(?:layers?|architecture|structure|organi[sz]ed)\b|\bhow\b.*\b(?:built|assembled|wired)\b|"
-                    r"\bboot(?:s|ed|strap(?:ped)?)?\b|עולה בדפדפן|מאותחל|\bentry ?points?\b|נקודת (?:ה)?כניסה|\bwhere does\b.*\bstart\b|מתחיל|"
+                    r"\bboot(?:s|ed|strap(?:ped)?)?\b|עולה בדפדפן|(?:נטענ|נפתח|מתחיל)\w* בדפדפן|in the browser|מאותחל|\bentry ?points?\b|נקודת (?:ה)?כניסה|\bwhere does\b.*\bstart\b|מתחיל|"
                     r"\bend to end\b|מקצה לקצה|\bbackground\b|ברקע|\breal.?time\b|זמן אמת|\blive updates\b|\bexternal services\b|שירותים חיצוניים|"
                     r"\bintegrat\w*|אינטגרצי|\bhandled globally\b|גלובלי|\bconfiguration\b|הגדרות|\bdata model\b|מודל הנתונים|\bdatabase connection\b|"
                     r"חיבור למסד|\bnavigation\b|ניווט|\brouting\b|איך עובד|איך .* עובדת|\bhow does (?:the )?(?:\w+ ){0,3}(?:auth\w*|login|sign.?in)\b.*\bwork", re.I)
@@ -439,3 +477,30 @@ def table_files(intel, repo: str, tables: list[str]) -> list[tuple[str, int]]:
             path, line = loc.rsplit(":", 1)
             out.append((path, int(line)))
     return out
+
+
+ASYNC_Q = re.compile(r"try.?catch|unhandled|\basync\b|\bawait\b|promise|swallow|בולע|בלי טיפול|ללא טיפול|נבלע|silently|בשקט", re.I)
+
+
+def async_risks(question: str, ix, intel, scope: list[str]) -> Report | None:
+    """Where async work can fail unhandled, and where errors are swallowed (JS/TS and Python)."""
+    repos = [r for r in scope if r in intel.faults] if scope else []
+    if not repos:
+        return None
+    lines = ["# Error-handling map (static: awaits outside any try, swallowed catch blocks / .catch handlers, rejections)"]
+    hits, seen = [], set()
+    for r in repos[:2]:
+        pts = intel.faults[r]
+        un = [p for p in pts if p["kind"] == "await" and not p.get("in_try")]
+        sw = [p for p in pts if p["kind"] in ("except", "promise_catch") and p.get("swallow")]
+        rj = [p for p in pts if p["kind"] == "reject"]
+        lines.append(f"## {r}: {len(un)} awaits outside a try, {len(sw)} swallowed errors, {len(rj)} rejections")
+        for label, xs in (("await outside try", un), ("swallowed", sw), ("rejection", rj)):
+            for p in xs[:8]:
+                lines.append(f"- {label}: {p['path']}:{p['line']} in {p.get('func') or '(module)'}" + (f" ({p['msg']})" if p.get("msg") else ""))
+        for p in (sw[:4] + un[:4]):
+            h = ix.chunk_at(r, p["path"], p["line"])
+            if h and h.chunk["id"] not in seen:
+                seen.add(h.chunk["id"])
+                hits.append(h)
+    return Report("\n".join(lines)[:3500], hits[:6], {"repos": repos[:2]})

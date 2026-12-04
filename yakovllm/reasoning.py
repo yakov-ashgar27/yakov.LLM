@@ -29,8 +29,10 @@ INTENTS = {
                         r"שגיאה|קורס|נתקע|לא נשמר|לא מצליח להתחבר|שגיאת הרשאה|לא זמין|"
                         r"why (?:does|is|do|would|can'?t|isn'?t) .*(?:fail|break|crash|error|slow|hang|return|reject|saved|log in|forbidden|denied|time)|"
                         r"\bbug\b|debug|doesn'?t work|not working|keeps failing|what could be wrong|root cause|the error|i get .*error|"
-                        r"works locally|fails? in production|crash|time(?:s|d)? ?out|not (?:being )?saved|\b[45]\d\d\b", re.I),
+                        r"works locally|fails? in production|crash|time(?:s|d)? ?out|not (?:being )?saved|\b[45]\d\d\b|"
+                        r"still uses|עדיין משתמש|wrong (?:api )?(?:address|url)|כתובת (?:API )?לא נכונה|לא עולה|won'?t start", re.I),
     "architecture": rootcause.ARCH_Q,
+    "async_risk": rootcause.ASYNC_Q,
     "findings": re.compile(r"מצא\b.{0,25}(?:בעי|באג|חולש)|(?:ה)?בעיות (?:ה)?(?:הנדסיות|חשובות|מרכזיות|בקוד)|נקודות (?:ה)?כשל|שאף אחד (?:עוד )?לא שאל|"
                            r"מה (?:הכי )?(?:בעייתי|חלש)|חוב טכני|find (?:me )?(?:problems|issues|bugs|weak)|failure points|"
                            r"what'?s wrong|technical debt|weak(?:ness|nesses|est)|risks?\b|code smells?|"
@@ -70,6 +72,12 @@ class Plan:
 def understand(question: str, intel, repos: list[str] | None) -> Plan:
     q = question.strip()
     intents = [k for k, rx in INTENTS.items() if rx.search(q)]
+    if "debug" not in intents and intel is not None and getattr(intel, "faults", None):
+        # a quoted text that the code raises is an error report, whatever the wording (or typos) around it
+        quoted = rootcause.symptom(q)["quoted"]
+        if quoted and any(rootcause._msg_match(x, p.get("msg", "")) >= 0.8 for r in (repos or list(intel.faults))
+                          for p in intel.faults.get(r, []) if p["kind"] in ("raise", "error_response") for x in quoted):
+            intents.append("debug")
     syms = intel.graph.find(q, repos or None) if intel is not None and len(intel.graph) else []
     if not syms and intel is not None and len(intel.graph) and set(intents) & {"impact", "flow", "debug"}:
         syms = intel.graph.find(q, repos or None, loose=True)
@@ -155,6 +163,12 @@ def gather(plan: Plan, question: str, ix, intel, repos: list[str], home: str, fr
             extra_hits = rca.hits + extra_hits
             info["rootcause"] = rca.info
             info["analyses"].append(f"root cause: {rca.info['verdict'].lower()}, {len(rca.info['hypotheses'])} hypotheses")
+    if "async_risk" in plan.intents and repos:
+        ar = rootcause.async_risks(question, ix, intel, repos)
+        if ar is not None:
+            out.append(_src("Error-handling map", ar.text, repos[0]))
+            extra_hits = ar.hits + extra_hits
+            info["analyses"].append("error-handling map")
     if "architecture" in plan.intents and repos:
         arc = rootcause.architecture(question, ix, intel, repos)
         if arc is not None:

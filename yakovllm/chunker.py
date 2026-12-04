@@ -143,9 +143,14 @@ def _chunk_lines(repo: str, path: str, lines: list[str], kind: str, view: list[s
     chunks = []
     for s, e in _windows(len(lines), size, CODE_OVERLAP if kind == "code" else 4, lines):
         body = [ln for ln in view[s:e]]
-        text = "\n".join(body).strip("\n")
+        # blank lines at the edges are dropped from the text: move start/end with them, so that line k
+        # of the text is line start + k of the file (evidence cites exact lines)
+        lead = next((i for i, ln in enumerate(body) if ln.strip()), len(body))
+        trail = next((i for i, ln in enumerate(reversed(body)) if ln.strip()), 0)
+        text = "\n".join(body[lead:len(body) - trail])
         if kind == "page":
             text = "\n".join(ln for ln in body if ln)
+            lead = trail = 0
         if len(text.strip()) < 40:
             continue
         title = path.rsplit("/", 1)[-1]
@@ -154,7 +159,7 @@ def _chunk_lines(repo: str, path: str, lines: list[str], kind: str, view: list[s
             if m:
                 title = f"{title} › {m.group(1)}"
                 break
-        chunks.append(Chunk("", repo, path, s + 1, e, title, kind, text))
+        chunks.append(Chunk("", repo, path, s + 1 + lead, e - trail, title, kind, text))
     return chunks
 
 

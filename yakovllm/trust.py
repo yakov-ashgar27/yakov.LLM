@@ -78,7 +78,10 @@ def lead(rc: dict | None, he: bool) -> str:
         return ""
     v = rc["verdict"]
     od, top = rc.get("origin_detail"), rc.get("top_detail")
-    ev = (rc.get("evidence") or [{}])[0] if rc.get("evidence") else {}
+    evs = rc.get("evidence") or []
+    good = [e for e in evs if e.get("status") in ("current", "verified", "moved")]
+    bad = [e for e in evs if e not in good]
+    ev = (good or [{}])[0] if v == "PROVEN ORIGIN" else (bad or [{}])[0]
     parts = []
     if v == "PROVEN ORIGIN" and od:
         loc = f"`{od['path']}:{od['line']}`"
