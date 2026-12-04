@@ -1,0 +1,32 @@
+{
+ "users": 40,
+ "seconds": 180,
+ "requests": 997,
+ "outcomes": {
+  "hung_up": 124,
+  "ok": 873
+ },
+ "memory_mb": {
+  "start": 74,
+  "peak": 89,
+  "mean_middle_third": 89,
+  "mean_last_third": 89,
+  "warn_threshold": 282,
+  "limit": 512
+ },
+ "latency_s": {
+  "p50": 6.83,
+  "p95": 7.73
+ },
+ "guard": {
+  "level": "normal",
+  "peak_mb": 89.1,
+  "trims": 5,
+  "deferred": 0,
+  "degraded": 0,
+  "rejected": 0,
+  "busy": 47
+ },
+ "alive_at_end": true
+}
+PASS
