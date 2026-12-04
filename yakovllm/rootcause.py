@@ -81,6 +81,16 @@ CAT_HE = {"auth": "אימות", "permission": "הרשאות", "validation": "ו�
           "config_secret": "סוד או מפתח שלא הוגדר בסביבה", "config_frontend_build": "כתובת ה-API שנקבעת בזמן build של ה-frontend",
           "config_database": "חיבור למסד הנתונים", "config_deploy": "הגדרות הפריסה (Docker / שרת / proxy)"}
 
+CAT_EN = {"auth": "authentication", "permission": "permissions", "validation": "input validation", "not_found": "a missing resource",
+          "conflict": "a conflict with existing data", "timeout": "a timeout", "network": "the network / an external service",
+          "database": "the database", "config": "configuration / environment", "startup": "server startup", "slow": "performance",
+          "server": "a server error", "error": "an error path in the code", "rate_limit": "rate limiting",
+          "config_local_default": "a default value that points at localhost", "config_required": "a required environment value that isn't set",
+          "config_secret": "a secret or key missing from the environment", "config_frontend_build": "the API address fixed at frontend build time",
+          "config_database": "the database connection settings", "config_deploy": "deployment settings (Docker / server / proxy)"}
+CAT_HE["error"] = "נתיב שגיאה בקוד"
+CAT_HE["config"] = "הגדרות / סביבה"
+
 
 @dataclass
 class Report:
@@ -170,6 +180,15 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
         if origin:
             repos = sorted({o[1] for o in origin}) if not scope else repos
             steps.append(f"message origin: {len(origin)} place(s) raise it")
+    # a quoted message that occurs nowhere in the indexed code is a fact worth stating: the cause can't
+    # be read from this code (a library, the platform, another version, or a misquote)
+    quote_missing = False
+    if sym["quoted"] and not any(o[0] >= 0.8 for o in origin):
+        needles = [q.lower()[:40] for q in sym["quoted"]]
+        look = repos if scope else list(ix.repos)
+        quote_missing = not any(n in c["text"].lower() for c in ix.chunks if c["repo"] in look for n in needles)
+        if quote_missing:
+            steps.append("the quoted message occurs nowhere in the indexed code")
     entry_nodes = list(symbols[:2])
     for s, r, p in origin[:2]:  # the function that raises the message is an entry too
         nid = next((i for i, n in enumerate(g.nodes) if n["repo"] == r and n["p"] == p["path"]
@@ -384,14 +403,19 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
         if h and h.chunk["id"] not in seen_c:
             seen_c.add(h.chunk["id"])
             hits.append(h)
+    if quote_missing:
+        verdict = ("INSUFFICIENT EVIDENCE: the quoted message does not occur anywhere in the indexed code of "
+                   + ", ".join(repos[:3]) + ". It may come from a library, the platform or another version; nothing here "
+                   "can be named as its cause.")
     # contradictions the answer must not hide
     conflicts = []
     if len({(r, p["path"], p.get("func")) for sc, r, p in origin if sc >= 0.99}) > 1 and not (len(exact) == 1 or (exact and same_func)):
         conflicts.append({"type": "multi_origin", "detail": ", ".join(f'{r}:{p["path"]}:{p["line"]}' for _, r, p in origin[:3])})
     if hyps and hyps[0]["for"] and hyps[0]["against"]:
-        conflicts.append({"type": "against", "detail": "; ".join(hyps[0]["against"])})
+        conflicts.append({"type": "against", "detail": "; ".join(hyps[0]["against"]), "cat": hyps[0]["cat"]})
     if len(hyps) >= 2 and hyps[1]["for"] and hyps[0]["score"] and hyps[1]["score"] >= 0.8 * hyps[0]["score"]:
-        conflicts.append({"type": "close", "detail": f"{hyps[0]['cat']} {hyps[0]['score']} / {hyps[1]['cat']} {hyps[1]['score']}"})
+        conflicts.append({"type": "close", "detail": f"{hyps[0]['cat']} {hyps[0]['score']} / {hyps[1]['cat']} {hyps[1]['score']}",
+                          "a": hyps[0]["cat"], "b": hyps[1]["cat"]})
     for r, p, ev in stale:
         conflicts.append({"type": "stale", "detail": f"{p['path']}:{p['line']}: {ev['note']}"})
     if evidence:
@@ -405,12 +429,17 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
         _, r, p = exact[0]
         od = {"repo": r, "path": p["path"], "line": p["line"], "func": p.get("func"), "cond": p.get("cond"),
               "places": [{"line": q["line"], "cond": q.get("cond")} for _, _, q in exact]}
-    info = {"verdict": verdict.split(":")[0], "verdict_text": verdict, "origin_detail": od,
-            "top_detail": ({"cat": hyps[0]["cat"], "cat_he": CAT_HE.get(hyps[0]["cat"], hyps[0]["cat"]), "for": hyps[0]["for"][:2],
+    head = verdict.split(":")[0]
+    canon = next((c for c in ("PROVEN ORIGIN", "MOST LIKELY", "INSUFFICIENT EVIDENCE") if head.startswith(c)), head)
+    info = {"verdict": canon, "verdict_text": verdict, "origin_detail": od,
+            "top_detail": ({"cat": hyps[0]["cat"], "cat_he": CAT_HE.get(hyps[0]["cat"], hyps[0]["cat"]),
+                            "cat_en": CAT_EN.get(hyps[0]["cat"], hyps[0]["cat"]), "for": hyps[0]["for"][:2],
                             "check": hyps[0]["check"]} if hyps and hyps[0]["for"] else None),
-            "ranked": [{"cat": h["cat"], "cat_he": CAT_HE.get(h["cat"], h["cat"]), "score": h["score"], "has_evidence": bool(h["for"]),
+            "ranked": [{"cat": h["cat"], "cat_he": CAT_HE.get(h["cat"], h["cat"]), "cat_en": CAT_EN.get(h["cat"], h["cat"]),
+                        "score": h["score"], "has_evidence": bool(h["for"]),
                         "check": h["check"]} for h in hyps],
-            "conflicts": conflicts, "evidence": evidence,
+            "conflicts": [] if quote_missing else conflicts, "evidence": evidence, "quote_missing": quote_missing,
+            "scope": repos[:3],
             "top": hyps[0]["cat"] if hyps else None, "hypotheses": [(h["cat"], h["score"]) for h in hyps],
             "points": len(points), "path_functions": len(on_path), "origin": [f'{r}:{p["path"]}:{p["line"]}' for s, r, p in origin[:3]],
             "ms": round((time.perf_counter() - t0) * 1000, 1)}

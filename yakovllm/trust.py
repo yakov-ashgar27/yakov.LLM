@@ -19,6 +19,7 @@ from __future__ import annotations
 import re
 
 HE = re.compile(r"[א-ת]")
+ARABIC = re.compile(r"[\u0600-\u06FF\u0750-\u077F]+")
 CITE = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
 TICK = re.compile(r"`([^`\n]{2,120})`")
 
@@ -29,7 +30,14 @@ CAUSAL = re.compile(
     r"הסיבה (?:המרכזית |העיקרית |האמיתית |הישירה )?(?:לכך |לתקלה |לבעיה |לשגיאה )?(?:היא|הוא|נעוצה)|"
     r"הסיבה (?:המרכזית |העיקרית |האמיתית )?לכך ש.{3,140}? (?:היא|הוא|קשורה|נעוצה|נובעת)|"
     r"(?:נגרמ(?:ת|ים|ות)?|קורה|קורית|נכשל(?:ת|ים)?|קורס(?:ת)?) (?:בגלל|מכיוון|כי|עקב)|הבעיה (?:היא|נובעת|נמצאת)|"
-    r"(?:נובע|נובעת|נובעים) מ|מקור (?:הבעיה|התקלה|השגיאה) (?:הוא|היא|נמצא)|בוודאות|ללא ספק|חד[- ]משמעית", re.I)
+    r"(?:נובע|נובעת|נובעים)(?:\s+(?:בעיקר|בעיקרו|בעיקרה|ישירות|כנראה|רק|דווקא))?\s+מ|מקור (?:הבעיה|התקלה|השגיאה) (?:הוא|היא|נמצא)|"
+    r"הגורם (?:המרכזי |העיקרי |הישיר )?(?:לכך |לתקלה |לבעיה |לשגיאה )?(?:הוא|היא)|(?:נגרמ\w*|נכשל\w*|קורס\w*|קורה|קורית)\s+(?:בעיקר|רק|ישירות)\s+(?:בגלל|מ|עקב)|"
+    r"זה קורה (?:בגלל|כי|מכיוון)|(?:^|\s)בגלל ש.{3,80}(?:ה)?(?:שרת|קוד|מערכת) (?:נכשל|קורס)|"
+    r"\b(?:is|are) (?:mainly |mostly |primarily |simply |directly )?(?:due to|caused by|the result of)|"
+    r"\b(?:stems|results|comes) (?:mainly |mostly |primarily |directly )?from|\b(?:mainly|primarily) because|"
+    r"\b(?:this|that|it) (?:is|happens|occurs|fails) because|\bboils down to|\bcomes down to|\bthe culprit is|"
+    r"\bthe (?:root |main |real |underlying )?(?:cause|reason) (?:of|for) (?:this|the \w+|your \w+)(?: \w+){0,4} (?:is|was)|"
+    r"בוודאות|ללא ספק|חד[- ]משמעית(?! (?:ש|ה)?(?:אין|לא))", re.I)
 HEDGE = re.compile(
     r"\b(?:might|may|could|possibly|possible|likely|probably|perhaps|hypothes\w*|suspect\w*|candidate|one (?:possible )?(?:cause|reason|explanation)|"
     r"not (?:yet )?(?:proven|confirmed|verified)|unverified|if |whether|assum\w+|seems?|appears?|would|typically|usually|often|commonly|"
@@ -42,6 +50,7 @@ SUGGEST = re.compile(
     r"(?:^|\s)(?:בדוק|בדקו|הרץ|הריצו|הוסף|הוסיפו|נסה|נסו|ודא|ודאו|השווה|השוו|הגדר|הדפס|פתח|כדאי|מומלץ|אפשר ל|יש לבדוק|כדי לאשר|כדי לשלול)", re.I)
 UNKNOWN = re.compile(r"\b(?:not known|unknown|can'?t (?:tell|know|see)|cannot (?:tell|know|see)|the sources don'?t|no evidence|not in the (?:sources|code))\b|"
                      r"לא ידוע|אין (?:לי )?מידע|לא ניתן לדעת|המקורות (?:לא|אינם)|אין ראיה|אין ראיות|לא נמצא(?:ה)? במקורות", re.I)
+NEGATED = re.compile(r"\b(?:no|not|never|isn'?t|aren'?t|without)\b|(?:^|\s)[ושכ]?(?:אין|לא|ללא|בלי)\s", re.I)
 RAN = re.compile(r"\b(?:i (?:ran|executed|tested|reproduced|ran the tests|confirmed by running)|(?:i'?ve|i have) (?:run|tested|reproduced|executed)|"
                  r"the tests? (?:now )?pass(?:es|ed)?|after (?:my|the) fix,? it works|running it shows)\b|"
                  r"הרצתי|שחזרתי את|בדקתי (?:בהרצה|והבדיקות)|הבדיקות עוברות|אחרי התיקון (?:זה )?עובד|ניסיתי והוא", re.I)
@@ -57,8 +66,25 @@ def he_text(lang: str | None, question: str) -> bool:
 
 
 # ------------------------------------------------------------------ 1. the lead (server-written)
+AGAINST_HE = [(r"none of these is on the code path that runs from the entry", "אף אחת מנקודות הכשל האלה לא נמצאת במסלול שמתחיל בנקודת הכניסה"),
+              (r"no (\d{3}) is raised in this category", r"לא נזרק \1 בקטגוריה הזו"),
+              (r"every required value is set in a deployment file", "כל ערך חובה מוגדר בקובץ פריסה"),
+              (r"(\d+) other values have safe defaults", r"ל-\1 ערכים אחרים יש ברירת מחדל בטוחה"),
+              (r"no matching failure point found in the indexed code", "לא נמצאה בקוד נקודת כשל מתאימה")]
+
+
+def _names(cat: str, he: bool) -> str:
+    from .rootcause import CAT_EN, CAT_HE
+    return (CAT_HE if he else CAT_EN).get(cat, cat.replace("_", " "))
+
+
 def _conflict_line(c: dict, he: bool) -> str:
     t, d = c.get("type"), c.get("detail", "")
+    if t == "close" and c.get("a"):
+        d = f"{_names(c['a'], he)} / {_names(c['b'], he)}"
+    if t == "against" and he:
+        for rx, rep in AGAINST_HE:
+            d = re.sub(rx, rep, d)
     if he:
         return {"multi_origin": f"אותה הודעה נזרקת בכמה מקומות ({d})",
                 "against": f"יש ראיה נגד ההשערה המובילה: {d}",
@@ -122,9 +148,16 @@ def lead(rc: dict | None, he: bool) -> str:
                          ("**🟡 Leading hypothesis — not proven** · The message was found at " f"`{ev['path']}:{ev['indexed_line']}` in the indexed "
                           f"version (commit {ev.get('indexed_commit', '')[:7] or '?'}), but it couldn't be confirmed in the current code, so this is still a hypothesis."))
         else:
-            name = (top or {}).get("cat_he" if he else "cat", "?")
+            name = (top or {}).get("cat_he" if he else "cat_en") or _names((top or {}).get("cat", "?"), he)
             parts.append(f"**🟡 השערה מובילה — לא הוכחה** · ההשערה המובילה כרגע היא בתחום {name}, אך היא עדיין לא הוכחה." if he else
                          f"**🟡 Leading hypothesis — not proven** · The leading hypothesis right now is {name}, but it is not proven yet.")
+    elif rc.get("quote_missing"):
+        where = ", ".join(rc.get("scope") or []) or ("הפרויקט" if he else "the project")
+        parts.append((f"**⚪ אין מספיק ראיות** · ההודעה המצוטטת לא מופיעה בשום מקום בקוד המאונדקס של {where}, ולכן אי אפשר "
+                      "לקבוע מהקוד מה גורם לה. ייתכן שהיא מגיעה מספרייה חיצונית, מהסביבה, מגרסה אחרת, או שהציטוט לא מדויק.")
+                     if he else
+                     (f"**⚪ Not enough evidence** · The quoted message does not occur anywhere in the indexed code of {where}, so its "
+                      "cause can't be read from this code. It may come from a library, the environment, another version, or a misquote."))
     else:
         if ev and ev.get("status") in ("changed", "deleted"):
             parts.append(("**⚪ אין מספיק ראיות** · אין כרגע מספיק ראיות כדי לקבוע מה גורם לתקלה: הגרסה שאונדקסה "
@@ -144,9 +177,9 @@ def lead(rc: dict | None, he: bool) -> str:
     if conflicts:
         parts.append(("⚠ ראיות סותרות: " if he else "⚠ Conflicting evidence: ") + "; ".join(_conflict_line(c, he) for c in conflicts[:3]) + ".")
     ranked = [h for h in rc.get("ranked") or [] if h.get("has_evidence")]
-    if v != "PROVEN ORIGIN" and len(ranked) >= 2:
+    if v != "PROVEN ORIGIN" and len(ranked) >= 2 and not rc.get("quote_missing"):
         parts.append(("השערות לפי חוזק הראיות: " if he else "Hypotheses by strength of evidence: ")
-                     + ", ".join(f"{i}) {h['cat_he' if he else 'cat']}" for i, h in enumerate(ranked[:4], 1)) + ".")
+                     + ", ".join(f"{i}) {h.get('cat_he' if he else 'cat_en') or _names(h['cat'], he)}" for i, h in enumerate(ranked[:4], 1)) + ".")
     return "\n\n".join(parts) + "\n\n"
 
 
@@ -165,7 +198,9 @@ def instruction(rc: dict | None, lead_text: str) -> str:
             "(deterministic, not yours). Continue right after it: don't repeat it, don't restate the verdict, and never "
             "raise or lower its certainty. " + rule + " Keep these apart: facts read in the code (cite file:lines), "
             "conclusions from several sources, hypotheses, suggested checks (you ran nothing: never say a check was done), "
-            "and what is unknown.\n---\n" + lead_text.strip() + "\n</verdict>")
+            "and what is unknown." + (" The quoted message is NOT in the code: say so plainly and don't explain it as if it were."
+                                       if rc.get("quote_missing") else "")
+            + "\n---\n" + lead_text.strip() + "\n</verdict>")
 
 
 # ------------------------------------------------------------------ 2. review of the finished answer
@@ -209,7 +244,55 @@ def _origin_terms(rc: dict) -> set[str]:
     return t - {"not", "and", "self", "none", "true", "false", "len"}
 
 
-def review(answer: str, rc: dict | None, sources: list[dict], known=None, start: int = 0, in_corpus=None) -> dict:
+GH_LINK = re.compile(r"\[([^\]\n]{1,200})\]\((https://github\.com/([\w.-]+)/([\w.-]+)/blob/([\w.-]+)/([^)\s#]+)(?:#L(\d+)(?:-L(\d+))?)?)\)")
+
+
+def fix_links(text: str, ix) -> tuple[str, int, int]:
+    """GitHub links to project files must point at a file that exists, at lines that exist. A broken path
+    that can be repaired (a repeated "/blob/main/" segment, a unique file name) is repaired; otherwise the
+    link is removed and its text kept. Returns (text, fixed, removed)."""
+    if ix is None:
+        return text, 0, 0
+    names = {(m.get("owner", "").lower(), (m.get("name") or k).lower()): k for k, m in ix.repos.items()}
+    paths: dict[str, dict[str, int]] = {}
+    fixed = removed = 0
+
+    def files(repo):
+        if repo not in paths:
+            d = {}
+            for c in ix.chunks:
+                if c["repo"] == repo and c.get("path") and not c["path"].startswith("("):
+                    d[c["path"]] = max(d.get(c["path"], 0), int(c.get("end") or 0))
+            paths[repo] = d
+        return paths[repo]
+
+    def repl(m):
+        nonlocal fixed, removed
+        label, url, owner, name, branch, path, l1, l2 = m.groups()
+        repo = names.get((owner.lower(), name.lower()))
+        if repo is None:
+            return m.group(0)   # not one of the indexed projects: leave it
+        fs = files(repo)
+        p = path.split("/blob/")[-1].split("/", 1)[-1] if "/blob/" in path else path
+        if p not in fs:
+            same = [f for f in fs if f.rsplit("/", 1)[-1] == p.rsplit("/", 1)[-1]]
+            if len(same) == 1:
+                p = same[0]
+            else:
+                removed += 1
+                return label
+        anchor = ""
+        if l1:
+            if int(l1) <= fs[p] + 2 and (not l2 or int(l2) <= fs[p] + 2):
+                anchor = f"#L{l1}" + (f"-L{l2}" if l2 else "")
+        new = f"https://github.com/{owner}/{name}/blob/{branch}/{p}{anchor}"
+        if new != url:
+            fixed += 1
+        return f"[{label}]({new})"
+    return GH_LINK.sub(repl, text), fixed, removed
+
+
+def review(answer: str, rc: dict | None, sources: list[dict], known=None, start: int = 0, in_corpus=None, ix=None) -> dict:
     """Classify and check every sentence after `start` (the server's lead is not reviewed).
     Returns {"text": revised answer, "revised": bool, "warnings": [...], "stats": {...}, "flags": [...]}."""
     he = bool(HE.search(answer or ""))
@@ -236,7 +319,8 @@ def review(answer: str, rc: dict | None, sources: list[dict], known=None, start:
         # cause stated as fact without the evidence for it
         cm = CAUSAL.search(s)
         # hedged = the claim itself is qualified: after the causal phrase, or just before it ("probably the cause is")
-        hedged = bool(cm) and bool(HEDGE.search(s[cm.end():cm.end() + 60]) or HEDGE.search(s[max(0, cm.start() - 30):cm.start()]))
+        hedged = bool(cm) and bool(HEDGE.search(s[cm.end():cm.end() + 60]) or HEDGE.search(s[max(0, cm.start() - 30):cm.start()])
+                                   or NEGATED.search(s[max(0, cm.start() - 25):cm.start()]))
         if cm and not hedged and kind not in ("suggestion", "unknown") and not s.lstrip().lower().startswith(("if ", "אם ")):
             words = {w.lower() for w in re.findall(r"[A-Za-z_][A-Za-z0-9_./]{2,}", s)}
             restates_code = v == "PROVEN ORIGIN" and len(words & oterms) >= 1
@@ -277,6 +361,13 @@ def review(answer: str, rc: dict | None, sources: list[dict], known=None, start:
     text = answer
     for pos, ins in sorted(edits, reverse=True):
         text = text[:pos] + ins + text[pos:]
+    text, lfix, lrem = fix_links(text, ix)
+    foreign = len(ARABIC.findall(text[start:]))
+    if foreign:   # words in an unrelated script (the model sometimes slips into Arabic)
+        text = text[:start] + ARABIC.sub("", text[start:])
+    stats.update(links_fixed=lfix, links_removed=lrem, foreign_words_removed=foreign)
+    if lfix or lrem or foreign:
+        edits.append((None, None))
     warnings = []
     if stats["overclaimed_cause"]:
         warnings.append(f"{stats['overclaimed_cause']} משפטים הציגו סיבה כעובדה בלי שהוכחה; סומנו כהשערה." if he else
@@ -290,4 +381,6 @@ def review(answer: str, rc: dict | None, sources: list[dict], known=None, start:
     if stats["unknown_names"]:
         warnings.append(("שמות שלא נמצאו במקורות ולא בקוד המאונדקס: " if he else "Names found in no source and no indexed code: ")
                         + ", ".join(dict.fromkeys(f["text"] for f in flags if f["type"] == "unknown_name"))[:200])
+    if lrem:
+        warnings.append(f"{lrem} קישורים לקבצים שלא קיימים הוסרו." if he else f"{lrem} link(s) to files that don't exist were removed.")
     return {"text": text, "revised": bool(edits), "warnings": warnings, "stats": stats, "flags": flags[:20]}

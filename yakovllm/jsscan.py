@@ -275,7 +275,7 @@ def points(rel: str, text: str) -> list[dict]:
         d.update(kw)
         out.append(d)
 
-    from .faults import categorize   # late import: faults imports this module
+    from .faults import categorize, class_code, status_code_of   # late import: faults imports this module
 
     # ---- throw
     for m in re.finditer(r"\bthrow\b", code):
@@ -292,7 +292,17 @@ def points(rel: str, text: str) -> list[dict]:
             if not msg:
                 exc = re.match(r"[\w$.]*", code[j:]).group(0)
         cond = guard_cond(m.start())
-        add("raise", m.start(), cond=cond, exc=exc, msg=msg[:160], cat=categorize(None, exc, f"{msg} {cond}"))
+        scode = None
+        if mm:   # new HttpException("x", HttpStatus.CONFLICT) / new ConflictException() / new ApiError(409, ...)
+            a0 = j + mm.end() - 1
+            args_code = code[a0 + 1:st.close(a0)]          # literals blanked: only code tokens
+            for tok in re.findall(r"[A-Za-z_$][\w$.]*|\b[1-5]\d\d\b", args_code):
+                c = status_code_of(tok)
+                if c and 400 <= c < 600:
+                    scode = c
+                    break
+            scode = scode or class_code(exc)
+        add("raise", m.start(), cond=cond, exc=exc, msg=msg[:160], code=scode, cat=categorize(scode, exc, f"{msg} {cond}"))
     # ---- try / catch
     for m in re.finditer(r"\bcatch\s*(?:\(\s*([A-Za-z_$][\w$]*)?[^)]*\))?\s*\{", code):
         if code[max(0, m.start() - 1)] == ".":
@@ -325,9 +335,10 @@ def points(rel: str, text: str) -> list[dict]:
         call = re.match(r"\s*([\w$.]+)", code[m.end():])
         add("await", m.start(), msg=(call.group(1) if call else "")[:60], in_try=in_try(m.start()), cat="network")
     # ---- HTTP: error responses (server) and status checks (client)
-    for m in re.finditer(r"\b(?:res|reply|response|ctx|c)\s*\.\s*(?:status|code)\s*\(\s*([45]\d\d)\s*\)|\bstatus\s*:\s*([45]\d\d)\b", code):
-        c = int(m.group(1) or m.group(2))
-        add("error_response", m.start(), code=c, cat=categorize(c, "", ""))
+    for m in re.finditer(r"\b(?:res|reply|response|ctx|c)\s*\.\s*(?:status|code|sendStatus)\s*\(\s*([\w.]+)\s*\)|\bstatus\s*:\s*([\w.]+)", code):
+        c = status_code_of(m.group(1) or m.group(2))   # 409, StatusCodes.CONFLICT, HttpStatus.CONFLICT
+        if c and c >= 400:
+            add("error_response", m.start(), code=c, cat=categorize(c, "", ""))
     for m in re.finditer(r"(?:!\s*([\w$.]*(?:res|resp|response|r)\w*)\s*\.\s*ok\b)|\b([\w$]*(?:res|resp|response|r))\s*\.\s*(?:ok|status)\s*(?:[!=]==?|[<>]=?)", code, re.I):
         add("http_check", m.start(), cat="network")
     # ---- database calls

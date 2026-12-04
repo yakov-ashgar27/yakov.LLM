@@ -42,7 +42,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from . import dialog, extract, investigate, llm, tokenizer, trust, verify
+from . import codeverify, dialog, extract, investigate, llm, tokenizer, trust, verify
 from . import freshness as freshness_mod, intel as intel_mod, reasoning
 from .guard import GUARD, trim
 from .memory import Memory
@@ -593,7 +593,7 @@ class Handler(BaseHTTPRequestHandler):
             # the reasoning layer: decide how deep to go and add the deterministic analyses
             stage["investigate_ms"] = round((time.perf_counter() - ts) * 1000, 1)
             ts = time.perf_counter()
-            analysis, reason_info = [], None
+            analysis, reason_info, scope = [], None, []
             if heavy is None and not (folder or choice):
                 reason_info = {"level": "basic", "analyses": [], "load": GUARD.level}
             if not folder and not choice and heavy is not None:
@@ -723,6 +723,9 @@ class Handler(BaseHTTPRequestHandler):
                             pass
 
             t_model = time.perf_counter()
+            in_play = list(dict.fromkeys([s_["repo"] for s_ in sources if s_.get("repo") and s_["repo"] != "upload"] + list(scope or [])))
+            uploads = {("upload", s_["path"]): s_.get("text", "") for s_ in sources if s_.get("repo") == "upload"}
+            gate = codeverify.FenceGate(codeverify.Verifier(ix, in_play, STATE.freshness, STATE.intel, extra=uploads), answer_he, lead_text)
             if lead_text:   # written by the server, so it goes out first, before the model says anything
                 answer_parts.append(lead_text)
                 send("delta", {"text": lead_text})
@@ -739,12 +742,18 @@ class Handler(BaseHTTPRequestHandler):
                         first_ms = round((time.perf_counter() - t0) * 1000)
                         stage["model_wait_ms"] = round((time.perf_counter() - t_model) * 1000, 1)
                         send("status", {"stage": "write"})
-                    answer_parts.append(val)
-                    send("delta", {"text": val})
+                    out = gate.feed(val)   # code blocks are held until checked against the code
+                    if out:
+                        answer_parts.append(out)
+                        send("delta", {"text": out})
                 elif kind == "error":
                     raise val
                 else:
                     break
+            tail = gate.flush()
+            if tail:
+                answer_parts.append(tail)
+                send("delta", {"text": tail})
             total = round((time.perf_counter() - t0) * 1000)
             if "model_wait_ms" in stage:
                 stage["stream_ms"] = round((time.perf_counter() - t_model) * 1000 - stage["model_wait_ms"], 1)
@@ -758,12 +767,14 @@ class Handler(BaseHTTPRequestHandler):
                     report = verify.check(full, sources, ix, STATE.intel.graph)
                     # trust review: causes stated as fact against the verdict, claimed test runs, wrong lines
                     tr = trust.review(full, rc, sources, verify.known(ix, STATE.intel.graph), start=len(lead_text),
-                                      in_corpus=lambda n: n.lower() in ix.postings)   # the name occurs somewhere in the code
+                                      in_corpus=lambda n: n.lower() in ix.postings, ix=ix)   # names in the code; links checked
                     report["warnings"] = (tr["warnings"] + report["warnings"])[:5]
                     report["trust"] = {"stats": tr["stats"], "flags": tr["flags"]}
                     if tr["revised"]:
                         report["revised"] = tr["text"]   # the browser shows this text instead
-                    METRICS.add(verify_warnings=len(report["warnings"]), overclaims=tr["stats"]["overclaimed_cause"])
+                    report["code_blocks"] = [{k: b.get(k) for k in ("status", "path", "start", "end", "reason")} for b in gate.blocks]
+                    METRICS.add(verify_warnings=len(report["warnings"]), overclaims=tr["stats"]["overclaimed_cause"],
+                                code_blocks=len(gate.blocks), code_blocks_unverified=sum(b["status"] in ("corrected", "example") for b in gate.blocks))
                     send("verify", report)
                 except Exception:  # noqa: BLE001 - a check must never break an answer
                     pass

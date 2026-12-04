@@ -76,6 +76,42 @@ def test_sync_survives_github_errors(tmp_path, monkeypatch):
     assert "network down" in s.status["last_error"]
 
 
+def test_sync_falls_back_to_git_when_the_api_is_rate_limited(tmp_path, monkeypatch):
+    import urllib.error
+    from yakovllm import freshness
+    src = tmp_path / "src"
+    _git_repo(src / "alpha", {"alpha.py": "def count_penguins():\n    return 42\n" * 5})
+    _git_repo(src / "beta", {"beta.py": "def zebras():\n    return 1\n" * 5})
+    listing = [{"full_name": f"u/{n}", "pushed_at": "2026-01-01T00:00:00Z", "description": "", "homepage": "", "stars": 0}
+               for n in ("alpha", "beta")]
+    monkeypatch.setattr(ingest, "list_user_repos_meta", lambda user: list(listing))
+    monkeypatch.setattr(ingest, "clone", lambda full: src / full.split("/")[1])
+    kb_path = tmp_path / "kb.json"
+    fr = freshness.Freshness(fetch=lambda *a: None)
+    s = GitHubSync("u", kb_path, freshness=fr)
+    monkeypatch.setattr(freshness, "ls_remote", lambda o, n, b: None)
+    assert sorted(s.check()["added"]) == ["alpha", "beta"]
+    heads = {r["key"]: r["commit_full"] for r in json.loads(kb_path.read_text())["repos"]}
+
+    def limited(user):
+        raise urllib.error.HTTPError("https://api.github.com", 403, "rate limit exceeded", {}, None)
+    monkeypatch.setattr(ingest, "list_user_repos_meta", limited)
+    monkeypatch.setattr(freshness, "ls_remote", lambda o, n, b: heads[n])
+    r = s.check()                                                             # nothing moved: no work, nothing removed
+    assert r["updated"] == [] and r["removed"] == [] and r["mode"] == "git-fallback"
+    assert "checked with git" in s.status["last_error"]
+    assert fr.project("alpha", json.loads(kb_path.read_text())["repos"][0])["status"] in ("current", "unknown")
+
+    _git_repo(src / "alpha", {"alpha.py": "def count_walruses():\n    return 7\n" * 5})
+    new_head = subprocess.run(["git", "-C", str(src / "alpha"), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    monkeypatch.setattr(freshness, "ls_remote", lambda o, n, b: new_head if n == "alpha" else heads[n])
+    r = s.check()
+    assert r["updated"] == ["alpha"] and r["removed"] == []                  # re-indexed without the API
+    ix = Index(json.loads(kb_path.read_text()))
+    assert any("count_walruses" in c["text"] for c in ix.chunks) and {x["key"] for x in ix.kb["repos"]} == {"alpha", "beta"}
+    assert fr.project("alpha", ix.repos["alpha"])["status"] == "current"
+
+
 # ---------------------------------------------------------------- HTTP API
 class FakeClaude(BaseHTTPRequestHandler):
     """Speaks the Messages API: JSON for the rewrite call, SSE for the answer."""

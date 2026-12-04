@@ -63,12 +63,33 @@ class GitHubSync:
             return {"busy": True}
         self.status["running"] = True
         try:
-            listed = ingest.list_user_repos_meta(self.user)
-            if self.freshness is not None:   # GitHub's head per project (git ls-remote: no API quota)
-                from .freshness import ls_remote
-                self.freshness.note_heads({m["full_name"].split("/")[-1].lower(): ls_remote(*m["full_name"].split("/", 1), m.get("default_branch") or "main")
-                                           for m in listed})
+            from .freshness import ls_remote
+            api_error = None
+            try:
+                listed = ingest.list_user_repos_meta(self.user)
+            except Exception as e:  # noqa: BLE001 - e.g. 403 rate limit: the REST API is shared per IP without a token
+                api_error = f"{type(e).__name__}: {e}"[:200]
+                listed = None
             kb = self._load()
+            if listed is None:
+                # git fallback: the projects already indexed are checked with `git ls-remote` (no API quota);
+                # a project whose head moved is re-cloned and re-indexed. New or deleted repositories can't be
+                # seen this way: they wait until the API answers again.
+                listed = []
+                for r in kb.get("repos", []):
+                    if not r.get("owner") or not r.get("name"):
+                        continue
+                    head = ls_remote(r["owner"], r["name"], r.get("branch") or "main")
+                    same = bool(head) and (r.get("commit_full") or r.get("commit") or "-") and head.startswith(r.get("commit_full") or r.get("commit"))
+                    listed.append({"full_name": f'{r["owner"]}/{r["name"]}', "default_branch": r.get("branch") or "main",
+                                   "pushed_at": r.get("pushed_at") if (same or head is None) else f"git:{head}",
+                                   "description": r.get("description", ""), "homepage": r.get("homepage", ""), "stars": r.get("stars", 0),
+                                   "_head": head})
+                if not listed:
+                    raise RuntimeError(f"GitHub API unavailable and nothing indexed to check with git ({api_error})")
+            if self.freshness is not None:   # GitHub's head per project (git ls-remote: no API quota)
+                self.freshness.note_heads({m["full_name"].split("/")[-1].lower(): m["_head"] if "_head" in m else
+                                           ls_remote(*m["full_name"].split("/", 1), m.get("default_branch") or "main") for m in listed})
             if kb.get("version") != ingest.KB_VERSION:
                 force = True  # the knowledge base format changed: rebuild every repo once
             repos = {r["key"]: r for r in kb["repos"]}
@@ -122,6 +143,8 @@ class GitHubSync:
                         result.setdefault("history_added", []).append(key)
 
             for key, r in list(repos.items()):
+                if api_error:
+                    break   # the git fallback can't tell a deleted repository from an unlisted one: delete nothing
                 if key not in seen and (r.get("owner", "").lower() == self.user.lower() or not r.get("owner")):
                     del repos[key]
                     chunks_by_repo.pop(key, None)
@@ -149,7 +172,10 @@ class GitHubSync:
                 self.status["last_change"] = time.time()
                 if self.on_update:
                     self.on_update(new_kb)
-            self.status.update(last_check=time.time(), last_error=None, last_result=result)
+            if api_error:
+                result["mode"] = "git-fallback"
+            self.status.update(last_check=time.time(), last_result=result,
+                               last_error=(f"GitHub API unavailable ({api_error}); projects checked with git instead" if api_error else None))
             if self.freshness is not None:
                 self.freshness.note_sync(result.get("failed"))
             ingest.log(f"sync {self.user}: {result}")

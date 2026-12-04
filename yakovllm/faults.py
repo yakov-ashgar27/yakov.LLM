@@ -69,6 +69,41 @@ def _src(node) -> str:
 
 
 # ---------------------------------------------------------------- Python
+from http import HTTPStatus as _HS
+
+# exception classes that mean an HTTP status (werkzeug/flask, aiohttp, django, NestJS-style names)
+CLASS_CODE = {"BadRequest": 400, "Unauthorized": 401, "Forbidden": 403, "NotFound": 404, "MethodNotAllowed": 405, "Conflict": 409,
+              "Gone": 410, "UnprocessableEntity": 422, "TooManyRequests": 429, "InternalServerError": 500, "ServiceUnavailable": 503,
+              "Http404": 404, "PermissionDenied": 403, "SuspiciousOperation": 400}
+for _k, _v in list(CLASS_CODE.items()):
+    CLASS_CODE["HTTP" + _k] = _v                       # aiohttp: web.HTTPConflict
+    CLASS_CODE[_k + "Exception"] = _v                  # NestJS-style: ConflictException
+CLASS_CODE.update({"HTTPNotFound": 404, "HTTPConflict": 409, "NotFoundException": 404, "ConflictException": 409})
+
+
+def status_code_of(text: str) -> int | None:
+    """An HTTP status written as a number or a named constant: 409, status.HTTP_409_CONFLICT,
+    HTTPStatus.CONFLICT, HTTPStatus(409), StatusCodes.CONFLICT, HttpStatus.CONFLICT."""
+    t = (text or "").strip()
+    if re.fullmatch(r"[1-5]\d\d", t):
+        return int(t)
+    m = re.search(r"HTTP_([1-5]\d\d)(?:_[A-Z_]+)?\b", t) or re.search(r"\bHTTPStatus\(\s*([1-5]\d\d)\s*\)", t)
+    if m:
+        return int(m.group(1))
+    m = re.search(r"\b(?:HTTPStatus|StatusCodes|HttpStatus|HttpStatusCode|status)\.([A-Z][A-Z_]+)\b", t)
+    if m:
+        name = m.group(1)
+        try:
+            return int(_HS[name])
+        except KeyError:
+            return {"UNPROCESSABLE_ENTITY": 422, "TOO_MANY_REQUESTS": 429, "PAYLOAD_TOO_LARGE": 413}.get(name)
+    return None
+
+
+def class_code(exc: str) -> int | None:
+    return CLASS_CODE.get((exc or "").split(".")[-1])
+
+
 class _PyVisitor(ast.NodeVisitor):
     def __init__(self, rel: str, out: list):
         self.rel, self.out = rel, out
@@ -108,11 +143,13 @@ class _PyVisitor(ast.NodeVisitor):
         e = node.exc
         if isinstance(e, ast.Call):
             exc = _src(e.func).split("(")[0]
-            for a in list(e.args) + [k.value for k in e.keywords]:
+            for a in list(e.args) + [k.value for k in e.keywords if k.arg in (None, "detail", "message", "msg", "status_code", "status", "description")]:
                 if isinstance(a, ast.Constant) and isinstance(a.value, str) and not msg:
                     msg = a.value[:120]
                 elif isinstance(a, ast.Constant) and isinstance(a.value, int) and 100 <= a.value < 600:
                     code = a.value
+                elif isinstance(a, (ast.Attribute, ast.Name, ast.Call)) and code is None:
+                    code = status_code_of(_src(a))   # status.HTTP_409_CONFLICT, HTTPStatus.CONFLICT
                 elif isinstance(a, ast.JoinedStr) and not msg:
                     msg = "".join(p.value if isinstance(p, ast.Constant) else "{…}" for p in a.values)[:120]
             for k in e.keywords:
@@ -124,6 +161,8 @@ class _PyVisitor(ast.NodeVisitor):
                         code = int(m.group(1)) if m else code
         elif e is not None:
             exc = _src(e)
+        if code is None:
+            code = class_code(exc)   # raise Conflict() / web.HTTPConflict() / NotFound
         self._add(node, "raise", exc=exc, msg=msg, code=code, cat=categorize(code, exc, msg + " " + (self.conds[-1] if self.conds else "")))
         self.generic_visit(node)
 
@@ -156,10 +195,25 @@ class _PyVisitor(ast.NodeVisitor):
         elif re.search(r"(?:requests|httpx|aiohttp|urllib\.request)\.\w+|\.(?:get|post|put|patch|delete)$", name) and \
                 re.match(r"(requests|httpx|client|session|self\.client|aiohttp)", name):
             self._add(node, "external", exc="", msg=name[:60], code=None, cat="network")
-        elif re.search(r"(?:JSONResponse|Response|PlainTextResponse)$", name):
+        elif re.search(r"(?:JSONResponse|Response|PlainTextResponse|HttpResponse|JsonResponse|make_response)$", name):
             for k in node.keywords:
-                if k.arg == "status_code" and isinstance(k.value, ast.Constant) and isinstance(k.value.value, int) and k.value.value >= 400:
-                    self._add(node, "error_response", exc=name, msg="", code=k.value.value, cat=categorize(k.value.value, "", ""))
+                if k.arg in ("status_code", "status"):
+                    c = k.value.value if isinstance(k.value, ast.Constant) and isinstance(k.value.value, int) else status_code_of(_src(k.value))
+                    if c and c >= 400:
+                        self._add(node, "error_response", exc=name, msg="", code=c, cat=categorize(c, "", ""))
+        elif re.search(r"(?:^|\.)abort$", name) and node.args:   # flask / werkzeug abort(409)
+            c = status_code_of(_src(node.args[0]))
+            if c and c >= 400:
+                msg = next((a.value for a in node.args[1:] + [k.value for k in node.keywords] if isinstance(a, ast.Constant) and isinstance(a.value, str)), "")
+                self._add(node, "error_response", exc="abort", msg=msg[:120], code=c, cat=categorize(c, "", msg))
+        self.generic_visit(node)
+
+    def visit_Return(self, node):
+        v = node.value
+        if isinstance(v, ast.Tuple) and len(v.elts) >= 2:   # flask: return jsonify(error=...), 409
+            c = status_code_of(_src(v.elts[1]))
+            if c and c >= 400:
+                self._add(node, "error_response", exc="return", msg="", code=c, cat=categorize(c, "", ""))
         self.generic_visit(node)
 
     def visit_Subscript(self, node):

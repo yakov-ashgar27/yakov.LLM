@@ -139,7 +139,8 @@ def test_chat_debug_question_gets_root_cause_evidence():
         rc = meta["reasoning"]["rootcause"]
         assert rc["verdict"] == "MOST LIKELY" and rc["evidence"][0]["status"] == "unverified"
         # the index is at GitHub's head: the same evidence proves the origin
-        commit = next(r for r in server.STATE.index.kb["repos"] if r["key"] == "yakov.llm")["commit"]
+        meta = next(r for r in server.STATE.index.kb["repos"] if r["key"] == "yakov.llm")
+        commit = meta.get("commit_full") or meta["commit"]
         fresh.note_heads({"yakov.llm": commit + "0" * (40 - len(commit))})
         meta = next(d for e, d in _sse(url + "/api/chat", ask) if e == "meta")
         assert meta["reasoning"]["rootcause"]["verdict"] == "PROVEN ORIGIN"
