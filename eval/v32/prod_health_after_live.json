@@ -1,0 +1,397 @@
+{
+    "ok": true,
+    "name": "yakov.LLM",
+    "mode": "llm",
+    "provider": "Gemini",
+    "model": "gemini-flash-latest",
+    "owner": "yakov-ashgar27",
+    "owner_name": "Yakov Ashgar",
+    "repos": 11,
+    "chunks": 7840,
+    "built_at": "2026-12-04T11:52:14Z",
+    "uptime_s": 1610,
+    "sync": {
+        "user": "yakov-ashgar27",
+        "enabled": true,
+        "interval_min": 30.0,
+        "last_check": 1796385561.377155,
+        "last_change": null,
+        "last_error": "HTTPError: HTTP Error 403: rate limit exceeded",
+        "running": false,
+        "last_result": null
+    },
+    "memory": {
+        "visitors": 0,
+        "notes": 0,
+        "persistent": false,
+        "error": null
+    },
+    "metrics": {
+        "chats": 41,
+        "errors": 0,
+        "cancelled": 0,
+        "fallbacks": 41,
+        "investigations": 2,
+        "rewrites": 2,
+        "verify_warnings": 6,
+        "rewrite_skipped": 38,
+        "analyses": 40,
+        "overclaims": 1,
+        "search_ms_p50": 75,
+        "first_token_ms_p50": 4685,
+        "total_ms_p50": 8155,
+        "understand_ms_p50": 0,
+        "retrieve_ms_p50": 13,
+        "investigate_ms_p50": 0,
+        "analysis_ms_p50": 5,
+        "model_wait_ms_p50": 4611,
+        "stream_ms_p50": 2376,
+        "verify_ms_p50": 2,
+        "search_ms_p90": 458,
+        "first_token_ms_p90": 7646,
+        "total_ms_p90": 9700,
+        "understand_ms_p90": 1,
+        "retrieve_ms_p90": 80,
+        "investigate_ms_p90": 0,
+        "analysis_ms_p90": 259,
+        "model_wait_ms_p90": 7538,
+        "stream_ms_p90": 3688,
+        "verify_ms_p90": 3
+    },
+    "intel": {
+        "status": "ok",
+        "built_at": "2026-12-04T11:52:14Z",
+        "nodes": 5862,
+        "open_findings": 167
+    },
+    "kb_status": "ok",
+    "memory_guard": {
+        "rss_mb": 83.2,
+        "peak_mb": 84.1,
+        "level": "normal",
+        "limit_mb": 512.0,
+        "warn_mb": 282,
+        "shed_mb": 348,
+        "critical_mb": 410,
+        "cgroup_mb": 78.4,
+        "active_chats": 0,
+        "trims": 27,
+        "deferred": 0,
+        "degraded": 0,
+        "rejected": 0,
+        "level_changes": 0,
+        "busy": 0,
+        "history": [
+            [
+                1796385711,
+                79
+            ],
+            [
+                1796385741,
+                79
+            ],
+            [
+                1796385771,
+                79
+            ],
+            [
+                1796385801,
+                79
+            ],
+            [
+                1796385831,
+                79
+            ],
+            [
+                1796385861,
+                78
+            ],
+            [
+                1796385891,
+                78
+            ],
+            [
+                1796385921,
+                78
+            ],
+            [
+                1796385951,
+                81
+            ],
+            [
+                1796385981,
+                82
+            ],
+            [
+                1796386011,
+                81
+            ],
+            [
+                1796386041,
+                82
+            ],
+            [
+                1796386071,
+                82
+            ],
+            [
+                1796386101,
+                83
+            ],
+            [
+                1796386131,
+                83
+            ],
+            [
+                1796386161,
+                83
+            ],
+            [
+                1796386192,
+                82
+            ],
+            [
+                1796386222,
+                83
+            ],
+            [
+                1796386252,
+                83
+            ],
+            [
+                1796386282,
+                83
+            ],
+            [
+                1796386312,
+                82
+            ],
+            [
+                1796386342,
+                82
+            ],
+            [
+                1796386372,
+                82
+            ],
+            [
+                1796386402,
+                83
+            ],
+            [
+                1796386432,
+                82
+            ],
+            [
+                1796386462,
+                82
+            ],
+            [
+                1796386492,
+                83
+            ],
+            [
+                1796386522,
+                83
+            ],
+            [
+                1796386552,
+                82
+            ],
+            [
+                1796386582,
+                83
+            ],
+            [
+                1796386612,
+                82
+            ],
+            [
+                1796386642,
+                82
+            ],
+            [
+                1796386672,
+                82
+            ],
+            [
+                1796386702,
+                83
+            ],
+            [
+                1796386733,
+                83
+            ],
+            [
+                1796386763,
+                83
+            ],
+            [
+                1796386793,
+                82
+            ],
+            [
+                1796386823,
+                83
+            ],
+            [
+                1796386853,
+                83
+            ],
+            [
+                1796386883,
+                83
+            ],
+            [
+                1796386913,
+                83
+            ],
+            [
+                1796386943,
+                83
+            ],
+            [
+                1796386973,
+                83
+            ],
+            [
+                1796387003,
+                83
+            ],
+            [
+                1796387033,
+                83
+            ],
+            [
+                1796387063,
+                83
+            ],
+            [
+                1796387093,
+                83
+            ],
+            [
+                1796387123,
+                84
+            ]
+        ]
+    },
+    "kb_version": 7,
+    "projects": {
+        "yakov.llm": {
+            "commit": "58db4e6",
+            "chunks": 750,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "58db4e6",
+            "faults": 327,
+            "env_vars": 49
+        },
+        "yakov-ashgar27.github.io": {
+            "commit": "0151e32",
+            "chunks": 46,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "0151e32",
+            "faults": 0,
+            "env_vars": 0
+        },
+        "yakov-ashgar27": {
+            "commit": "cb496ab",
+            "chunks": 20,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "cb496ab",
+            "faults": 0,
+            "env_vars": 0
+        },
+        "pulseport-analytics": {
+            "commit": "c95280b",
+            "chunks": 803,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "c95280b",
+            "faults": 119,
+            "env_vars": 28
+        },
+        "wifi-doctor": {
+            "commit": "1d6ca19",
+            "chunks": 591,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "1d6ca19",
+            "faults": 91,
+            "env_vars": 5
+        },
+        "guardstream": {
+            "commit": "31ff694",
+            "chunks": 323,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "31ff694",
+            "faults": 45,
+            "env_vars": 36
+        },
+        "docmind": {
+            "commit": "d564269",
+            "chunks": 1610,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "d564269",
+            "faults": 900,
+            "env_vars": 18
+        },
+        "featureledger-feature-p-l-safe-deprecation-radar": {
+            "commit": "2d07e37",
+            "chunks": 1931,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "2d07e37",
+            "faults": 537,
+            "env_vars": 88
+        },
+        "fitvision-ai": {
+            "commit": "93a808f",
+            "chunks": 1142,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "93a808f",
+            "faults": 313,
+            "env_vars": 28
+        },
+        "the-map-lies": {
+            "commit": "7c3631f",
+            "chunks": 198,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "7c3631f",
+            "faults": 15,
+            "env_vars": 0
+        },
+        "bomberman": {
+            "commit": "1bd5b18",
+            "chunks": 426,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "1bd5b18",
+            "faults": 30,
+            "env_vars": 1
+        }
+    },
+    "features": [
+        "attachments",
+        "extract",
+        "memory"
+    ]
+}

@@ -1,0 +1,250 @@
+{
+    "ok": true,
+    "name": "yakov.LLM",
+    "mode": "llm",
+    "provider": "Gemini",
+    "model": "gemini-flash-latest",
+    "owner": "yakov-ashgar27",
+    "owner_name": "Yakov Ashgar",
+    "repos": 11,
+    "chunks": 7840,
+    "built_at": "2026-12-04T11:52:14Z",
+    "uptime_s": 370,
+    "sync": {
+        "user": "yakov-ashgar27",
+        "enabled": true,
+        "interval_min": 30.0,
+        "last_check": 1796385561.377155,
+        "last_change": null,
+        "last_error": "HTTPError: HTTP Error 403: rate limit exceeded",
+        "running": false,
+        "last_result": null
+    },
+    "memory": {
+        "visitors": 0,
+        "notes": 0,
+        "persistent": false,
+        "error": null
+    },
+    "metrics": {
+        "chats": 0,
+        "errors": 0,
+        "cancelled": 0,
+        "fallbacks": 0,
+        "investigations": 0,
+        "rewrites": 0,
+        "verify_warnings": 0,
+        "search_ms_p50": null,
+        "first_token_ms_p50": null,
+        "total_ms_p50": null,
+        "understand_ms_p50": null,
+        "retrieve_ms_p50": null,
+        "investigate_ms_p50": null,
+        "analysis_ms_p50": null,
+        "model_wait_ms_p50": null,
+        "stream_ms_p50": null,
+        "verify_ms_p50": null,
+        "search_ms_p90": null,
+        "first_token_ms_p90": null,
+        "total_ms_p90": null,
+        "understand_ms_p90": null,
+        "retrieve_ms_p90": null,
+        "investigate_ms_p90": null,
+        "analysis_ms_p90": null,
+        "model_wait_ms_p90": null,
+        "stream_ms_p90": null,
+        "verify_ms_p90": null
+    },
+    "intel": {
+        "status": "ok",
+        "built_at": "2026-12-04T11:52:14Z",
+        "nodes": 5862,
+        "open_findings": 167
+    },
+    "kb_status": "ok",
+    "memory_guard": {
+        "rss_mb": 79.0,
+        "peak_mb": 79.6,
+        "level": "normal",
+        "limit_mb": 512.0,
+        "warn_mb": 282,
+        "shed_mb": 348,
+        "critical_mb": 410,
+        "cgroup_mb": 75.0,
+        "active_chats": 0,
+        "trims": 6,
+        "deferred": 0,
+        "degraded": 0,
+        "rejected": 0,
+        "level_changes": 0,
+        "busy": 0,
+        "history": [
+            [
+                1796385560,
+                61
+            ],
+            [
+                1796385591,
+                79
+            ],
+            [
+                1796385621,
+                79
+            ],
+            [
+                1796385651,
+                79
+            ],
+            [
+                1796385681,
+                79
+            ],
+            [
+                1796385711,
+                79
+            ],
+            [
+                1796385741,
+                79
+            ],
+            [
+                1796385771,
+                79
+            ],
+            [
+                1796385801,
+                79
+            ],
+            [
+                1796385831,
+                79
+            ],
+            [
+                1796385861,
+                78
+            ],
+            [
+                1796385891,
+                78
+            ]
+        ]
+    },
+    "kb_version": 7,
+    "projects": {
+        "yakov.llm": {
+            "commit": "58db4e6",
+            "chunks": 750,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "58db4e6",
+            "faults": 327,
+            "env_vars": 49
+        },
+        "yakov-ashgar27.github.io": {
+            "commit": "0151e32",
+            "chunks": 46,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "0151e32",
+            "faults": 0,
+            "env_vars": 0
+        },
+        "yakov-ashgar27": {
+            "commit": "cb496ab",
+            "chunks": 20,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "cb496ab",
+            "faults": 0,
+            "env_vars": 0
+        },
+        "pulseport-analytics": {
+            "commit": "c95280b",
+            "chunks": 803,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "c95280b",
+            "faults": 119,
+            "env_vars": 28
+        },
+        "wifi-doctor": {
+            "commit": "1d6ca19",
+            "chunks": 591,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "1d6ca19",
+            "faults": 91,
+            "env_vars": 5
+        },
+        "guardstream": {
+            "commit": "31ff694",
+            "chunks": 323,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "31ff694",
+            "faults": 45,
+            "env_vars": 36
+        },
+        "docmind": {
+            "commit": "d564269",
+            "chunks": 1610,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "d564269",
+            "faults": 900,
+            "env_vars": 18
+        },
+        "featureledger-feature-p-l-safe-deprecation-radar": {
+            "commit": "2d07e37",
+            "chunks": 1931,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "2d07e37",
+            "faults": 537,
+            "env_vars": 88
+        },
+        "fitvision-ai": {
+            "commit": "93a808f",
+            "chunks": 1142,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "93a808f",
+            "faults": 313,
+            "env_vars": 28
+        },
+        "the-map-lies": {
+            "commit": "7c3631f",
+            "chunks": 198,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "7c3631f",
+            "faults": 15,
+            "env_vars": 0
+        },
+        "bomberman": {
+            "commit": "1bd5b18",
+            "chunks": 426,
+            "github": null,
+            "freshness": "unknown",
+            "note": "GitHub's current commit hasn't been checked",
+            "intel_commit": "1bd5b18",
+            "faults": 30,
+            "env_vars": 1
+        }
+    },
+    "features": [
+        "attachments",
+        "extract",
+        "memory"
+    ]
+}
