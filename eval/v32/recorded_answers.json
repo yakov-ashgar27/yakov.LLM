@@ -1,0 +1,57 @@
+{
+ "answers": 52,
+ "with_verdict": 20,
+ "stats": {
+  "sentences": 1326,
+  "fact": 1162,
+  "conclusion": 0,
+  "hypothesis": 140,
+  "suggestion": 24,
+  "unknown": 0,
+  "factual_with_evidence": 443,
+  "unsupported": 16,
+  "overclaimed_cause": 2,
+  "claimed_run": 0,
+  "bad_lines": 0,
+  "unknown_names": 1
+ },
+ "answers_with": {
+  "overclaimed_cause": 2,
+  "claimed_run": 0,
+  "bad_lines": 0,
+  "unknown_names": 1,
+  "unsupported": 13
+ },
+ "examples": [
+  {
+   "log": "live_after.log",
+   "q": "למה WiFi-Doctor עובד אצלי מקומית וכשל בפרודקשן?",
+   "verdict": "MOST LIKELY",
+   "type": "overclaimed_cause",
+   "text": "**הסיבה המרכזית לכך ש-WiFi-Doctor עובד מקומית וכשל בפרודקשן קשורה להבדלים בניהול משתני הסביבה (Environment Variables) וכתובות ה-API/WebSocket, ולעיתים גם לגישה לרשת המארחת (Host Network) [1].**"
+  },
+  {
+   "log": "live_broad_after.log",
+   "q": "למה נתונים לא נשמרים ב-GuardStream?",
+   "verdict": "MOST LIKELY",
+   "type": "overclaimed_cause",
+   "text": "**הסיבה המרכזית לכך שנתונים עלולים שלא להישמר במסד הנתונים (PostgreSQL) קשורה לתקלת תקשורת/כתיבה או לשגיאה לא מטופלת במהלך פעולות ה־`commit` של ה־Session במסד הנתונים.**"
+  },
+  {
+   "log": "live_broad_after.log",
+   "q": "למה השרת של FeatureLedger עלול לקרוס בעלייה?",
+   "verdict": null,
+   "type": "unknown_name",
+   "text": "assert_production_problems"
+  }
+ ],
+ "rates": {
+  "factual_sentences": 1162,
+  "factual_with_evidence": 0.381,
+  "unsupported_factual": 0.014,
+  "answers_with_overclaimed_cause": "2/20",
+  "answers_with_names_found_nowhere": "1/52",
+  "answers_with_bad_lines": "0/52",
+  "answers_claiming_a_run": "0/52"
+ }
+}

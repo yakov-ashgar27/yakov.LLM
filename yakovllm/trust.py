@@ -209,7 +209,7 @@ def _origin_terms(rc: dict) -> set[str]:
     return t - {"not", "and", "self", "none", "true", "false", "len"}
 
 
-def review(answer: str, rc: dict | None, sources: list[dict], known=None, start: int = 0) -> dict:
+def review(answer: str, rc: dict | None, sources: list[dict], known=None, start: int = 0, in_corpus=None) -> dict:
     """Classify and check every sentence after `start` (the server's lead is not reviewed).
     Returns {"text": revised answer, "revised": bool, "warnings": [...], "stats": {...}, "flags": [...]}."""
     he = bool(HE.search(answer or ""))
@@ -261,6 +261,7 @@ def review(answer: str, rc: dict | None, sources: list[dict], known=None, start:
         for t in idents:
             core = t.split("(")[0].split(".")[-1]
             if (ENVLIKE.match(core) or SNAKE.match(core)) and core not in src_text and \
+                    not (in_corpus is not None and in_corpus(core)) and \
                     not (known is not None and (known.has_symbol(core, in_play) or known.has_symbol(core, list(getattr(known, "symbols", {}))))):
                 unknown_names.append(core)
         if unknown_names:

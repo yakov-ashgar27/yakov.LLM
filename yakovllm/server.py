@@ -738,7 +738,8 @@ class Handler(BaseHTTPRequestHandler):
                     full = "".join(answer_parts)
                     report = verify.check(full, sources, ix, STATE.intel.graph)
                     # trust review: causes stated as fact against the verdict, claimed test runs, wrong lines
-                    tr = trust.review(full, rc, sources, verify.known(ix, STATE.intel.graph), start=len(lead_text))
+                    tr = trust.review(full, rc, sources, verify.known(ix, STATE.intel.graph), start=len(lead_text),
+                                      in_corpus=lambda n: n.lower() in ix.postings)   # the name occurs somewhere in the code
                     report["warnings"] = (tr["warnings"] + report["warnings"])[:5]
                     report["trust"] = {"stats": tr["stats"], "flags": tr["flags"]}
                     if tr["revised"]:
