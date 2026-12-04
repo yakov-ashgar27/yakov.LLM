@@ -361,7 +361,26 @@ class Handler(BaseHTTPRequestHandler):
                 "repos": len(ix.repos), "chunks": ix.n, "built_at": ix.kb.get("built_at"),
                 "uptime_s": int(time.time() - STARTED), "sync": sync, "memory": memory().stats(), "metrics": METRICS.snapshot(),
                 "intel": self._intel_health(), "kb_status": STATE.kb_status, "memory_guard": GUARD.snapshot(),
+                "kb_version": ix.kb.get("version"), "projects": self._projects(),
                 "features": ["attachments", "extract", "memory"]}
+
+    @staticmethod
+    def _projects() -> dict:
+        """Per project: indexed commit, chunks, GitHub's commit and freshness, the code graph's commit."""
+        try:
+            ix, it = STATE.index, STATE.intel
+            counts: dict[str, int] = {}
+            for c in ix.chunks:
+                counts[c["repo"]] = counts.get(c["repo"], 0) + 1
+            out = {}
+            for r, meta in ix.repos.items():
+                pr = STATE.freshness.project(r, meta, getattr(it, "commits", {}).get(r))
+                out[r] = {"commit": meta.get("commit"), "chunks": counts.get(r, 0), "github": pr["current_commit"],
+                          "freshness": pr["status"], "note": pr["reason"], "intel_commit": (getattr(it, "commits", {}).get(r) or "")[:7],
+                          "faults": len(getattr(it, "faults", {}).get(r, [])), "env_vars": len(((getattr(it, "env", {}).get(r) or {}).get("vars") or {}))}
+            return out
+        except Exception as e:  # noqa: BLE001
+            return {"error": type(e).__name__}
 
     @staticmethod
     def _intel_health() -> dict:
