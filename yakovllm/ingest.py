@@ -69,7 +69,8 @@ def list_user_repos_meta(user: str) -> list[dict]:
     """Public, non-fork, non-archived repos of a GitHub user, with their last push time."""
     data = github_api(f"https://api.github.com/users/{user}/repos?per_page=100&type=owner&sort=pushed")
     return [{"full_name": d["full_name"], "pushed_at": d.get("pushed_at", ""), "description": d.get("description") or "",
-             "homepage": d.get("homepage") or "", "stars": d.get("stargazers_count", 0)}
+             "homepage": d.get("homepage") or "", "stars": d.get("stargazers_count", 0),
+             "default_branch": d.get("default_branch") or "main"}
             for d in data if not d.get("fork") and not d.get("archived")]
 
 
@@ -115,11 +116,12 @@ def repo_info(path: Path, fallback_name: str) -> dict:
         m = re.search(r"github\.com[/:]([^/]+)/([^/]+?)(?:\.git)?$", remote)
         owner, name = (m.group(1), m.group(2)) if m else ("", fallback_name)
         branch = git("rev-parse", "--abbrev-ref", "HEAD", cwd=path)
-        commit = git("rev-parse", "--short", "HEAD", cwd=path)
+        full = git("rev-parse", "HEAD", cwd=path)
+        commit = full[:7]
         committed = git("log", "-1", "--format=%cI", cwd=path)
     except Exception:
-        owner, name, branch, commit, committed = "", fallback_name, "main", "", ""
-    return {"owner": owner, "name": name, "branch": branch, "commit": commit, "committed_at": committed,
+        owner, name, branch, commit, committed, full = "", fallback_name, "main", "", "", ""
+    return {"owner": owner, "name": name, "branch": branch, "commit": commit, "commit_full": full, "committed_at": committed,
             "url": f"https://github.com/{owner}/{name}" if owner else ""}
 
 

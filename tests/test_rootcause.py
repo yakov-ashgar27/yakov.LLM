@@ -128,12 +128,22 @@ def test_chat_debug_question_gets_root_cause_evidence():
     importlib.reload(llm)
     importlib.reload(server)
     srv, url = _serve(server.Handler)
+    ask = {"messages": [{"role": "user", "content": 'I get the error "refusing to write an invalid intel store" in yakov.LLM. Why?'}],
+           "temporary": True}
+    fresh = server.STATE.freshness
     try:
-        ev = _sse(url + "/api/chat", {"messages": [{"role": "user", "content": 'I get the error "refusing to write an invalid intel store" in yakov.LLM. Why?'}],
-                                      "temporary": True})
-        meta = next(d for e, d in ev if e == "meta")
+        # GitHub's state unknown and the current file unreachable: the origin can't be proven
+        fresh.fetch = lambda *a: (_ for _ in ()).throw(OSError("offline"))
+        meta = next(d for e, d in _sse(url + "/api/chat", ask) if e == "meta")
         assert meta["sources"][0]["title"] == "Root-cause investigation"
+        rc = meta["reasoning"]["rootcause"]
+        assert rc["verdict"] == "MOST LIKELY" and rc["evidence"][0]["status"] == "unverified"
+        # the index is at GitHub's head: the same evidence proves the origin
+        commit = next(r for r in server.STATE.index.kb["repos"] if r["key"] == "yakov.llm")["commit"]
+        fresh.note_heads({"yakov.llm": commit + "0" * (40 - len(commit))})
+        meta = next(d for e, d in _sse(url + "/api/chat", ask) if e == "meta")
         assert meta["reasoning"]["rootcause"]["verdict"] == "PROVEN ORIGIN"
+        assert meta["reasoning"]["rootcause"]["evidence"][0]["status"] == "current"
         assert any(s["path"] == "yakovllm/intel.py" for s in meta["sources"])
     finally:
         srv.shutdown()

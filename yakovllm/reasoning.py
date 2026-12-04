@@ -136,7 +136,7 @@ def _src(title: str, text: str, repo: str) -> dict:
             "title": title, "kind": "analysis", "text": text, "score": 1.0, "terms": [], "url": ""}
 
 
-def gather(plan: Plan, question: str, ix, intel, repos: list[str], home: str) -> tuple[list[dict], list, dict]:
+def gather(plan: Plan, question: str, ix, intel, repos: list[str], home: str, fresh=None) -> tuple[list[dict], list, dict]:
     """(analysis sources, extra search hits, info for the UI)."""
     t0 = time.perf_counter()
     out: list[dict] = []
@@ -149,7 +149,7 @@ def gather(plan: Plan, question: str, ix, intel, repos: list[str], home: str) ->
     where = repos[0] if len(repos) == 1 else home
     rca = None
     if "debug" in plan.intents:
-        rca = rootcause.investigate(question, ix, intel, repos, plan.symbols)
+        rca = rootcause.investigate(question, ix, intel, repos, plan.symbols, fresh=fresh)
         if rca is not None:
             out.append(_src("Root-cause investigation", rca.text, rca.hits[0].chunk["repo"] if rca.hits else where))
             extra_hits = rca.hits + extra_hits

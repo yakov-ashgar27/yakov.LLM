@@ -178,6 +178,8 @@ svg { flex: none; }
 .src-chip .n { font: 600 11px/1 var(--mono); color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 3px 5px; }
 .src-chip .p { font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px; }
 .src-chip .r { color: var(--faint); }
+.ev-badge { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, #d99a00 18%, transparent); color: inherit; margin-inline-start: 4px; }
+.ev-badge.bad { background: color-mix(in srgb, #d33 22%, transparent); }
 .msg-tools { display: flex; gap: 2px; margin-top: 6px; color: var(--faint); align-items: center; }
 .msg-tools .icon-btn { width: 32px; height: 32px; }
 .msg-tools .meta { font-size: 12.5px; margin-inline-start: 8px; }

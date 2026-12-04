@@ -22,6 +22,8 @@ from __future__ import annotations
 
 import re
 import time
+
+from .freshness import TRUSTED
 from collections import defaultdict
 from dataclasses import dataclass, field
 
@@ -106,7 +108,9 @@ def _msg_match(quoted: str, msg: str) -> float:
     return len(a & b) / len(a) if a else 0.0
 
 
-def investigate(question: str, ix, intel, scope: list[str], symbols: list[int]) -> Report | None:
+def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], fresh=None) -> Report | None:
+    """`fresh` (freshness.Freshness): checks that the origin's evidence is still the current code.
+    Without it (offline tools, old callers) the evidence is taken as of the indexed commit."""
     t0 = time.perf_counter()
     sym = symptom(question)
     repos = [r for r in (scope or list(intel.faults)) if r in intel.faults]
@@ -225,8 +229,23 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int]) 
     hyps.sort(key=lambda h: -h["score"])
     hyps = hyps[:5]
 
-    # ---- 6. verdict
+    # ---- 6. evidence integrity: an origin proves something only if it is still the current code
     exact = [o for o in origin if o[0] >= 0.99]
+    evidence, stale = [], []
+    if fresh is not None and exact:
+        kept = []
+        for s, r, p in exact:
+            ev = fresh.verify(ix, r, p["path"], p["line"], expect=(p.get("msg") or "")[:60],
+                              intel_commit=getattr(intel, "commits", {}).get(r))
+            evidence.append(ev)
+            if ev["status"] in TRUSTED:
+                kept.append((s, r, {**p, "line": ev["line"]}))
+            else:
+                stale.append((r, p, ev))
+        exact = kept
+        if stale:
+            steps.append(f"evidence check: {len(stale)} origin(s) not confirmed in the current code")
+
     same_func = len({(r, p["path"], p["func"]) for _, r, p in exact}) == 1
     if len(exact) == 1:
         s, r, p = exact[0]
@@ -238,6 +257,16 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int]) 
         verdict = (f"PROVEN ORIGIN: the message is raised in {r}:{p['path']} ({p['func']}) in {len(exact)} places - "
                    + "; ".join(f"line {q['line']} when `{q.get('cond') or '?'}`" for _, _, q in exact)
                    + ". Which of these conditions is true needs the runtime inputs; the checks below tell them apart.")
+    elif stale and any(ev["status"] == "unverified" for _, _, ev in stale):
+        r, p, ev = next(x for x in stale if x[2]["status"] == "unverified")
+        verdict = (f"MOST LIKELY: the message is raised at {r}:{p['path']}:{p['line']} in the indexed code (commit "
+                   f"{ev['indexed_commit'][:7] or '?'}), but that couldn't be confirmed against the current code ({ev['note']}). "
+                   "Not proven until it is.")
+    elif stale:
+        r, p, ev = stale[0]
+        verdict = (f"INSUFFICIENT EVIDENCE: the indexed code (commit {ev['indexed_commit'][:7] or '?'}) raised this message at "
+                   f"{r}:{p['path']}:{p['line']}, but {ev['note']}. The index is out of date for this file; the cause can't be "
+                   "named from it.")
     elif len(hyps) >= 2 and hyps[0]["score"] >= 1.5 * max(hyps[1]["score"], 1) and hyps[0]["for"]:
         verdict = f"MOST LIKELY: {hyps[0]['cat']} (score {hyps[0]['score']} vs {hyps[1]['score']}) - a hypothesis, not proven."
     elif hyps and hyps[0]["for"] and len(hyps) == 1:
@@ -286,7 +315,34 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int]) 
         if h and h.chunk["id"] not in seen_c:
             seen_c.add(h.chunk["id"])
             hits.append(h)
-    info = {"verdict": verdict.split(":")[0], "top": hyps[0]["cat"] if hyps else None, "hypotheses": [(h["cat"], h["score"]) for h in hyps],
+    # contradictions the answer must not hide
+    conflicts = []
+    if len({(r, p["path"], p.get("func")) for sc, r, p in origin if sc >= 0.99}) > 1 and not (len(exact) == 1 or (exact and same_func)):
+        conflicts.append({"type": "multi_origin", "detail": ", ".join(f'{r}:{p["path"]}:{p["line"]}' for _, r, p in origin[:3])})
+    if hyps and hyps[0]["for"] and hyps[0]["against"]:
+        conflicts.append({"type": "against", "detail": "; ".join(hyps[0]["against"])})
+    if len(hyps) >= 2 and hyps[1]["for"] and hyps[0]["score"] and hyps[1]["score"] >= 0.8 * hyps[0]["score"]:
+        conflicts.append({"type": "close", "detail": f"{hyps[0]['cat']} {hyps[0]['score']} / {hyps[1]['cat']} {hyps[1]['score']}"})
+    for r, p, ev in stale:
+        conflicts.append({"type": "stale", "detail": f"{p['path']}:{p['line']}: {ev['note']}"})
+    if evidence:
+        lines.append("Evidence vs the current code: " + "; ".join(
+            f'{e["path"]}:{e["indexed_line"]} {e["status"]}' + (f' (now line {e["line"]})' if e["line"] != e["indexed_line"] else "")
+            + f' [indexed {e["indexed_commit"][:7] or "?"}, GitHub {(e["current_commit"] or "unknown")[:7]}]' for e in evidence))
+    if conflicts:
+        lines.append("Conflicting evidence: " + " | ".join(f'{c["type"]}: {c["detail"]}' for c in conflicts))
+    od = None
+    if verdict.startswith("PROVEN") and exact:
+        _, r, p = exact[0]
+        od = {"repo": r, "path": p["path"], "line": p["line"], "func": p.get("func"), "cond": p.get("cond"),
+              "places": [{"line": q["line"], "cond": q.get("cond")} for _, _, q in exact]}
+    info = {"verdict": verdict.split(":")[0], "verdict_text": verdict, "origin_detail": od,
+            "top_detail": ({"cat": hyps[0]["cat"], "cat_he": CAT_HE.get(hyps[0]["cat"], hyps[0]["cat"]), "for": hyps[0]["for"][:2],
+                            "check": hyps[0]["check"]} if hyps and hyps[0]["for"] else None),
+            "ranked": [{"cat": h["cat"], "cat_he": CAT_HE.get(h["cat"], h["cat"]), "score": h["score"], "has_evidence": bool(h["for"]),
+                        "check": h["check"]} for h in hyps],
+            "conflicts": conflicts, "evidence": evidence,
+            "top": hyps[0]["cat"] if hyps else None, "hypotheses": [(h["cat"], h["score"]) for h in hyps],
             "points": len(points), "path_functions": len(on_path), "origin": [f'{r}:{p["path"]}:{p["line"]}' for s, r, p in origin[:3]],
             "ms": round((time.perf_counter() - t0) * 1000, 1)}
     return Report("\n".join(lines)[:4500], hits, info)

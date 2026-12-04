@@ -25,6 +25,7 @@ def analyse(repo: str, title: str, files: dict[str, str], meta: dict, deps: dict
         g.update(F.extract(files))
     except Exception:  # noqa: BLE001 - an extra layer: indexing goes on without it
         g.update({"faults": [], "arch": {"layers": {}, "tables": {}}})
+    g["commit"] = meta.get("commit_full") or meta.get("commit") or ""   # which code the graph and faults describe
     findings, metrics = scan.scan_repo(repo, files, g, meta)
     metrics["readiness"] = scan.readiness(metrics)
     return {"graph": g, "findings": findings, "metrics": metrics,
@@ -122,6 +123,7 @@ class Intel:
         self.graph = G.Graph(data)
         self.faults = {r: g.get("faults", []) for r, g in (data.get("repos") or {}).items()}
         self.arch = {r: g.get("arch", {"layers": {}, "tables": {}}) for r, g in (data.get("repos") or {}).items()}
+        self.commits = {r: g.get("commit", "") for r, g in (data.get("repos") or {}).items()}
         # the raw per-project graphs now live inside self.graph: don't keep a second copy
         self.data = {k: v for k, v in data.items() if k != "repos"}
 

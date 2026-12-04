@@ -42,8 +42,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from . import dialog, extract, investigate, llm, tokenizer, verify
-from . import intel as intel_mod, reasoning
+from . import dialog, extract, investigate, llm, tokenizer, trust, verify
+from . import freshness as freshness_mod, intel as intel_mod, reasoning
 from .guard import GUARD, trim
 from .memory import Memory
 from . import memory as memory_mod
@@ -75,6 +75,7 @@ class State:
                 print(f"knowledge base {path.name} unreadable: {e}", flush=True)
                 self.kb_status = "corrupt"
         self.sync: GitHubSync | None = None
+        self.freshness = freshness_mod.Freshness()   # which commit the evidence is from, and is it still true
 
     def swap(self, kb: dict) -> None:
         new = Index(kb)
@@ -193,6 +194,28 @@ def source_payload(index: Index, hits) -> list[dict]:
         d["url"] = index.github_url(h.chunk)
         out.append(d)
     return out
+
+
+def evidence_meta(ix: Index, sources: list[dict], rc: dict | None, fresh, intel) -> dict:
+    """Per source: which commit it is from and whether that is still GitHub's code; per project: the state."""
+    projects = {}
+    for r in sorted({s["repo"] for s in sources if s.get("repo") and s["repo"] != "upload"}):
+        meta = ix.repos.get(r)
+        if meta:
+            projects[r] = fresh.project(r, meta, getattr(intel, "commits", {}).get(r) if intel else None)
+    checked = {(e["repo"], e["path"], e["indexed_line"]): e for e in (rc or {}).get("evidence") or []}
+    for s in sources:
+        pr = projects.get(s.get("repo"))
+        if not pr or s.get("kind") == "analysis":
+            continue
+        ev = {"repo": s["repo"], "path": s["path"], "lines": [s.get("start"), s.get("end")],
+              "indexed_commit": pr["indexed_commit"], "current_commit": pr["current_commit"], "freshness": pr["status"]}
+        for (r, path, line), e in checked.items():
+            if r == s["repo"] and path == s["path"] and (s.get("start") or 0) <= line <= (s.get("end") or 0):
+                ev["verified"], ev["note"] = e["status"], e["note"]
+        s["evidence"] = ev
+    behind = [r for r, pr in projects.items() if pr["status"] == "behind"]
+    return {"projects": projects, "behind": behind}
 
 
 def retrieval_query(messages: list[dict]) -> tuple[str, str]:
@@ -568,7 +591,8 @@ class Handler(BaseHTTPRequestHandler):
                             hits, inv = investigate.run(ix, search_text, hits, scope[:3], keywords, kind=kind)
                             METRICS.add(investigations=1)
                     if plan.level != "simple":
-                        analysis, more, reason_info = reasoning.gather(plan, question, ix, intel, scope, ix.kb.get("owner", "").lower())
+                        analysis, more, reason_info = reasoning.gather(plan, question, ix, intel, scope, ix.kb.get("owner", "").lower(),
+                                                                    fresh=STATE.freshness)
                         seen = {h.chunk["id"] for h in hits}
                         hits = hits + [h for h in more if h.chunk["id"] not in seen and not seen.add(h.chunk["id"])][:6]
                         if analysis:
@@ -603,7 +627,15 @@ class Handler(BaseHTTPRequestHandler):
                 except Exception:  # noqa: BLE001
                     refs = {}
                 mem.record(visitor, chat_id, question, projects, given_name=given_name, code_refs=refs)
+            rc = (reason_info or {}).get("rootcause")
+            try:
+                fresh_info = evidence_meta(ix, sources, rc, STATE.freshness, STATE.intel)
+            except Exception:  # noqa: BLE001 - metadata must never break an answer
+                fresh_info = None
+            answer_he = trust.he_text({"Hebrew": "he", "English": "en"}.get(lang or "", ""), question)
+            lead_text = trust.lead(rc, answer_he) if rc else ""
             send("meta", {"sources": sources, "keywords": keywords, "mode": "llm" if llm.has_key() else "offline",
+                          "freshness": fresh_info,
                           "search_ms": search_ms, "investigation": inv.summary() if inv else None,
                           "reasoning": reason_info,
                           "projects": sorted({s["repo"] for s in sources if s["repo"] != "upload"}),
@@ -641,6 +673,8 @@ class Handler(BaseHTTPRequestHandler):
                                "ALL the evidence: tie each finding to its file and lines, separate what the code proves from "
                                "what you infer, rank findings by severity or impact, and say plainly what the sources don't "
                                "cover. Relations marked 'by name' are likely, not certain.\n</investigation>")
+                if lead_text:   # the certainty is the server's: the model continues after the verdict
+                    system += trust.instruction(rc, lead_text)
                 stream = llm.stream_answer(system, llm.build_messages(messages, sources, lang=lang), info=model_info)
             else:
                 stream = llm.offline_answer(question, sources)
@@ -670,6 +704,9 @@ class Handler(BaseHTTPRequestHandler):
                             pass
 
             t_model = time.perf_counter()
+            if lead_text:   # written by the server, so it goes out first, before the model says anything
+                answer_parts.append(lead_text)
+                send("delta", {"text": lead_text})
             threading.Thread(target=pump, daemon=True).start()
             while True:
                 try:
@@ -698,8 +735,15 @@ class Handler(BaseHTTPRequestHandler):
             tv = time.perf_counter()
             if llm.has_key() and answer_parts:
                 try:  # deterministic check of the finished answer: invented files, functions, citations
-                    report = verify.check("".join(answer_parts), sources, ix, STATE.intel.graph)
-                    METRICS.add(verify_warnings=len(report["warnings"]))
+                    full = "".join(answer_parts)
+                    report = verify.check(full, sources, ix, STATE.intel.graph)
+                    # trust review: causes stated as fact against the verdict, claimed test runs, wrong lines
+                    tr = trust.review(full, rc, sources, verify.known(ix, STATE.intel.graph), start=len(lead_text))
+                    report["warnings"] = (tr["warnings"] + report["warnings"])[:5]
+                    report["trust"] = {"stats": tr["stats"], "flags": tr["flags"]}
+                    if tr["revised"]:
+                        report["revised"] = tr["text"]   # the browser shows this text instead
+                    METRICS.add(verify_warnings=len(report["warnings"]), overclaims=tr["stats"]["overclaimed_cause"])
                     send("verify", report)
                 except Exception:  # noqa: BLE001 - a check must never break an answer
                     pass
@@ -728,7 +772,8 @@ def start_sync() -> None:
     interval = float(os.environ.get("SYNC_INTERVAL_MIN", "30"))
     if not user or interval <= 0:
         return
-    STATE.sync = GitHubSync(user, KB_PATH, interval, on_update=STATE.swap, current=lambda: STATE.index.kb)
+    STATE.sync = GitHubSync(user, KB_PATH, interval, on_update=STATE.swap, current=lambda: STATE.index.kb,
+                            freshness=STATE.freshness)
     STATE.sync.start()
 
 
