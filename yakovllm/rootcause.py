@@ -347,9 +347,9 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
                    f"{r}:{p['path']}:{p['line']}, but {ev['note']}. The index is out of date for this file; the cause can't be "
                    "named from it.")
     elif len(hyps) >= 2 and hyps[0]["score"] >= 1.5 * max(hyps[1]["score"], 1) and hyps[0]["for"]:
-        verdict = f"MOST LIKELY: {hyps[0]['cat']} (score {hyps[0]['score']} vs {hyps[1]['score']}) - a hypothesis, not proven."
+        verdict = f"MOST LIKELY: {CAT_EN.get(hyps[0]['cat'], hyps[0]['cat'])} (score {hyps[0]['score']} vs {hyps[1]['score']}) - a hypothesis, not proven."
     elif hyps and hyps[0]["for"] and len(hyps) == 1:
-        verdict = f"MOST LIKELY: {hyps[0]['cat']} - the only category with evidence; still a hypothesis."
+        verdict = f"MOST LIKELY: {CAT_EN.get(hyps[0]['cat'], hyps[0]['cat'])} - the only category with evidence; still a hypothesis."
     else:
         verdict = "INSUFFICIENT EVIDENCE to name one cause: several hypotheses fit equally; use the checks below to tell them apart."
     missing = ["runtime values: the request payload, the user's role/token, the data in the database",
@@ -371,7 +371,7 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
     lines = ["# Root-cause investigation (deterministic: code paths, raise sites and conditions; no model)",
              "Steps: " + "; ".join(steps), "Verdict: " + verdict, "Hypotheses, strongest evidence first:"]
     for i, h in enumerate(hyps, 1):
-        lines.append(f"{i}. {h['cat']} (evidence score {h['score']})")
+        lines.append(f"{i}. {CAT_EN.get(h['cat'], h['cat'])} (evidence score {h['score']})")   # readable: the model repeats it
         lines += [f"   for: {x}" for x in h["for"]] or ["   for: (none)"]
         lines += [f"   against: {x}" for x in h["against"]]
         lines.append(f"   check: {h['check']}")
@@ -414,7 +414,7 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
     if hyps and hyps[0]["for"] and hyps[0]["against"]:
         conflicts.append({"type": "against", "detail": "; ".join(hyps[0]["against"]), "cat": hyps[0]["cat"]})
     if len(hyps) >= 2 and hyps[1]["for"] and hyps[0]["score"] and hyps[1]["score"] >= 0.8 * hyps[0]["score"]:
-        conflicts.append({"type": "close", "detail": f"{hyps[0]['cat']} {hyps[0]['score']} / {hyps[1]['cat']} {hyps[1]['score']}",
+        conflicts.append({"type": "close", "detail": f"{CAT_EN.get(hyps[0]['cat'], hyps[0]['cat'])} / {CAT_EN.get(hyps[1]['cat'], hyps[1]['cat'])}",
                           "a": hyps[0]["cat"], "b": hyps[1]["cat"]})
     for r, p, ev in stale:
         conflicts.append({"type": "stale", "detail": f"{p['path']}:{p['line']}: {ev['note']}"})

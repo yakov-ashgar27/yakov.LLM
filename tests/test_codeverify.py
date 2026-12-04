@@ -56,14 +56,18 @@ def test_indentation_and_quote_style_and_spacing_dont_matter():
     assert r["status"] == "verified"
 
 
-def test_trailing_comment_added_by_the_model_doesnt_matter():
-    r = check('        if not storage_key.isalnum():  # only letters and digits\n            raise ValueError("bad storage key")\n')
-    assert r["status"] == "verified"
-
-
-def test_comment_only_lines_from_the_model_are_ignored():
+def test_a_comment_the_model_added_makes_it_not_an_exact_quote():
+    r = check('        if not storage_key.isalnum():  # only letters and digits\n            raise ValueError("bad storage key")\n'
+              '        return self.root / storage_key[:2] / storage_key\n')
+    assert r["status"] == "corrected" and "only letters" not in r["real"]
     r = check('# inside BlobStore\n        if not storage_key.isalnum():\n            raise ValueError("bad storage key")\n')
-    assert r["status"] == "verified"
+    assert r["status"] == "corrected"
+
+
+def test_real_comments_are_quoted_and_a_changed_comment_is_not():
+    ok = '        p.parent.mkdir(parents=True, exist_ok=True)  # one folder per prefix\n        p.write_bytes(data)\n'
+    assert check(ok)["status"] == "verified"
+    assert check(ok.replace("per prefix", "per user"))["status"] in ("corrected", "example")
 
 
 def test_blank_lines_in_the_file_between_quoted_lines_are_fine():
@@ -161,7 +165,8 @@ def test_attached_file_quotes_are_verified_against_the_attachment():
 
 
 def test_normalization_keeps_real_differences():
-    assert norm("x = f(a, b)") == norm("x=f(a,b)  # call") and norm("x = f(a, b)") != norm("x = f(b, a)")
+    assert norm("x = f(a, b)") == norm("x=f(a,b)") and norm("x = f(a, b)") != norm("x = f(b, a)")
+    assert norm("x = 1  # call") != norm("x = 1")   # comments count
 
 
 # ---- the streaming gate: a block is never sent before it is checked
@@ -214,3 +219,28 @@ def test_links_are_repaired_or_removed():
     assert removed == 1 and text == "x"
     text, _, _ = trust.fix_links("[c](https://github.com/me/DocMind/blob/main/backend/crypto.py#L900)", i)
     assert text.endswith("crypto.py)")
+
+
+def test_gate_drops_a_repeated_verdict_streamed_in_small_pieces():
+    lead = "**⚪ Not enough evidence** · x\n\n"
+    body = ("**⚪ Not enough evidence** · There isn't enough evidence.\n\n⚠ Conflicting evidence: two hypotheses (error 17.5 / validation 15.0).\n\n"
+            "Hypotheses by strength of evidence: 1) error, 2) validation.\n\n---\n\nThe answer.")
+    g = FenceGate(None, he=False, lead=lead)
+    text = "".join(g.feed(body[i:i + 7]) for i in range(0, len(body), 7)) + g.flush()
+    assert text == "---\n\nThe answer." and g.removed_lead_lines == 3
+
+
+def test_gate_starts_streaming_at_once_when_the_model_doesnt_repeat_the_verdict():
+    g = FenceGate(None, he=False, lead="**🟡 x** · y\n\n")
+    assert g.feed("The error comes from") == "The error comes from"
+
+
+def test_messages_quoted_in_the_text_must_be_in_the_code():
+    i = ix()
+    text = 'The server raises the error "bad storage key" for such keys. It then returns the message "email already taken" to the client.'
+    r = trust.review(text, None, [{"repo": "docmind", "path": "backend/crypto.py", "text": ""}], ix=i)
+    assert r["stats"]["quotes_not_in_code"] == 1
+    assert '"email already taken" (not in the code)' in r["text"] and '"bad storage key" for' in r["text"]
+    he = 'השרת מחזיר את ההודעה "האימייל כבר תפוס" ללקוח.'
+    r = trust.review(he, None, [{"repo": "docmind", "path": "backend/crypto.py", "text": ""}], ix=i)
+    assert '"האימייל כבר תפוס" (לא נמצא בקוד)' in r["text"]

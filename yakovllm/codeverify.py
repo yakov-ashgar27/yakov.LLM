@@ -11,8 +11,9 @@ one of these statuses, which the answer then shows above the block:
              DROPPED and the real lines from that place are shown instead, labelled as such
   example    not in the code (a suggestion, a command, pseudo code) -> "example, not from the code"
 
-Formatting differences that don't change the code are ignored: indentation, runs of spaces,
-' vs " quotes, a trailing ; or , and trailing comments. Nothing else is.
+Formatting differences are ignored: indentation, runs of spaces, spacing around punctuation, ' vs "
+quotes, a trailing ; or , and blank lines. Nothing else is: comments are compared like code (a
+quote with a changed or invented comment is not the real code).
 
 FenceGate applies this while the answer streams: text outside code blocks passes through at
 once; a code block is held until it is complete, checked, and only then sent with its label. So
@@ -31,7 +32,6 @@ MAX_CORRECTED_LINES = 30
 
 def norm(line: str) -> str:
     t = line.strip()
-    t = re.sub(r"\s+(?:#|//)(?!/)\s.*$", "", t)          # trailing comment
     t = t.replace("'", '"').replace("`", '"')
     t = re.sub(r"\s+", " ", t).strip()
     t = re.sub(r"\s*([(){}\[\],:;=+\-*/<>!])\s*", r"\1", t)   # spacing around punctuation
@@ -75,9 +75,7 @@ class Verifier:
                 continue
             if ELISION.match(ln):
                 items.append((None, True))
-            elif COMMENT_ONLY.match(ln) and not ln.strip().startswith("*/"):
-                continue   # a comment line the model added is not code
-            else:
+            else:   # comment lines are part of a quote too: a changed or invented comment is not the real code
                 items.append((norm(ln), False))
         code = [t for t, e in items if not e and t]
         if not code:
@@ -91,12 +89,14 @@ class Verifier:
                 rows = self._files[(r, p)]
                 matched, first, last, gaps, ok_seq = self._align(rows, items[anchor_i:], n)
                 before = sum(1 for t0, e0 in items[:anchor_i] if not e0)   # quoted lines before the anchor: unmatched
-                score = (matched, -before)
+                # more lines matched, then an exact run, then the tightest span (repeated lines like "</button>"
+                # occur in many places: the anchor that makes the quote consecutive is the right one)
+                score = (matched, ok_seq and before == 0, -((last or 0) - (first or 0)), -before)
                 if best is None or score > best[0]:
                     best = (score, r, p, first, last, ok_seq and before == 0, gaps, before)
         if best is None:
             return {"status": "example", "reason": "not in the code"}
-        (matched, _), r, p, first, last, all_in_seq, gaps, before = best
+        (matched, *_), r, p, first, last, all_in_seq, gaps, before = best
         total = len(code)
         if matched == total and all_in_seq:
             return {"status": "partial" if gaps else "verified", "repo": r, "path": p, "start": first, "end": last}
@@ -134,7 +134,7 @@ class Verifier:
                         nxt = k
                         break
             else:
-                while k in rows and (not rows[k].strip() or COMMENT_ONLY.match(rows[k])) and k - pos <= 6:
+                while k in rows and not rows[k].strip() and k - pos <= 6:   # only blank lines may be left out
                     k += 1
                 if k in rows and norm(rows[k]) == t:
                     nxt = k
@@ -236,20 +236,26 @@ class FenceGate:
         if not self.started:
             if not self.lead:
                 self.started = True
-            elif "\n\n" in self.buf.lstrip("\n") or len(self.buf) > 600:
-                # the first paragraph(s) are complete: remove repeated verdict lines
-                head, sep, rest = self.buf.partition("\n\n")
-                while BADGE_LINE.match(head.strip() or "-") or not head.strip():
-                    if head.strip():
-                        self.removed_lead_lines += 1
-                    if not sep:
-                        head = ""
-                        break
-                    head, sep, rest = rest.partition("\n\n")
-                self.buf = head + sep + rest
-                self.started = True
             else:
-                return ""
+                # drop the model's copy of the verdict lines, one complete paragraph at a time
+                while True:
+                    lead_ws = len(self.buf) - len(self.buf.lstrip("\n"))
+                    body = self.buf[lead_ws:]
+                    cut = body.find("\n\n")
+                    para = body if cut < 0 else body[:cut]
+                    if cut < 0 and len(body) < 1500:
+                        if para.strip() and not any(x.startswith(para.strip()[:len(x)]) or para.strip().startswith(x)
+                                                    for x in ("**✅", "**🟡", "**⚪", "⚠ ", "Hypotheses by", "השערות לפי")):
+                            self.started = True   # clearly not a verdict line: no need to wait
+                        else:
+                            return ""
+                        break
+                    if para.strip() and BADGE_LINE.match(para.strip()):
+                        self.removed_lead_lines += 1
+                        self.buf = body[cut + 2:] if cut >= 0 else ""
+                        continue
+                    self.started = True
+                    break
         out = []
         while True:
             if not self.in_block:

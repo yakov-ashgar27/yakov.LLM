@@ -1,0 +1,7777 @@
+{
+ "summary": {
+  "snippets": 30,
+  "cases": 772,
+  "accuracy": 1.0,
+  "not_real_code_labelled_verified": 0,
+  "real_code_verified": "240/240",
+  "by_kind": {
+   "command": {
+    "example": 60
+   },
+   "comment": {
+    "corrected": 60
+   },
+   "dropped": {
+    "corrected": 60
+   },
+   "exact": {
+    "verified": 60
+   },
+   "inserted": {
+    "corrected": 60
+   },
+   "invented": {
+    "example": 60
+   },
+   "number": {
+    "corrected": 38
+   },
+   "operator": {
+    "corrected": 30
+   },
+   "other_repo": {
+    "example": 60
+   },
+   "partial": {
+    "partial": 60
+   },
+   "quotes": {
+    "verified": 60
+   },
+   "reindent": {
+    "verified": 60
+   },
+   "spacing": {
+    "verified": 60
+   },
+   "string": {
+    "corrected": 44
+   }
+  },
+  "corrected_shows_the_right_place": "280/292"
+ },
+ "wrong_verified": [],
+ "cases": [
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "operator",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "operator",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/ingest.py",
+   "start": 168,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "operator",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "operator",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 90,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "operator",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "operator",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "frontend/js/app.js",
+   "start": 116,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "operator",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "operator",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/utils/grid.ts",
+   "start": 54,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/SimulatorControls.tsx",
+   "start": 96,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/power.ts",
+   "start": 27,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/schemas.py",
+   "start": 137,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": false
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": false
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": false
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": false
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": false
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": false
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "operator",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": false
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "operator",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": false
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": false
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": false
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": false
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": false
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/recorder.py",
+   "start": 171,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "operator",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "operator",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/Settings.tsx",
+   "start": 77,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/config.py",
+   "start": 43,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "server/app/db_init.py",
+   "start": 18,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/tools/draft_manifest.py",
+   "start": 92,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "operator",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "operator",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/pages/trainer/Dashboard.tsx",
+   "start": 139,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "operator",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "operator",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/components/DataStudio.tsx",
+   "start": 364,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "operator",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "operator",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "bomberman",
+   "path": "bomberman/text.py",
+   "start": 47,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "operator",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "operator",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/connectors/http.py",
+   "start": 10,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "frontend/src/lib/data/analyze.ts",
+   "start": 331,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "operator",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "operator",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "backend/app/engine/wifi_stats.py",
+   "start": 92,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "the-map-lies",
+   "path": "src/components/Hud.tsx",
+   "start": 74,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/engine/exercises.fixture.ts",
+   "start": 2,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "operator",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "operator",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/reports/confidence.py",
+   "start": 92,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "operator",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "operator",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "fitvision-ai",
+   "path": "client/src/lib/hooks.ts",
+   "start": 13,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "operator",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "operator",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "pulseport-analytics",
+   "path": "backend/scripts/make_stats_fixtures.py",
+   "start": 99,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "number",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "number",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/config.py",
+   "start": 27,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+   "path": "backend/app/core/manifest.py",
+   "start": 244,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "exact",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "exact",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "reindent",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "reindent",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "quotes",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "quotes",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "spacing",
+   "lang": "en",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "spacing",
+   "lang": "he",
+   "status": "verified",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "comment",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "comment",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "string",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "string",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "operator",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "operator",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "corrected",
+   "ok": true,
+   "corrected_location_ok": true
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "other_repo",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "other_repo",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "command",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "yakov.llm",
+   "path": "yakovllm/facts.py",
+   "start": 528,
+   "kind": "command",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  }
+ ]
+}

@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT))
 from yakovllm import trust  # noqa: E402
 from yakovllm.search import Index  # noqa: E402
 
-CODE_EXT = (".py", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".sql", ".yml", ".yaml", ".toml", ".json", ".md", ".html", ".css", ".sh", ".cfg", ".ini", ".txt")
+CODE_EXT = (".py", ".pyw", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".sql", ".yml", ".yaml", ".toml", ".json", ".md", ".html", ".css", ".sh", ".cfg", ".ini", ".txt")
 MARK = ("(השערה, לא הוכחה)", "(Hypothesis, not proven)")
 
 
@@ -50,7 +50,7 @@ def checkouts(root: Path) -> dict[str, dict[str, list[str]]]:
         files = {}
         for p in d.rglob("*"):
             rel = p.relative_to(d).as_posix()
-            if p.is_file() and not re.search(r"(^|/)(\.git|node_modules|dist|build|\.venv)/", rel) and (p.suffix in CODE_EXT or p.name in ("Dockerfile",)):
+            if p.is_file() and not re.search(r"(^|/)(\.git|node_modules|dist|build|\.venv)/", rel) and (p.suffix in CODE_EXT or p.name in ("Dockerfile", ".env.example", ".env.sample", "nginx.conf")):
                 try:
                     files[rel] = p.read_text(encoding="utf-8", errors="replace").split("\n")
                 except OSError:

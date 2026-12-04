@@ -358,6 +358,29 @@ def review(answer: str, rc: dict | None, sources: list[dict], known=None, start:
             else:
                 stats["unsupported"] += 1
                 flags.append({"type": "unsupported", "text": s.strip()[:200]})
+    # messages quoted in the prose as what the code says ("the server returns "email taken"") must be in
+    # the code: a quote that isn't is marked, like an unverified code block
+    unq = 0
+    if ix is not None and in_play:
+        corpus = None
+        for a, b in sentences(answer):
+            if a < start:
+                continue
+            sent = answer[a:b]
+            if not re.search(r"message|error|detail|raises?|returns?|throws?|הודע|שגיא|זורק|מחזיר|נזרק", sent, re.I):
+                continue
+            for m in re.finditer(r"[\"“”]([^\"“”\n]{6,140})[\"“”]", sent):
+                qt = m.group(1).strip()
+                if len(qt.split()) < 2 or "`" in qt or qt.lower() in (rc or {}).get("_question", "").lower():
+                    continue
+                if corpus is None:
+                    corpus = "\n".join(c["text"].lower() for c in ix.chunks if c["repo"] in in_play) + "\n" + src_text.lower()
+                core = re.sub(r"\s+", " ", qt.lower().strip(" .:"))[:60]
+                if core and core not in re.sub(r"\s+", " ", corpus):
+                    unq += 1
+                    flags.append({"type": "quote_not_in_code", "text": qt[:120]})
+                    edits.append((a + m.end(), " (לא נמצא בקוד)" if he else " (not in the code)"))
+    stats["quotes_not_in_code"] = unq
     text = answer
     for pos, ins in sorted(edits, reverse=True):
         text = text[:pos] + ins + text[pos:]
@@ -381,6 +404,8 @@ def review(answer: str, rc: dict | None, sources: list[dict], known=None, start:
     if stats["unknown_names"]:
         warnings.append(("שמות שלא נמצאו במקורות ולא בקוד המאונדקס: " if he else "Names found in no source and no indexed code: ")
                         + ", ".join(dict.fromkeys(f["text"] for f in flags if f["type"] == "unknown_name"))[:200])
+    if unq:
+        warnings.append(f"{unq} הודעות שצוטטו בטקסט לא נמצאות בקוד, וסומנו." if he else f"{unq} message(s) quoted in the text are not in the code; marked.")
     if lrem:
         warnings.append(f"{lrem} קישורים לקבצים שלא קיימים הוסרו." if he else f"{lrem} link(s) to files that don't exist were removed.")
     return {"text": text, "revised": bool(edits), "warnings": warnings, "stats": stats, "flags": flags[:20]}
