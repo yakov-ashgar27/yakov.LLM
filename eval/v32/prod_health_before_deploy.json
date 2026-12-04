@@ -1,0 +1,298 @@
+[36;1mcurl -s -m 120 --retry 3 https://yakov-llm.onrender.com/api/health | python -m json.tool || true[0m
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+{
+    "ok": true,
+    "name": "yakov.LLM",
+    "mode": "llm",
+    "provider": "Gemini",
+    "model": "gemini-flash-latest",
+    "owner": "yakov-ashgar27",
+    "owner_name": "Yakov Ashgar",
+    "repos": 11,
+    "chunks": 7720,
+    "built_at": "2026-12-04T10:01:12Z",
+    "uptime_s": 53070,
+    "sync": {
+        "user": "yakov-ashgar27",
+        "enabled": true,
+        "interval_min": 30.0,
+        "last_check": 1796383916.0569735,
+        "last_change": 1796378473.628566,
+        "last_error": "HTTPError: HTTP Error 403: rate limit exceeded",
+        "running": false,
+        "last_result": {
+            "added": [],
+            "updated": [
+                "yakov.llm"
+            ],
+            "removed": []
+        },
+        "intel_updated": 1796378472.3200405
+    },
+    "memory": {
+        "visitors": 0,
+        "notes": 0,
+        "persistent": false,
+        "error": null
+    },
+    "metrics": {
+        "chats": 0,
+        "errors": 0,
+        "cancelled": 0,
+        "fallbacks": 0,
+        "investigations": 0,
+        "rewrites": 0,
+        "verify_warnings": 0,
+        "search_ms_p50": null,
+        "first_token_ms_p50": null,
+        "total_ms_p50": null,
+        "understand_ms_p50": null,
+        "retrieve_ms_p50": null,
+        "investigate_ms_p50": null,
+        "analysis_ms_p50": null,
+        "model_wait_ms_p50": null,
+        "stream_ms_p50": null,
+        "verify_ms_p50": null,
+        "search_ms_p90": null,
+        "first_token_ms_p90": null,
+        "total_ms_p90": null,
+        "understand_ms_p90": null,
+        "retrieve_ms_p90": null,
+        "investigate_ms_p90": null,
+        "analysis_ms_p90": null,
+        "model_wait_ms_p90": null,
+        "stream_ms_p90": null,
+        "verify_ms_p90": null
+    },
+    "intel": {
+        "status": "ok",
+        "built_at": "2026-12-04T10:01:11Z",
+        "nodes": 5746,
+        "open_findings": 153
+    },
+    "kb_status": "ok",
+    "memory_guard": {
+        "rss_mb": 146.5,
+        "peak_mb": 165.1,
+        "level": "normal",
+        "limit_mb": 512.0,
+        "warn_mb": 282,
+        "shed_mb": 348,
+        "critical_mb": 410,
+        "cgroup_mb": 192.7,
+        "active_chats": 0,
+        "trims": 882,
+        "deferred": 0,
+        "degraded": 0,
+        "rejected": 0,
+        "level_changes": 0,
+        "busy": 0,
+        "history": [
+            [
+                1796382987,
+                146
+            ],
+            [
+                1796383017,
+                146
+            ],
+            [
+                1796383047,
+                146
+            ],
+            [
+                1796383077,
+                146
+            ],
+            [
+                1796383107,
+                146
+            ],
+            [
+                1796383138,
+                146
+            ],
+            [
+                1796383168,
+                146
+            ],
+            [
+                1796383198,
+                146
+            ],
+            [
+                1796383228,
+                146
+            ],
+            [
+                1796383258,
+                146
+            ],
+            [
+                1796383288,
+                146
+            ],
+            [
+                1796383319,
+                146
+            ],
+            [
+                1796383349,
+                146
+            ],
+            [
+                1796383379,
+                146
+            ],
+            [
+                1796383409,
+                146
+            ],
+            [
+                1796383439,
+                146
+            ],
+            [
+                1796383469,
+                146
+            ],
+            [
+                1796383500,
+                146
+            ],
+            [
+                1796383530,
+                146
+            ],
+            [
+                1796383560,
+                146
+            ],
+            [
+                1796383590,
+                146
+            ],
+            [
+                1796383620,
+                146
+            ],
+            [
+                1796383650,
+                146
+            ],
+            [
+                1796383680,
+                146
+            ],
+            [
+                1796383710,
+                146
+            ],
+            [
+                1796383741,
+                146
+            ],
+            [
+                1796383771,
+                146
+            ],
+            [
+                1796383801,
+                146
+            ],
+            [
+                1796383831,
+                146
+            ],
+            [
+                1796383861,
+                146
+            ],
+            [
+                1796383891,
+                146
+            ],
+            [
+                1796383922,
+                146
+            ],
+            [
+                1796383952,
+                146
+            ],
+            [
+                1796383982,
+                146
+            ],
+            [
+                1796384012,
+                146
+            ],
+            [
+                1796384043,
+                146
+            ],
+            [
+                1796384073,
+                146
+            ],
+            [
+                1796384103,
+                146
+            ],
+            [
+                1796384133,
+                146
+            ],
+            [
+                1796384163,
+                146
+            ],
+            [
+                1796384193,
+                146
+            ],
+            [
+                1796384223,
+                146
+            ],
+            [
+                1796384253,
+                146
+            ],
+            [
+                1796384284,
+                146
+            ],
+            [
+                1796384314,
+                146
+            ],
+            [
+                1796384344,
+                146
+            ],
+            [
+                1796384374,
+                146
+            ],
+            [
+                1796384404,
+                146
+            ]
+        ]
+    },
+    "features": [
+        "attachments",
+        "extract",
+        "memory"
+    ]
+}
