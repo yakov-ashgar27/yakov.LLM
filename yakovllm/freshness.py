@@ -99,6 +99,7 @@ class Freshness:
         self.fetch = fetch
         self.enabled = (os.environ.get("EVIDENCE_VERIFY", "1") != "0") if enabled is None else enabled
         self.remote: dict[str, dict] = {}       # repo -> {"head": sha, "checked": ts}
+        self.unreachable: dict[str, float] = {} # repo -> when GitHub last failed to answer for it
         self.failed: dict[str, str] = {}        # repo -> error of its last sync attempt
         self.last_sync: float | None = None
         self._files: OrderedDict = OrderedDict()   # (repo, ref, path) -> text | None
@@ -111,6 +112,9 @@ class Freshness:
             for repo, sha in heads.items():
                 if sha:
                     self.remote[repo] = {"head": sha, "checked": now}
+                    self.unreachable.pop(repo, None)
+                else:   # GitHub didn't answer for this project: the last known head is no longer proof it's current
+                    self.unreachable[repo] = now
 
     def note_sync(self, failed: list[str] | None = None, at: float | None = None) -> None:
         """After a sync run: which projects failed to update (their index is older than GitHub)."""
@@ -133,6 +137,11 @@ class Freshness:
             out["reason"] = (out["reason"] + "; " if out["reason"] else "") + "the last sync of this project failed"
         if not r:
             out["reason"] = out["reason"] or "GitHub's current commit hasn't been checked"
+            return out
+        if self.unreachable.get(repo, 0) > r["checked"]:
+            out["current_commit"] = r["head"][:12]
+            out["checked_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(r["checked"]))
+            out["reason"] = out["reason"] or "GitHub couldn't be reached at the last check; this is the last confirmed state"
             return out
         out["current_commit"] = r["head"][:12]
         out["checked_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(r["checked"]))

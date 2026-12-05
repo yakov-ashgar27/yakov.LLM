@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "eval" / "v32"))
 from grade_live import load_log  # noqa: E402
-from yakovllm import codeverify, trust  # noqa: E402
+from yakovllm import codeverify, intel as intel_mod, trust  # noqa: E402
 from yakovllm.search import Index  # noqa: E402
 
 
@@ -56,11 +56,16 @@ def model_body(answer: str) -> str:
     return answer
 
 
+INTEL = None
+
+
 def main():
     url, kbp = sys.argv[1], sys.argv[2]
     logs = [a for a in sys.argv[3:] if not a.startswith("--") and a != sys.argv[sys.argv.index("--out") + 1]]
     out_path = Path(sys.argv[sys.argv.index("--out") + 1])
     ix = Index(json.loads(Path(kbp).read_text()))
+    global INTEL
+    INTEL = intel_mod.Intel.load(Path(kbp).with_name("intel.json"))   # as the server does: env map and faults for claim checks
     rows = []
     for log in logs:
         for r in load_log(log):
@@ -77,7 +82,8 @@ def main():
                 text += gate.feed(body[i:i + 37])
             text += gate.flush()
             gate_ms = (time.perf_counter() - t0) * 1000
-            tr = trust.review(text, rc, meta.get("sources", []), start=len(lead), in_corpus=lambda n: n.lower() in ix.postings, ix=ix)
+            tr = trust.review(text, rc, meta.get("sources", []), start=len(lead), in_corpus=lambda n: n.lower() in ix.postings, ix=ix,
+                              intel=INTEL)
             rows.append({"log": Path(log).name, "i": r["i"], "q": r["q"], "cat": r.get("cat"), "verdict": (rc or {}).get("verdict"),
                          "answer_32": (r.get("verify") or {}).get("revised") or r["answer"], "answer_321": tr["text"],
                          "blocks": gate.blocks, "removed_lead_lines": gate.removed_lead_lines, "removed_foreign": gate.removed_foreign,

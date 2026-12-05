@@ -172,10 +172,18 @@ class GitHubSync:
                 self.status["last_change"] = time.time()
                 if self.on_update:
                     self.on_update(new_kb)
+            unchecked = sorted(m["full_name"].split("/")[-1].lower() for m in listed if "_head" in m and not m["_head"])
             if api_error:
                 result["mode"] = "git-fallback"
-            self.status.update(last_check=time.time(), last_result=result,
-                               last_error=(f"GitHub API unavailable ({api_error}); projects checked with git instead" if api_error else None))
+                if unchecked:   # git didn't answer either: these keep their index, but are not confirmed current
+                    result["unchecked"] = unchecked
+            err = None
+            if api_error:
+                err = f"GitHub API unavailable ({api_error}); projects checked with git instead"
+                if unchecked:
+                    err += f"; git couldn't reach {len(unchecked)} of {len(listed)} ({', '.join(unchecked[:5])}), kept as they were"
+                err += "; new or deleted projects will be picked up when the API answers"
+            self.status.update(last_check=time.time(), last_result=result, last_error=err)
             if self.freshness is not None:
                 self.freshness.note_sync(result.get("failed"))
             ingest.log(f"sync {self.user}: {result}")
