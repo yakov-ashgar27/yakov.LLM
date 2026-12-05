@@ -1,51 +1,127 @@
 name: Validate answers on the live server
-# Manual only. Asks a fixed question set (temporary chats, paced for the free model tier) and
-# prints every answer with its evidence, for grading.
-#   mode=production : the deployed server (no setup)
-#   mode=isolated   : two servers started here, on the same knowledge base and the same model key
-#                     (secret GEMINI_API_KEY_EVAL, never the production key): the code of main (deployed)
-#                     and the code of this branch. Nothing deployed is touched.
+# Manual only (workflow_dispatch: people with write access to this repository). Asks a fixed
+# question set and prints every answer with its evidence, for grading.
+#   mode=production : the deployed server, read-only questions in temporary chats. No secrets.
+#   mode=isolated   : two servers started inside this runner on 127.0.0.1, on the same knowledge
+#                     base and the same model key: the code of main (deployed) and the code of the
+#                     ref this runs on. Nothing outside the runner is written. The model key comes
+#                     only from the protected environment "live-eval" (secret GEMINI_API_KEY_EVAL),
+#                     never the production key, and only the two local servers receive it.
 on:
   workflow_dispatch:
     inputs:
       questions:
-        description: question file in the repo
-        default: eval/v3/live_sample.json
+        description: question file (eval/**.json)
+        default: eval/v321/live_41.json
       mode:
-        description: production | isolated
-        default: production
+        description: production or isolated
+        type: choice
+        options: [production, isolated]
+        default: isolated
+
+permissions:
+  contents: read            # read the repository; no writes, no other scopes
+
+concurrency:
+  group: validate-live      # one run at a time; a second dispatch waits instead of doubling the quota
+  cancel-in-progress: false
+
 jobs:
-  ask:
+  check-input:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: question file
+        env:
+          QUESTIONS: ${{ inputs.questions }}     # passed as data, never pasted into the script
+        run: |
+          case "$QUESTIONS" in *..*) echo "::error::bad path"; exit 1;; esac
+          [[ "$QUESTIONS" =~ ^eval/[A-Za-z0-9_./-]+\.json$ ]] || { echo "::error::questions must be a .json file under eval/"; exit 1; }
+          python -c "import json,sys; q=json.load(open(sys.argv[1])); n=len(q); assert 1<=n<=60 and all('q' in x for x in q), n; print(n,'questions')" "$QUESTIONS"
+
+  production:
+    needs: check-input
+    if: inputs.mode == 'production'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with: { persist-credentials: false }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: server state before
-        if: inputs.mode != 'isolated'
         run: curl -s -m 120 --retry 3 https://yakov-llm.onrender.com/api/health | python -m json.tool || true
-      - if: inputs.questions != 'none' && inputs.mode != 'isolated'
-        run: python scripts/live_answers.py "${{ inputs.questions }}"
+      - name: questions
+        env: { QUESTIONS: "${{ inputs.questions }}" }
+        run: python scripts/live_answers.py "$QUESTIONS"
       - name: server state after
-        if: inputs.mode != 'isolated'
         run: curl -s -m 120 --retry 3 https://yakov-llm.onrender.com/api/health | python -m json.tool || true
-      - name: isolated A/B (main vs this branch, same model and knowledge base)
-        if: inputs.mode == 'isolated'
+
+  isolated:
+    needs: check-input
+    if: inputs.mode == 'isolated'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: live-eval   # the key lives here: branch rule + required reviewer, set by the owner
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: prepare both versions (no key in this step)
+        run: |
+          git worktree add -q /tmp/deployed origin/main
+          cp /tmp/deployed/data/kb.json /tmp/deployed/data/intel.json data/   # the same knowledge base in both
+          echo "deployed=$(git -C /tmp/deployed rev-parse --short HEAD) branch=$(git rev-parse --short HEAD)"
+          sha256sum data/kb.json /tmp/deployed/data/kb.json data/intel.json /tmp/deployed/data/intel.json
+      - name: start the two servers (the only processes that get the key)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_EVAL }}
         run: |
-          if [ -z "$GEMINI_API_KEY" ]; then echo "::error::secret GEMINI_API_KEY_EVAL is not set"; exit 1; fi
-          git fetch -q origin main
-          git worktree add -q /tmp/deployed origin/main
-          cp /tmp/deployed/data/kb.json /tmp/deployed/data/intel.json data/      # the same, latest knowledge base
-          export SYNC_INTERVAL_MIN=0 RATE_LIMIT=100000 MEMORY_PATH=/tmp/mem.json HOST=127.0.0.1
-          for arm in deployed:/tmp/deployed:8101 branch:$PWD:8102; do
-            IFS=: read name dir port <<< "$arm"
-            (cd "$dir" && PORT=$port nohup python -m yakovllm.server > /tmp/$name.log 2>&1 &)
+          if [ -z "$GEMINI_API_KEY" ]; then echo "::error::secret GEMINI_API_KEY_EVAL is not set in environment live-eval"; exit 1; fi
+          # every model call goes through a local counter with a hard cap (per arm)
+          for p in 8201 8202; do LLM_BUDGET=150 nohup python scripts/llm_budget_proxy.py $p /tmp/llm_$p.json > /dev/null 2>&1 & done
+          sleep 1
+          start() {   # name dir port proxy - the key reaches the server through its environment only, never argv
+            (cd "$2" && export LLM_PROVIDER=gemini HTTPS_PROXY="http://127.0.0.1:$4" https_proxy="http://127.0.0.1:$4" \
+               HOST=127.0.0.1 PORT=$3 SYNC_INTERVAL_MIN=0 RATE_LIMIT=100000 MEMORY_PATH=/tmp/mem_$1.json \
+             && unset GITHUB_TOKEN && nohup python -m yakovllm.server > /tmp/server_$1.log 2>&1 &)
+          }
+          start deployed /tmp/deployed 8101 8201
+          start branch "$PWD" 8102 8202
+          for port in 8101 8102; do
             for i in $(seq 1 60); do curl -sf http://127.0.0.1:$port/api/health > /dev/null && break; sleep 2; done
-            echo "ARM $name"
-            python scripts/live_answers.py "${{ inputs.questions }}" http://127.0.0.1:$port | sed "s/^RESULT /RESULT_$name /"
-            curl -s http://127.0.0.1:$port/api/health | python -c "import json,sys;d=json.load(sys.stdin);print('METRICS_'+'$name', json.dumps(d['metrics']), json.dumps(d['memory_guard']))"
-            pkill -f "yakovllm.server" || true; sleep 2
           done
+      - name: ask both, interleaved (no key in this step)
+        env: { QUESTIONS: "${{ inputs.questions }}" }
+        run: |
+          python scripts/ab_answers.py "$QUESTIONS" out deployed=http://127.0.0.1:8101 branch=http://127.0.0.1:8102 || echo "::warning::run stopped early (see SUMMARY)"
+          for arm in deployed:8101 branch:8102; do
+            IFS=: read name port <<< "$arm"
+            curl -s http://127.0.0.1:$port/api/health | python -c "import json,sys;d=json.load(sys.stdin);print('METRICS_'+sys.argv[1], json.dumps(d['metrics']), json.dumps(d['memory_guard']))" $name
+          done
+          echo "LLM_REQUESTS deployed=$(cat /tmp/llm_8201.json) branch=$(cat /tmp/llm_8202.json)"
+          cp /tmp/llm_8201.json out/llm_requests_deployed.json; cp /tmp/llm_8202.json out/llm_requests_branch.json
+      - name: stop servers
+        if: always()
+        run: pkill -f "yakovllm.server" || true; pkill -f llm_budget_proxy.py || true
+      - name: make sure no key is in the results
+        if: always()
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_EVAL }}
+        run: |
+          mkdir -p out
+          if [ -n "$GEMINI_API_KEY" ] && grep -rqF -f <(printf '%s\n' "$GEMINI_API_KEY") out /tmp/server_*.log 2>/dev/null; then
+            echo "::error::the key was found in an output file: nothing is uploaded"; rm -rf out; exit 1
+          fi
+          if grep -rqE 'AIza[0-9A-Za-z_-]{35}' out 2>/dev/null; then echo "::error::a Google API key pattern is in the output: nothing is uploaded"; rm -rf out; exit 1; fi
+          echo "clean"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ab-results
+          path: out/
+          retention-days: 30
+          if-no-files-found: warn
