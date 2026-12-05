@@ -244,3 +244,43 @@ def test_messages_quoted_in_the_text_must_be_in_the_code():
     he = 'השרת מחזיר את ההודעה "האימייל כבר תפוס" ללקוח.'
     r = trust.review(he, None, [{"repo": "docmind", "path": "backend/crypto.py", "text": ""}], ix=i)
     assert '"האימייל כבר תפוס" (לא נמצא בקוד)' in r["text"]
+
+
+GENERIC = '''export interface Diagnosis {
+  status: string;
+  title: string;
+  explanation: string;
+}
+
+export interface Anomaly {
+  severity: number;
+  title: string;
+  explanation: string;
+}
+'''
+
+
+def _ix2():
+    kb = {"repos": [{"key": "w", "owner": "me", "name": "w", "branch": "main", "commit": "1"}],
+          "chunks": [{"id": "a", "repo": "w", "path": "types.ts", "start": 1, "end": 11, "title": "t", "kind": "code", "text": GENERIC},
+                     {"id": "b", "repo": "w", "path": "copy/types.ts", "start": 1, "end": 11, "title": "t", "kind": "code", "text": GENERIC}]}
+    return Index(kb)
+
+
+def test_common_lines_alone_never_make_a_correction():
+    # only generic field lines match: they occur in two interfaces -> not "the real code of this place"
+    r = Verifier(_ix2(), ["w"]).check("ts", "  severity: Exclude<Health, 'OK'>;\n  title: string;\n  explanation: string;\n  logger.debug(1)\n")
+    assert r["status"] == "example" and "specific" in r["reason"]
+
+
+def test_a_quote_that_names_another_function_is_not_corrected_into_this_one():
+    i = ix()
+    r = Verifier(i, ["docmind"]).check("python", "def store_blob(self, storage_key, data):\n        p = self._path(storage_key)\n"
+                                                  "        p.parent.mkdir(parents=True, exist_ok=True)  # one folder per prefix\n        p.write_bytes(data)\n")
+    assert r["status"] == "example" and "names store_blob" in r["reason"]
+
+
+def test_identical_copies_are_named():
+    v = Verifier(_ix2(), ["w"])
+    out, info = v.render("```ts\n", "export interface Anomaly {\n  severity: number;\n  title: string;\n", "```", False)
+    assert info["status"] == "verified" and "the same code is also in `" in out

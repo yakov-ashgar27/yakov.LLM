@@ -18,6 +18,8 @@ from __future__ import annotations
 
 import re
 
+from . import claims
+
 HE = re.compile(r"[א-ת]")
 ARABIC = re.compile(r"[\u0600-\u06FF\u0750-\u077F]+")
 CITE = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
@@ -292,7 +294,7 @@ def fix_links(text: str, ix) -> tuple[str, int, int]:
     return GH_LINK.sub(repl, text), fixed, removed
 
 
-def review(answer: str, rc: dict | None, sources: list[dict], known=None, start: int = 0, in_corpus=None, ix=None) -> dict:
+def review(answer: str, rc: dict | None, sources: list[dict], known=None, start: int = 0, in_corpus=None, ix=None, intel=None) -> dict:
     """Classify and check every sentence after `start` (the server's lead is not reviewed).
     Returns {"text": revised answer, "revised": bool, "warnings": [...], "stats": {...}, "flags": [...]}."""
     he = bool(HE.search(answer or ""))
@@ -332,6 +334,14 @@ def review(answer: str, rc: dict | None, sources: list[dict], known=None, start:
                 m = re.match(r"(?:[-*]\s+|\d+[.)]\s+)", body)   # keep list markers in front
                 ins = a + lead_ws + (m.end() if m else 0)
                 edits.append((ins, "**(השערה, לא הוכחה)** " if he else "**(Hypothesis, not proven)** "))
+        if kind in ("fact", "conclusion") and intel is not None and ix is not None:
+            # technical facts about the project that its code contradicts (build vs runtime, defaults, raises, auth, ports)
+            for c in claims.check(s, intel, in_play, ix):
+                stats["unsupported_claims"] = stats.get("unsupported_claims", 0) + 1
+                flags.append({"type": "unsupported_claim", "text": s.strip()[:200], "reason": c["reason"]})
+                end = a + len(s.rstrip())
+                edits.append((end, f" **(לא תואם לקוד: {c['he']})**" if he else f" **(not what the code says: {c['reason']})**"))
+                break
         if RAN.search(s):
             stats["claimed_run"] += 1
             flags.append({"type": "claimed_run", "text": s.strip()[:200]})
@@ -404,6 +414,9 @@ def review(answer: str, rc: dict | None, sources: list[dict], known=None, start:
     if stats["unknown_names"]:
         warnings.append(("שמות שלא נמצאו במקורות ולא בקוד המאונדקס: " if he else "Names found in no source and no indexed code: ")
                         + ", ".join(dict.fromkeys(f["text"] for f in flags if f["type"] == "unknown_name"))[:200])
+    if stats.get("unsupported_claims"):
+        warnings.append(f"{stats['unsupported_claims']} טענות טכניות לא תואמות לקוד, וסומנו." if he else
+                        f"{stats['unsupported_claims']} technical claim(s) don't match the code; marked.")
     if unq:
         warnings.append(f"{unq} הודעות שצוטטו בטקסט לא נמצאות בקוד, וסומנו." if he else f"{unq} message(s) quoted in the text are not in the code; marked.")
     if lrem:

@@ -81,7 +81,7 @@ class Verifier:
         if not code:
             return {"status": "example", "reason": "no code lines"}
         # every place where one of the first lines occurs is a possible start
-        best = None
+        best, ties = None, []
         for anchor_i, (t, e) in enumerate(items[:6]):
             if e or not t:
                 continue
@@ -94,14 +94,21 @@ class Verifier:
                 score = (matched, ok_seq and before == 0, -((last or 0) - (first or 0)), -before)
                 if best is None or score > best[0]:
                     best = (score, r, p, first, last, ok_seq and before == 0, gaps, before)
+                    ties = []
+                elif score == best[0] and (r, p) != (best[1], best[2]) and (r, p, first) not in ties:
+                    ties.append((r, p, first))
         if best is None:
             return {"status": "example", "reason": "not in the code"}
         (matched, *_), r, p, first, last, all_in_seq, gaps, before = best
         total = len(code)
+        also = [f"{p2}:{a2}" for r2, p2, a2 in ties if r2 == r][:2]   # the same lines in another file (a copy)
         if matched == total and all_in_seq:
-            return {"status": "partial" if gaps else "verified", "repo": r, "path": p, "start": first, "end": last}
+            return {"status": "partial" if gaps else "verified", "repo": r, "path": p, "start": first, "end": last, "also": also}
         if matched >= max(2, (total + 1) // 2):
             rows = self._files[(r, p)]
+            why = self._context_doubt(rows, code, first, last, r)
+            if why:   # it resembles real code, but it can't be shown to be THIS code: never present it as the fix
+                return {"status": "example", "reason": f"resembles {p}:{first} but {why}", "near": f"{p}:{first}"}
             a = max(first - before, min(rows))   # the quoted lines before the first match stand for these
             b = max(last, a + total - 1)
             have = {norm(rows[k]) for k in range(first, last + 1) if k in rows}
@@ -115,8 +122,43 @@ class Verifier:
                 b -= 1
             real = "\n".join(rows.get(k, "") for k in range(a, b + 1))
             return {"status": "corrected", "repo": r, "path": p, "start": a, "end": b, "real": real,
-                    "matched": matched, "lines": total}
+                    "matched": matched, "lines": total, "also": also}
         return {"status": "example", "reason": f"{matched} of {total} lines are in the code"}
+
+    DECL = re.compile(r"^\s*(?:export\s+)?(?:default\s+)?(?:async\s+)?(?:def|class|function|interface|type|enum)\s+([A-Za-z_$][\w$]*)|"
+                      r"^\s*(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*(?::[^=]+)?=\s*(?:async\s*)?(?:\(|function|[A-Za-z_$][\w$]*\s*=>)")
+
+    def _enclosing(self, rows: dict[int, str], line: int) -> str | None:
+        """Name of the def / class / function / interface that contains `line` (indentation-based, upward)."""
+        ind = len(rows.get(line, "")) - len(rows.get(line, "").lstrip())
+        for k in range(line, max(min(rows), line - 400) - 1, -1):
+            row = rows.get(k, "")
+            if not row.strip():
+                continue
+            m = self.DECL.match(row)
+            k_ind = len(row) - len(row.lstrip())
+            if m and (k_ind < ind or k == line):
+                return m.group(1) or m.group(2)
+        return None
+
+    def _context_doubt(self, rows, code: list[str], first: int, last: int, repo: str) -> str | None:
+        """Why a near-match can't be said to be the same place, or None if it can.
+        1. at least one matched line must be distinctive (long, and in one place only in the project):
+           common lines ("return v;", "</button>", "title: string;") occur in many places;
+        2. the matched lines must sit in one function / class / interface;
+        3. if the quote names its function (a def / function / interface line), the place must be inside it."""
+        matched = [norm(rows[k]) for k in range(first, last + 1) if k in rows and norm(rows[k]) in set(code)]
+        distinctive = [t for t in matched if len(t) >= 15 and len({(r_, p_) for r_, p_, _ in self._where.get(t, []) if r_ == repo}) == 1]
+        if not distinctive:
+            return "no matched line is specific to one place"
+        body_lines = [k for k in range(first, last + 1) if k in rows and not re.fullmatch(r"\s*[)}\]>;,]*\s*", rows[k])]
+        a, b = self._enclosing(rows, body_lines[0]), self._enclosing(rows, body_lines[-1])   # closing brackets say nothing
+        if a != b:
+            return "the matched lines are in different functions"
+        named = [m.group(1) or m.group(2) for t in code for m in [self.DECL.match(t)] if m]
+        if named and a not in named:
+            return f"the quote names {named[0]}, the place is in {a or 'module code'}"
+        return None
 
     @staticmethod
     def _align(rows: dict[int, str], items: list, n: int):
@@ -144,8 +186,7 @@ class Verifier:
                             nxt, ok = k2, False
                             break
             if nxt is None:
-                ok, gap = False, False
-                pos += 1   # assume this quoted line stands for (a changed version of) the next file line
+                ok, gap = False, False   # an inserted or changed line: the file position stays (lookahead finds the next)
                 continue
             gaps = gaps or gap
             matched += 1
@@ -184,11 +225,16 @@ class Verifier:
             label = (("✓ ציטוט מאומת מהקוד: " if st == "verified" else "✓ ציטוט חלקי מאומת (שורות הושמטו): ") if he else
                      ("✓ Verified quote from the code: " if st == "verified" else "✓ Verified partial quote (lines omitted): "))
             label += self.link(info["repo"], info["path"], info["start"], info["end"]) + self.commit_note(info["repo"], he)
+            if info.get("also"):
+                label += (" (אותו קוד מופיע גם ב-" if he else " (the same code is also in ") + ", ".join(f"`{x}`" for x in info["also"]) + ")"
             return f"{label}\n{fence_open}{body}{fence_close}", info
         if st == "corrected":
             label = ("⚠ הקוד שנכתב כאן לא תאם את הקוד האמיתי, ולכן הוא הוסר. זה הקוד כפי שהוא ב-" if he else
                      "⚠ The code written here did not match the real code, so it was removed. This is the code as it is at ")
-            label += self.link(info["repo"], info["path"], info["start"], info["end"]) + self.commit_note(info["repo"], he) + ":"
+            label += self.link(info["repo"], info["path"], info["start"], info["end"]) + self.commit_note(info["repo"], he)
+            if info.get("also"):
+                label += (" (קוד זהה נמצא גם ב-" if he else " (identical code is also in ") + ", ".join(f"`{x}`" for x in info["also"]) + ")"
+            label += ":"
             return f"{label}\n{fence_open}\n{info['real']}\n{fence_close.lstrip()}", info
         label = "ⓘ דוגמה שנכתבה בתשובה, לא ציטוט מהקוד:" if he else "ⓘ Example written for this answer, not a quote from the code:"
         return f"{label}\n{fence_open}{body}{fence_close}", info

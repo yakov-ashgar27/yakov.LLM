@@ -10,25 +10,30 @@
     "example": 60
    },
    "comment": {
-    "corrected": 60
+    "example": 14,
+    "corrected": 46
    },
    "dropped": {
-    "corrected": 60
+    "example": 12,
+    "corrected": 48
    },
    "exact": {
     "verified": 60
    },
    "inserted": {
-    "corrected": 60
+    "example": 12,
+    "corrected": 48
    },
    "invented": {
     "example": 60
    },
    "number": {
-    "corrected": 38
+    "corrected": 32,
+    "example": 6
    },
    "operator": {
-    "corrected": 30
+    "corrected": 26,
+    "example": 4
    },
    "other_repo": {
     "example": 60
@@ -46,10 +51,11 @@
     "verified": 60
    },
    "string": {
-    "corrected": 44
+    "example": 12,
+    "corrected": 32
    }
   },
-  "corrected_shows_the_right_place": "280/292"
+  "corrected_shows_the_right_place": "232/232"
  },
  "wrong_verified": [],
  "cases": [
@@ -139,106 +145,6 @@
    "start": 24,
    "kind": "comment",
    "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "frontend/src/components/ReviewQueue.tsx",
-   "start": 24,
-   "kind": "comment",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "frontend/src/components/ReviewQueue.tsx",
-   "start": 24,
-   "kind": "partial",
-   "lang": "en",
-   "status": "partial",
-   "ok": true,
-   "corrected_location_ok": null
-  },
-  {
-   "repo": "guardstream",
-   "path": "frontend/src/components/ReviewQueue.tsx",
-   "start": 24,
-   "kind": "partial",
-   "lang": "he",
-   "status": "partial",
-   "ok": true,
-   "corrected_location_ok": null
-  },
-  {
-   "repo": "guardstream",
-   "path": "frontend/src/components/ReviewQueue.tsx",
-   "start": 24,
-   "kind": "string",
-   "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "frontend/src/components/ReviewQueue.tsx",
-   "start": 24,
-   "kind": "string",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "frontend/src/components/ReviewQueue.tsx",
-   "start": 24,
-   "kind": "inserted",
-   "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "frontend/src/components/ReviewQueue.tsx",
-   "start": 24,
-   "kind": "inserted",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "frontend/src/components/ReviewQueue.tsx",
-   "start": 24,
-   "kind": "dropped",
-   "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "frontend/src/components/ReviewQueue.tsx",
-   "start": 24,
-   "kind": "dropped",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "frontend/src/components/ReviewQueue.tsx",
-   "start": 24,
-   "kind": "invented",
-   "lang": "en",
    "status": "example",
    "ok": true,
    "corrected_location_ok": null
@@ -247,7 +153,7 @@
    "repo": "guardstream",
    "path": "frontend/src/components/ReviewQueue.tsx",
    "start": 24,
-   "kind": "invented",
+   "kind": "comment",
    "lang": "he",
    "status": "example",
    "ok": true,
@@ -257,6 +163,106 @@
    "repo": "guardstream",
    "path": "frontend/src/components/ReviewQueue.tsx",
    "start": 24,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "string",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "string",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "frontend/src/components/ReviewQueue.tsx",
+   "start": 24,
    "kind": "other_repo",
    "lang": "en",
    "status": "example",
@@ -2179,146 +2185,6 @@
    "start": 13,
    "kind": "comment",
    "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": false
-  },
-  {
-   "repo": "docmind",
-   "path": "mobile/js/components.js",
-   "start": 13,
-   "kind": "comment",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": false
-  },
-  {
-   "repo": "docmind",
-   "path": "mobile/js/components.js",
-   "start": 13,
-   "kind": "partial",
-   "lang": "en",
-   "status": "partial",
-   "ok": true,
-   "corrected_location_ok": null
-  },
-  {
-   "repo": "docmind",
-   "path": "mobile/js/components.js",
-   "start": 13,
-   "kind": "partial",
-   "lang": "he",
-   "status": "partial",
-   "ok": true,
-   "corrected_location_ok": null
-  },
-  {
-   "repo": "docmind",
-   "path": "mobile/js/components.js",
-   "start": 13,
-   "kind": "string",
-   "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": false
-  },
-  {
-   "repo": "docmind",
-   "path": "mobile/js/components.js",
-   "start": 13,
-   "kind": "string",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": false
-  },
-  {
-   "repo": "docmind",
-   "path": "mobile/js/components.js",
-   "start": 13,
-   "kind": "number",
-   "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": false
-  },
-  {
-   "repo": "docmind",
-   "path": "mobile/js/components.js",
-   "start": 13,
-   "kind": "number",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": false
-  },
-  {
-   "repo": "docmind",
-   "path": "mobile/js/components.js",
-   "start": 13,
-   "kind": "operator",
-   "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": false
-  },
-  {
-   "repo": "docmind",
-   "path": "mobile/js/components.js",
-   "start": 13,
-   "kind": "operator",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": false
-  },
-  {
-   "repo": "docmind",
-   "path": "mobile/js/components.js",
-   "start": 13,
-   "kind": "inserted",
-   "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": false
-  },
-  {
-   "repo": "docmind",
-   "path": "mobile/js/components.js",
-   "start": 13,
-   "kind": "inserted",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": false
-  },
-  {
-   "repo": "docmind",
-   "path": "mobile/js/components.js",
-   "start": 13,
-   "kind": "dropped",
-   "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": false
-  },
-  {
-   "repo": "docmind",
-   "path": "mobile/js/components.js",
-   "start": 13,
-   "kind": "dropped",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": false
-  },
-  {
-   "repo": "docmind",
-   "path": "mobile/js/components.js",
-   "start": 13,
-   "kind": "invented",
-   "lang": "en",
    "status": "example",
    "ok": true,
    "corrected_location_ok": null
@@ -2327,7 +2193,7 @@
    "repo": "docmind",
    "path": "mobile/js/components.js",
    "start": 13,
-   "kind": "invented",
+   "kind": "comment",
    "lang": "he",
    "status": "example",
    "ok": true,
@@ -2337,6 +2203,146 @@
    "repo": "docmind",
    "path": "mobile/js/components.js",
    "start": 13,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "string",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "string",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "number",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "number",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "operator",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "operator",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "docmind",
+   "path": "mobile/js/components.js",
+   "start": 13,
    "kind": "other_repo",
    "lang": "en",
    "status": "example",
@@ -2719,106 +2725,6 @@
    "start": 152,
    "kind": "comment",
    "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "wifi-doctor",
-   "path": "frontend/src/types/telemetry.ts",
-   "start": 152,
-   "kind": "comment",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "wifi-doctor",
-   "path": "frontend/src/types/telemetry.ts",
-   "start": 152,
-   "kind": "partial",
-   "lang": "en",
-   "status": "partial",
-   "ok": true,
-   "corrected_location_ok": null
-  },
-  {
-   "repo": "wifi-doctor",
-   "path": "frontend/src/types/telemetry.ts",
-   "start": 152,
-   "kind": "partial",
-   "lang": "he",
-   "status": "partial",
-   "ok": true,
-   "corrected_location_ok": null
-  },
-  {
-   "repo": "wifi-doctor",
-   "path": "frontend/src/types/telemetry.ts",
-   "start": 152,
-   "kind": "string",
-   "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "wifi-doctor",
-   "path": "frontend/src/types/telemetry.ts",
-   "start": 152,
-   "kind": "string",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "wifi-doctor",
-   "path": "frontend/src/types/telemetry.ts",
-   "start": 152,
-   "kind": "inserted",
-   "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "wifi-doctor",
-   "path": "frontend/src/types/telemetry.ts",
-   "start": 152,
-   "kind": "inserted",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "wifi-doctor",
-   "path": "frontend/src/types/telemetry.ts",
-   "start": 152,
-   "kind": "dropped",
-   "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "wifi-doctor",
-   "path": "frontend/src/types/telemetry.ts",
-   "start": 152,
-   "kind": "dropped",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "wifi-doctor",
-   "path": "frontend/src/types/telemetry.ts",
-   "start": 152,
-   "kind": "invented",
-   "lang": "en",
    "status": "example",
    "ok": true,
    "corrected_location_ok": null
@@ -2827,7 +2733,7 @@
    "repo": "wifi-doctor",
    "path": "frontend/src/types/telemetry.ts",
    "start": 152,
-   "kind": "invented",
+   "kind": "comment",
    "lang": "he",
    "status": "example",
    "ok": true,
@@ -2837,6 +2743,106 @@
    "repo": "wifi-doctor",
    "path": "frontend/src/types/telemetry.ts",
    "start": 152,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "string",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "string",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "wifi-doctor",
+   "path": "frontend/src/types/telemetry.ts",
+   "start": 152,
    "kind": "other_repo",
    "lang": "en",
    "status": "example",
@@ -3979,106 +3985,6 @@
    "start": 49,
    "kind": "comment",
    "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "backend/app/realtime.py",
-   "start": 49,
-   "kind": "comment",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "backend/app/realtime.py",
-   "start": 49,
-   "kind": "partial",
-   "lang": "en",
-   "status": "partial",
-   "ok": true,
-   "corrected_location_ok": null
-  },
-  {
-   "repo": "guardstream",
-   "path": "backend/app/realtime.py",
-   "start": 49,
-   "kind": "partial",
-   "lang": "he",
-   "status": "partial",
-   "ok": true,
-   "corrected_location_ok": null
-  },
-  {
-   "repo": "guardstream",
-   "path": "backend/app/realtime.py",
-   "start": 49,
-   "kind": "number",
-   "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "backend/app/realtime.py",
-   "start": 49,
-   "kind": "number",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "backend/app/realtime.py",
-   "start": 49,
-   "kind": "inserted",
-   "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "backend/app/realtime.py",
-   "start": 49,
-   "kind": "inserted",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "backend/app/realtime.py",
-   "start": 49,
-   "kind": "dropped",
-   "lang": "en",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "backend/app/realtime.py",
-   "start": 49,
-   "kind": "dropped",
-   "lang": "he",
-   "status": "corrected",
-   "ok": true,
-   "corrected_location_ok": true
-  },
-  {
-   "repo": "guardstream",
-   "path": "backend/app/realtime.py",
-   "start": 49,
-   "kind": "invented",
-   "lang": "en",
    "status": "example",
    "ok": true,
    "corrected_location_ok": null
@@ -4087,7 +3993,7 @@
    "repo": "guardstream",
    "path": "backend/app/realtime.py",
    "start": 49,
-   "kind": "invented",
+   "kind": "comment",
    "lang": "he",
    "status": "example",
    "ok": true,
@@ -4097,6 +4003,106 @@
    "repo": "guardstream",
    "path": "backend/app/realtime.py",
    "start": 49,
+   "kind": "partial",
+   "lang": "en",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "partial",
+   "lang": "he",
+   "status": "partial",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "number",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "number",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "inserted",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "inserted",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "dropped",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "dropped",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "invented",
+   "lang": "en",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
+   "kind": "invented",
+   "lang": "he",
+   "status": "example",
+   "ok": true,
+   "corrected_location_ok": null
+  },
+  {
+   "repo": "guardstream",
+   "path": "backend/app/realtime.py",
+   "start": 49,
    "kind": "other_repo",
    "lang": "en",
    "status": "example",
@@ -5819,9 +5825,9 @@
    "start": 74,
    "kind": "comment",
    "lang": "en",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "the-map-lies",
@@ -5829,9 +5835,9 @@
    "start": 74,
    "kind": "comment",
    "lang": "he",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "the-map-lies",
@@ -5859,9 +5865,9 @@
    "start": 74,
    "kind": "string",
    "lang": "en",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "the-map-lies",
@@ -5869,9 +5875,9 @@
    "start": 74,
    "kind": "string",
    "lang": "he",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "the-map-lies",
@@ -6059,9 +6065,9 @@
    "start": 2,
    "kind": "comment",
    "lang": "en",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "fitvision-ai",
@@ -6069,9 +6075,9 @@
    "start": 2,
    "kind": "comment",
    "lang": "he",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "fitvision-ai",
@@ -6099,9 +6105,9 @@
    "start": 2,
    "kind": "string",
    "lang": "en",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "fitvision-ai",
@@ -6109,9 +6115,9 @@
    "start": 2,
    "kind": "string",
    "lang": "he",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "fitvision-ai",
@@ -6119,9 +6125,9 @@
    "start": 2,
    "kind": "number",
    "lang": "en",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "fitvision-ai",
@@ -6129,9 +6135,9 @@
    "start": 2,
    "kind": "number",
    "lang": "he",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "fitvision-ai",
@@ -6139,9 +6145,9 @@
    "start": 2,
    "kind": "inserted",
    "lang": "en",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "fitvision-ai",
@@ -6149,9 +6155,9 @@
    "start": 2,
    "kind": "inserted",
    "lang": "he",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "fitvision-ai",
@@ -6159,9 +6165,9 @@
    "start": 2,
    "kind": "dropped",
    "lang": "en",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "fitvision-ai",
@@ -6169,9 +6175,9 @@
    "start": 2,
    "kind": "dropped",
    "lang": "he",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "fitvision-ai",
@@ -6839,9 +6845,9 @@
    "start": 99,
    "kind": "comment",
    "lang": "en",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "pulseport-analytics",
@@ -6849,9 +6855,9 @@
    "start": 99,
    "kind": "comment",
    "lang": "he",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "pulseport-analytics",
@@ -6879,9 +6885,9 @@
    "start": 99,
    "kind": "string",
    "lang": "en",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "pulseport-analytics",
@@ -6889,9 +6895,9 @@
    "start": 99,
    "kind": "string",
    "lang": "he",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "pulseport-analytics",
@@ -6899,9 +6905,9 @@
    "start": 99,
    "kind": "operator",
    "lang": "en",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "pulseport-analytics",
@@ -6909,9 +6915,9 @@
    "start": 99,
    "kind": "operator",
    "lang": "he",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "pulseport-analytics",
@@ -6919,9 +6925,9 @@
    "start": 99,
    "kind": "inserted",
    "lang": "en",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "pulseport-analytics",
@@ -6929,9 +6935,9 @@
    "start": 99,
    "kind": "inserted",
    "lang": "he",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "pulseport-analytics",
@@ -6939,9 +6945,9 @@
    "start": 99,
    "kind": "dropped",
    "lang": "en",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "pulseport-analytics",
@@ -6949,9 +6955,9 @@
    "start": 99,
    "kind": "dropped",
    "lang": "he",
-   "status": "corrected",
+   "status": "example",
    "ok": true,
-   "corrected_location_ok": true
+   "corrected_location_ok": null
   },
   {
    "repo": "pulseport-analytics",

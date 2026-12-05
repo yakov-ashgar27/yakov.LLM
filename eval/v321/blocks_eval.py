@@ -113,7 +113,8 @@ def main():
                 ok = (st == "verified" if kind in SAFE else st in ("partial", "verified") if kind in PARTIAL else st in ("corrected", "example"))
                 loc_ok = None
                 if st == "corrected" and kind not in ("invented", "other_repo", "command"):
-                    loc_ok = info.get("path") == path and abs(info.get("start", -99) - start) <= 3
+                    loc_ok = (info.get("path") == path and abs(info.get("start", -99) - start) <= 3) or \
+                        any(a.split(":")[0] == path for a in info.get("also") or [])   # an identical copy of the same code, named
                 results.append({"repo": r, "path": path, "start": start, "kind": kind, "lang": "he" if he else "en", "status": st, "ok": ok,
                                 "corrected_location_ok": loc_ok})
                 if kind in WRONG and st in ("verified", "partial"):
