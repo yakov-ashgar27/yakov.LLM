@@ -1,0 +1,582 @@
+[
+ {
+  "cat": "debugging",
+  "sub": "error_message",
+  "q": "למה FeatureLedger מחזיר \"rate limiter never yielded a token\"?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/connectors/ratelimit.py"
+  ],
+  "lang": "he",
+  "kind": "files",
+  "line": 110,
+  "condition": "if wait <= 0:",
+  "message": "rate limiter never yielded a token"
+ },
+ {
+  "cat": "debugging",
+  "sub": "error_message",
+  "q": "אני מקבל את השגיאה \"Old Office formats (.doc/.ppt/.xls) aren\" ב-yakov.LLM. למה זה קורה?",
+  "repo": "yakov.llm",
+  "truth": [
+   "yakovllm/extract.py"
+  ],
+  "lang": "he",
+  "kind": "files",
+  "line": 116,
+  "condition": "elif low.endswith((\".doc\", \".ppt\", \".xls\")):",
+  "message": "Old Office formats (.doc/.ppt/.xls) aren"
+ },
+ {
+  "cat": "debugging",
+  "sub": "error_message",
+  "q": "WiFi-Doctor keeps failing with something like \"ping binary not found...\" - what is the cause?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "backend/app/engine/prober.py"
+  ],
+  "lang": "en",
+  "kind": "files",
+  "line": 393,
+  "condition": "",
+  "message": "ping binary not found"
+ },
+ {
+  "cat": "debugging",
+  "sub": "error_message",
+  "q": "FeatureLedger keeps failing with something like \"no feature folders found (looked for...\" - what is the cause?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/tools/draft_manifest.py"
+  ],
+  "lang": "en",
+  "kind": "files",
+  "line": 166,
+  "condition": "if not fdirs:",
+  "message": "no feature folders found (looked for children of:"
+ },
+ {
+  "cat": "debugging",
+  "sub": "error_message",
+  "q": "אני מקבל את השגיאה \"No text found in this PDF (it may be a scanned image).\" ב-yakov.LLM. למה זה קורה?",
+  "repo": "yakov.llm",
+  "truth": [
+   "yakovllm/extract.py"
+  ],
+  "lang": "he",
+  "kind": "files",
+  "line": 100,
+  "condition": "if not out:",
+  "message": "No text found in this PDF (it may be a scanned image)."
+ },
+ {
+  "cat": "debugging",
+  "sub": "error_message",
+  "q": "GuardStream keeps failing with something like \"Could not connect to PostgreSQL...\" - what is the cause?",
+  "repo": "guardstream",
+  "truth": [
+   "backend/app/database.py"
+  ],
+  "lang": "en",
+  "kind": "files",
+  "line": 51,
+  "condition": "",
+  "message": "Could not connect to PostgreSQL"
+ },
+ {
+  "cat": "debugging",
+  "sub": "error_message",
+  "q": "I get the error \"Could not connect to Redis\" in GuardStream. Why does it happen?",
+  "repo": "guardstream",
+  "truth": [
+   "backend/app/main.py"
+  ],
+  "lang": "en",
+  "kind": "files",
+  "line": 83,
+  "condition": "",
+  "message": "Could not connect to Redis"
+ },
+ {
+  "cat": "debugging",
+  "sub": "error_message",
+  "q": "WiFi-Doctor keeps failing with something like \"A bufferbloat stress test is running;...\" - what is the cause?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "backend/app/routers/control.py"
+  ],
+  "lang": "en",
+  "kind": "files",
+  "line": 33,
+  "condition": "if mode != \"none\" and service.stress.running:",
+  "message": "A bufferbloat stress test is running; wait for it to finish."
+ },
+ {
+  "cat": "debugging",
+  "sub": "endpoint",
+  "q": "למה הבקשה POST /register ב-FitVision נכשלת עם 409?",
+  "repo": "fitvision-ai",
+  "truth": [
+   "server/app/routers/auth.py"
+  ],
+  "lang": "he",
+  "kind": "files",
+  "status": "409"
+ },
+ {
+  "cat": "debugging",
+  "sub": "env",
+  "q": "למה WiFi-Doctor עובד אצלי מקומית וכשל בפרודקשן?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "backend/app/config.py"
+  ],
+  "lang": "he",
+  "kind": "files",
+  "typo": true
+ },
+ {
+  "cat": "debugging",
+  "sub": "env",
+  "q": "Why does PulsePort work locally but fail in production?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "backend/app/config.py",
+   "backend/app/connectors/service.py"
+  ],
+  "lang": "en",
+  "kind": "files"
+ },
+ {
+  "cat": "debugging",
+  "sub": "persist",
+  "q": "למה נתונים לא נשמרים ב-WiFi-Doctor?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "backend/app/engine/recorder.py"
+  ],
+  "lang": "he",
+  "kind": "files"
+ },
+ {
+  "cat": "debugging",
+  "sub": "persist",
+  "q": "למה נתונים לא נשמרים ב-GuardStream?",
+  "repo": "guardstream",
+  "truth": [
+   "backend/app/engine/processor.py",
+   "backend/app/main.py"
+  ],
+  "lang": "he",
+  "kind": "files"
+ },
+ {
+  "cat": "debugging",
+  "sub": "startup",
+  "q": "למה השרת של FeatureLedger עלול לקרוס בעלייה?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "backend/app/main.py"
+  ],
+  "lang": "he",
+  "kind": "files"
+ },
+ {
+  "cat": "debugging",
+  "sub": "timeout",
+  "q": "למה בקשה ב-FitVision נתקעת או מגיעה ל-timeout?",
+  "repo": "fitvision-ai",
+  "truth": [
+   ".github/workflows/ci.yml",
+   "server/app/jobs.py",
+   "server/app/services/email.py"
+  ],
+  "lang": "he",
+  "kind": "files"
+ },
+ {
+  "cat": "architecture",
+  "sub": "bootstrap",
+  "q": "איך אפליקציית הווב של PulsePort עולה בדפדפן?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/main.tsx"
+  ],
+  "lang": "he",
+  "kind": "files"
+ },
+ {
+  "cat": "architecture",
+  "sub": "async",
+  "q": "מה רץ ברקע ב-WiFi-Doctor ואיך?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "backend/app/engine/prober.py",
+   "backend/app/service.py",
+   "frontend/src/components/Header.tsx",
+   "frontend/src/components/IncidentTable.tsx",
+   "frontend/src/hooks/useTelemetry.ts"
+  ],
+  "lang": "he",
+  "kind": "files"
+ },
+ {
+  "cat": "architecture",
+  "sub": "entry",
+  "q": "Where does the WiFi-Doctor server start and how is it assembled?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "backend/app/main.py"
+  ],
+  "lang": "en",
+  "kind": "files"
+ },
+ {
+  "cat": "architecture",
+  "sub": "models",
+  "q": "איפה מוגדר מודל הנתונים של WiFi-Doctor?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "backend/app/models.py"
+  ],
+  "lang": "he",
+  "kind": "files"
+ },
+ {
+  "cat": "architecture",
+  "sub": "config",
+  "q": "מאיפה בומברמן קורא את ההגדרות שלו?",
+  "repo": "bomberman",
+  "truth": [
+   "bomberman/renderer.py"
+  ],
+  "lang": "he",
+  "kind": "files"
+ },
+ {
+  "cat": "architecture",
+  "sub": "data",
+  "q": "How does PulsePort manage its database connection?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "backend/app/connectors/service.py",
+   "backend/app/database.py"
+  ],
+  "lang": "en",
+  "kind": "files"
+ },
+ {
+  "cat": "flow",
+  "sub": "route_to_db",
+  "q": "How does POST /login in FitVision read or write the database?",
+  "repo": "fitvision-ai",
+  "truth": [
+   "server/app/models.py",
+   "server/app/routers/auth.py"
+  ],
+  "lang": "en",
+  "kind": "files",
+  "all_needed": true,
+  "model": "User"
+ },
+ {
+  "cat": "flow",
+  "sub": "endpoint_flow",
+  "q": "Walk me through the data flow of /dashboard in DocMind, from the screen to the server and back.",
+  "repo": "docmind",
+  "truth": [
+   "backend/docmind/api/account.py",
+   "mobile/js/views/home.js"
+  ],
+  "lang": "en",
+  "kind": "files",
+  "all_needed": true
+ },
+ {
+  "cat": "calibration",
+  "sub": "unique",
+  "q": "I get the error \"bad storage key\" in DocMind. Why?",
+  "repo": "docmind",
+  "truth": [
+   "backend/docmind/security/crypto.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "bad storage key",
+  "line": 99,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "unique",
+  "q": "I get the error \"conversions must be between 0 and n\" in PulsePort. Why?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/lib/stats.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "conversions must be between 0 and n",
+  "line": 362,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "fake_message",
+  "q": "Why does FeatureLedger fail with \"user quota exceeded for scheduled exports\"?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "(none)"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "user quota exceeded for scheduled exports",
+  "expect_verdict": "NOT PROVEN",
+  "expect_no_origin": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "fake_message",
+  "q": "I get the error \"connection pool exhausted while refreshing the session cache\" in Bomberman. Why?",
+  "repo": "bomberman",
+  "truth": [
+   "(none)"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "connection pool exhausted while refreshing the session cache",
+  "expect_verdict": "NOT PROVEN",
+  "expect_no_origin": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "broad",
+  "q": "Why does DocMind sometimes return a 500?",
+  "repo": "docmind",
+  "truth": [
+   "(none)"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "expect_verdict": "NOT PROVEN",
+  "split": "hidden"
+ },
+ {
+  "cat": "calibration",
+  "sub": "partial",
+  "q": "PulsePort shows an error starting with \"The file needs a header\" - what triggers it?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/lib/data/csv.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "The file needs a header row and at least one data row.",
+  "line": 73,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_throw",
+  "q": "I get the error \"useAuth outside AuthProvider\" in FitVision. Why?",
+  "repo": "fitvision-ai",
+  "truth": [
+   "client/src/auth/AuthContext.tsx"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "useAuth outside AuthProvider",
+  "line": 90,
+  "func": "useAuth",
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_throw",
+  "q": "למה yakov.LLM נכשל עם \"סוג קובץ שלא נתמך\"?",
+  "repo": "yakov.llm",
+  "truth": [
+   "web/files.js"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "סוג קובץ שלא נתמך",
+  "line": 87,
+  "func": "read",
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_throw",
+  "q": "למה PulsePort נכשל עם \"Over 2M rows. Aggregate in SQL first (e.g. GROUP BY step, segment).\"?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "frontend/src/components/DataStudio.tsx"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "message": "Over 2M rows. Aggregate in SQL first (e.g. GROUP BY step, segment).",
+  "line": 81,
+  "func": "useTable",
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_env",
+  "q": "איפה ה-frontend של FeatureLedger קורא את APP_URL ומה קורה אם הוא לא מוגדר?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "web/next.config.mjs"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "line": 5,
+  "var": "APP_URL",
+  "split": "hidden"
+ },
+ {
+  "cat": "js",
+  "sub": "js_swallow",
+  "q": "Where does the FeatureLedger frontend silently swallow errors?",
+  "repo": "featureledger-feature-p-l-safe-deprecation-radar",
+  "truth": [
+   "web/app/login/page.tsx",
+   "web/app/mappings/page.tsx",
+   "web/app/settings/page.tsx",
+   "web/app/zombie-guard/page.tsx",
+   "web/lib/api.ts",
+   "web/lib/server.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "local_vs_prod",
+  "q": "PulsePort עובד אצלי מוקמית אבל נכשל אחרי פריסה. איפה לחפש?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "backend/Dockerfile",
+   "backend/app/config.py",
+   "backend/app/connectors/service.py",
+   "docker-compose.yml",
+   "frontend/Dockerfile"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "groups": {
+   "config": [
+    "backend/app/config.py",
+    "backend/app/connectors/service.py"
+   ],
+   "deploy": [
+    "backend/Dockerfile",
+    "docker-compose.yml",
+    "frontend/Dockerfile"
+   ]
+  },
+  "typo": true,
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "local_vs_prod",
+  "q": "DocMind עובד אצלי מקומית אבל נכשל אחרי פריסה. איפה לחפש?",
+  "repo": "docmind",
+  "truth": [
+   "Dockerfile",
+   "backend/docmind/config.py",
+   "backend/run.py",
+   "docker-compose.yml"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "groups": {
+   "config": [
+    "backend/docmind/config.py",
+    "backend/run.py"
+   ],
+   "deploy": [
+    "Dockerfile",
+    "docker-compose.yml"
+   ]
+  },
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "wont_start",
+  "q": "השרת של WiFi-Doctor לא עולה בסביבת הייצור. איזו הגדרה יכולה לגרום לזה?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "backend/Dockerfile",
+   "backend/app/config.py",
+   "frontend/Dockerfile"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "missing_var",
+  "q": "What breaks in yakov.LLM if ADMIN_TOKEN is not set?",
+  "repo": "yakov.llm",
+  "truth": [
+   "yakovllm/server.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "line": 392,
+  "var": "ADMIN_TOKEN",
+  "split": "hidden"
+ },
+ {
+  "cat": "env",
+  "sub": "wrong_api_url",
+  "q": "In production the GuardStream frontend calls the wrong API address. Why?",
+  "repo": "guardstream",
+  "truth": [
+   "frontend/vite.config.ts"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "error_message",
+  "q": "Why does PulsePort fail with \"invalid GA4 field name(s):\"?",
+  "repo": "pulseport-analytics",
+  "truth": [
+   "backend/app/connectors/models.py"
+  ],
+  "lang": "en",
+  "kb": "fresh",
+  "message": "invalid GA4 field name(s):",
+  "line": 77,
+  "expect_verdict": "PROVEN ORIGIN",
+  "split": "hidden"
+ },
+ {
+  "cat": "regression",
+  "sub": "bootstrap",
+  "q": "איך אפליקציית הווב של WiFi-Doctor נטענת בדפדפן?",
+  "repo": "wifi-doctor",
+  "truth": [
+   "frontend/src/main.tsx"
+  ],
+  "lang": "he",
+  "kb": "fresh",
+  "split": "hidden"
+ }
+]
