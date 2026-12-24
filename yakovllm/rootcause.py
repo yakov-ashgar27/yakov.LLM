@@ -405,7 +405,9 @@ def investigate(question: str, ix, intel, scope: list[str], symbols: list[int], 
         _, r, p = exact[0]
         od = {"repo": r, "path": p["path"], "line": p["line"], "func": p.get("func"), "cond": p.get("cond"),
               "places": [{"line": q["line"], "cond": q.get("cond")} for _, _, q in exact]}
-    info = {"verdict": verdict.split(":")[0], "verdict_text": verdict, "origin_detail": od,
+    head = verdict.split(":")[0]
+    canon = next((c for c in ("PROVEN ORIGIN", "MOST LIKELY", "INSUFFICIENT EVIDENCE") if head.startswith(c)), head)
+    info = {"verdict": canon, "verdict_text": verdict, "origin_detail": od,
             "top_detail": ({"cat": hyps[0]["cat"], "cat_he": CAT_HE.get(hyps[0]["cat"], hyps[0]["cat"]), "for": hyps[0]["for"][:2],
                             "check": hyps[0]["check"]} if hyps and hyps[0]["for"] else None),
             "ranked": [{"cat": h["cat"], "cat_he": CAT_HE.get(h["cat"], h["cat"]), "score": h["score"], "has_evidence": bool(h["for"]),
