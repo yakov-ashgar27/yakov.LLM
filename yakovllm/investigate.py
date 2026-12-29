@@ -124,20 +124,33 @@ def run(ix, question: str, base: list, targets: list[str], extra_terms: list[str
     subs = next(s for name, _, s in KINDS if name == kind)
     inv.steps.append(f"{len(base)} sources from the first search")
 
-    for sub in subs[:4 if wide else MAX_SUBQUERIES]:
+    subs = subs[:4 if wide else MAX_SUBQUERIES]
+    for i, sub in enumerate(subs):
         if time.perf_counter() > deadline or len(hits) >= cap:
             inv.stopped = "time" if time.perf_counter() > deadline else "source limit"
             break
         # security and review checks look for the same things in every project, whatever the wording;
         # flow, impact and tests questions are about something specific the question names
         q = sub if kind in ("security", "review") else f"{question} {sub}".strip()
-        found = 0
+        pool = []
         for repo in projects:  # every project in scope gets its own look
             for h in ix.search(q, k=1 if wide else PER_SUBQUERY, repo=repo, extra_terms=extra_terms):
-                if h.chunk["id"] not in seen and len(hits) < cap:
-                    seen.add(h.chunk["id"])
-                    hits.append(h)
-                    found += 1
+                if h.chunk["id"] not in seen:
+                    pool.append(h)
+        room = cap - len(hits)
+        if wide:
+            # Share the room between the checks that are left and keep the strongest matches. Without this,
+            # an account with many projects spends every source on the first check and never reaches the rest.
+            room = -(-room // (len(subs) - i))
+            pool.sort(key=lambda h: -h.score)
+        found = 0
+        for h in pool:
+            if found >= room:
+                break
+            if h.chunk["id"] not in seen:
+                seen.add(h.chunk["id"])
+                hits.append(h)
+                found += 1
         inv.searched += 1
         inv.steps.append(f"searched '{sub or 'callers and tests'}' in {len(projects)} project(s): {found} new")
 

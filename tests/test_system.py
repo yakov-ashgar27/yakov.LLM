@@ -772,7 +772,10 @@ def test_investigation_is_bounded_and_gathers_more_evidence():
     assert len(hits) <= investigate.MAX_SOURCES_WIDE and inv.searched <= investigate.MAX_SUBQUERIES
     assert len({h.chunk["repo"] for h in hits}) == len(ix.project_keys())  # every project looked at
     paths = [h.chunk["path"].lower() for h in hits]
-    assert sum("security" in p or "auth" in p for p in paths) >= 2 and sum("config" in p or "render.yaml" in p for p in paths) >= 2
+    assert sum("security" in p or "auth" in p for p in paths) >= 2 and any("config" in p or "render.yaml" in p for p in paths)
+    # every check gets its share: with many projects the first one must not use up all the sources
+    found = [int(s.rsplit(": ", 1)[1].split()[0]) for s in inv.steps if s.startswith("searched")]
+    assert len(found) == inv.searched == 4 and min(found) >= 2 and not inv.stopped
     # a deadline already past: it stops at once and says why
     hits2, inv2 = investigate.run(ix, q, base, [], deadline=0)
     assert inv2.searched == 0 and inv2.stopped == "time" and len(hits2) <= len(base)
